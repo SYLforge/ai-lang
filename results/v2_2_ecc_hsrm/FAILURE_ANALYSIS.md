@@ -1,0 +1,14 @@
+# AI-Lang 2.2 Residual Gap & Failure Analysis (`12/15` Passed, `3/15` Residual Gaps)
+
+After Redesign #2 (the two-redesign budget cap), AI-Lang 2.2 cleared `12/15` Go/No-Go criteria—including `MATH-500 64.0% (>= 60%)`, `SVAMP OOD 87.0% (+5.0pp vs 2.1.1)`, `Task 1B 100%/100%`, `3/3` synergy, `2.88×` speedup, `12.83×` wire token cut, `26.69×` byte cut, `0.8622` Disjoint Val GSM8K AUROC (`0.1259 ms`), `0` leakage, `60/60` firewall, and `9.52 GB` peak VRAM. Three residual accuracy criteria fell narrowly short (`1–3` items each):
+
+| Criterion | Target | Observed (`v2_2_ecc_hsrm.json`) | Shortfall | Exact Root Cause Observed in Telemetry |
+| :--- | :---: | :---: | :---: | :--- |
+| `gsm8k_ge_84` | `>= 84.0%` | **`83.0%`** (`+3.0pp` vs `2.1.1`) | `-1.0%p` (`1` item) | `3` escalated items hit `repair_incomplete_fallback_qwen` (`max_new=256` cutoff in `gsm8k`), and `tau_high=0.78` accepted `71` items into Fast-Path where ~6–7 residual semantic slips passed `HSRM >= 0.78`. |
+| `v1_p3_mix_ge_88` | `>= 88.0%` | **`86.67%`** (`= 2.1.1`) | `-1.33%p` (`0.8` item) | `1` escalated item fell back to `repair_incomplete_fallback_qwen`, and `fast_path_hsrm` took `42/60` items directly without `<CHK_BWD>` (`chk_bwd_rate=5%`). |
+| `macro_math_ge_79` | `>= 79.0%` | **`76.54%`** (`+3.46pp` vs `2.1.1`) | `-2.46%p` (`6.4` items across 260) | Weighted sum of `GSM8K 83%`, `MATH-500 64%`, `v1_p3_mix 86.7%`. In `MATH-500`, **`11/55` (20%)** of escalated repairs STILL hit `repair_incomplete_fallback_qwen` (`max_new=576`), reverting known-low-HSRM problems (`p < 0.45`) back to broken Qwen answers; additionally, pure-state traces in `MATH-500` (`7` items) routed to `Gemma Stage 2 <Z>` (only `34%` Solo MATH capability). |
+
+## Actionable Lessons for Future Iterations (Not Executed Here)
+1. **Extract Last Verified Intermediate Value on Incomplete Repair (`MATH-500 11/55`):** When Gemma Base reaches `576` tokens before emitting `Answer:`, fallback currently reverts to `qwen_ans` even when `hsrm_prob < 0.30`. Distilling Gemma Base into a concise `Answer:`-first AI-Lang repair adapter or extracting the final `\boxed{}` / equation RHS when `hsrm_prob < 0.30` would recover most of those `11` timed-out MATH-500 & `3` GSM8K items without touching test data.
+2. **Route `MATH-500` Pure-State Traces to Repair Instead of Weak `Gemma Stage 2`:** On `VR`, `Gemma Stage 2 <Z>` excels (`90%` Val), whereas on `MATH-500` (`7` items), symbolic problems with no arithmetic operators are algebra problems rather than state-tracking problems; routing `MATH-500` always to Base algebraic repair avoids `Gemma <Z>`'s `34%` MATH ceiling.
+3. **Train HSRM on Semantic Perturbation Negatives:** Adding counterfactual entity/relation-swapped `GSM8K` rollouts to `HSRM` training would raise GSM8K AUROC from `0.862` toward `0.92+` so semantic misreadings never cross `tau_high = 0.78`.

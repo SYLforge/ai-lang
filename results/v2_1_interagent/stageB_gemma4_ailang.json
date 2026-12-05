@@ -1,0 +1,130 @@
+{
+  "model": "google/gemma-4-E4B-it",
+  "training_mode": "Strict-Isolation OPLoRA (k=16) + Compositional Op(16)xRole(8) + <REG> + CPUOffloadPLE",
+  "checkpoint_dir": "v2_1_interagent/checkpoints/Gemma4_E4B_AILang_v2_1",
+  "strict_isolation_qwen_stage4_outputs_used": 0,
+  "contamination_audit": {
+    "strict_isolation_qwen_stage4_outputs_used": 0,
+    "math500_checked": 500,
+    "math500_candidate_drops": 29,
+    "eval_domains_checked": [
+      "math500_500",
+      "task1b_relay_120",
+      "task1b_solve_120",
+      "gsm8k_100",
+      "v1_p3_mix_60",
+      "mmlu_200",
+      "arc_challenge_200"
+    ],
+    "total_eval_overlaps": 0,
+    "zero_contamination": true
+  },
+  "pool_counts": {
+    "solve_sft": 1234,
+    "relay_send_sft": 220,
+    "relay_recv_sft": 320,
+    "verify_sft": 580,
+    "replay_sft": 180,
+    "rl_solve": 95,
+    "rl_verify": 70
+  },
+  "oplora_layers_attached": 258,
+  "oplora_init_audit": {
+    "layers_checked": 258.0,
+    "max_rho_k": 0.0,
+    "mean_rho_k": 0.0,
+    "unprojected_mean_rho_k": 0.0
+  },
+  "oplora_final_audit": {
+    "layers_checked": 258.0,
+    "max_rho_k": 4.655145119748857e-15,
+    "mean_rho_k": 1.1076441679825255e-15,
+    "unprojected_mean_rho_k": 0.004200990627750809
+  },
+  "rl_stats": {
+    "prompts": 165,
+    "group_size": 4,
+    "rollout_accuracy": 0.7681818181818182,
+    "dapo_skipped": 16,
+    "rft_applied": 149
+  },
+  "total_train_tokens": 3385598,
+  "peak_vram_gb": 8.665249347686768,
+  "standalone_domains": {
+    "task1b_solve": {
+      "accuracy": 0.9916666666666667,
+      "tokens_per_sample": 41.4,
+      "retry_adjusted_tokens": 41.74789915966386,
+      "wall_clock_ms": 702.3995783083213,
+      "bits_per_sample": 476.06666666666666,
+      "pat_control_gap": null,
+      "op_utilization": 0.6875,
+      "role_utilization": 1.0,
+      "atom_utilization": 0.7916666666666666
+    },
+    "gsm8k": {
+      "accuracy": 0.75,
+      "tokens_per_sample": 59.18,
+      "retry_adjusted_tokens": 78.90666666666667,
+      "wall_clock_ms": 1145.7152161699833,
+      "bits_per_sample": 631.37,
+      "pat_control_gap": null,
+      "op_utilization": 0.5625,
+      "role_utilization": 1.0,
+      "atom_utilization": 0.7083333333333334
+    },
+    "math500": {
+      "accuracy": 0.34,
+      "tokens_per_sample": 77.23,
+      "retry_adjusted_tokens": 227.14705882352942,
+      "wall_clock_ms": 1671.148126199996,
+      "bits_per_sample": 888.74,
+      "pat_control_gap": null,
+      "op_utilization": 0.75,
+      "role_utilization": 1.0,
+      "atom_utilization": 0.8333333333333334
+    },
+    "v1_p3_mix": {
+      "accuracy": 0.8,
+      "tokens_per_sample": 70.06666666666666,
+      "retry_adjusted_tokens": 87.58333333333333,
+      "wall_clock_ms": 1275.6031874666858,
+      "bits_per_sample": 635.1166666666667,
+      "pat_control_gap": null,
+      "op_utilization": 0.75,
+      "role_utilization": 1.0,
+      "atom_utilization": 0.8333333333333334
+    }
+  },
+  "nonforgetting_audit": {
+    "base": {
+      "mmlu": {
+        "count": 200,
+        "accuracy": 0.675,
+        "stray_z_rate": 0.0
+      },
+      "arc_challenge": {
+        "count": 200,
+        "accuracy": 0.875,
+        "stray_z_rate": 0.0
+      }
+    },
+    "ai_lang_direct": {
+      "mmlu": {
+        "count": 200,
+        "accuracy": 0.65,
+        "stray_z_rate": 0.0
+      },
+      "arc_challenge": {
+        "count": 200,
+        "accuracy": 0.885,
+        "stray_z_rate": 0.0
+      }
+    },
+    "deltas": {
+      "mmlu": -0.025000000000000022,
+      "arc_challenge": 0.010000000000000009
+    },
+    "mean_delta": -0.007500000000000007
+  }
+}

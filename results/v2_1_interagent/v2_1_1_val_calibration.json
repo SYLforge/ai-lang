@@ -1,0 +1,210 @@
+{
+  "validation_overlap_audit": {
+    "seed": 20261,
+    "counts": {
+      "task1b_solve": 30,
+      "gsm8k": 60,
+      "math500": 60,
+      "vr": 40
+    },
+    "test_hashes_checked": 882,
+    "val_test_overlaps": 0,
+    "zero_overlap_verified": true
+  },
+  "delta_arb": 0.99,
+  "tau_both_low": 0.55,
+  "prefer_gemma_on_pure_state_trace": true,
+  "pure_state_trace_val_audit": {
+    "n_disagreements": 10,
+    "qwen_acc": 0.0,
+    "gemma_acc": 0.6,
+    "diff_arb_acc": 0.1,
+    "enabled": true
+  },
+  "prefer_clean_sympy_on_conflict": false,
+  "clean_sympy_val_audit": {
+    "n_disagreements": 6,
+    "clean_acc": 0.3333333333333333,
+    "enabled": false
+  },
+  "delta_arb_sweep": [
+    {
+      "delta_arb": 0.12,
+      "resolved": 32,
+      "correct": 15,
+      "precision": 0.46875
+    },
+    {
+      "delta_arb": 0.16,
+      "resolved": 28,
+      "correct": 13,
+      "precision": 0.4642857142857143
+    },
+    {
+      "delta_arb": 0.2,
+      "resolved": 23,
+      "correct": 10,
+      "precision": 0.43478260869565216
+    },
+    {
+      "delta_arb": 0.25,
+      "resolved": 13,
+      "correct": 6,
+      "precision": 0.46153846153846156
+    },
+    {
+      "delta_arb": 0.3,
+      "resolved": 12,
+      "correct": 6,
+      "precision": 0.5
+    },
+    {
+      "delta_arb": 0.38,
+      "resolved": 9,
+      "correct": 5,
+      "precision": 0.5555555555555556
+    },
+    {
+      "delta_arb": 0.99,
+      "resolved": 0,
+      "correct": 0,
+      "precision": 1.0
+    }
+  ],
+  "families": {
+    "symbolic_chain": {
+      "val_domains": [
+        "task1b_solve"
+      ],
+      "test_domains": [
+        "task1b_solve"
+      ],
+      "full_escalation_ref": {
+        "tau_conf": 1.01,
+        "tau_direct": -0.01,
+        "accuracy": 1.0,
+        "fast_path_rate": 0.0,
+        "escalation_rate": 1.0,
+        "stage2_rate": 1.0,
+        "direct_stage3_rate": 0.0,
+        "direct_stage3_precision": 0.0,
+        "fast_path_precision": 0.0,
+        "agree_rate": 1.0,
+        "tier3a_cpu_rate": 0.0,
+        "tier3a_cpu_precision": 0.0,
+        "tier3b_llm_rate": 0.0,
+        "est_e2e_ms": 1195.2991517333342
+      },
+      "calibrated_operating_point": {
+        "tau_conf": 0.8561,
+        "tau_direct": -0.01,
+        "accuracy": 1.0,
+        "fast_path_rate": 1.0,
+        "escalation_rate": 0.0,
+        "stage2_rate": 0.0,
+        "direct_stage3_rate": 0.0,
+        "direct_stage3_precision": 0.0,
+        "fast_path_precision": 1.0,
+        "agree_rate": 0.0,
+        "tier3a_cpu_rate": 0.0,
+        "tier3a_cpu_precision": 0.0,
+        "tier3b_llm_rate": 0.0,
+        "est_e2e_ms": 496.8868895333331
+      }
+    },
+    "arithmetic_word": {
+      "val_domains": [
+        "gsm8k",
+        "vr"
+      ],
+      "test_domains": [
+        "gsm8k",
+        "v1_p3_mix"
+      ],
+      "full_escalation_ref": {
+        "tau_conf": 1.01,
+        "tau_direct": -0.01,
+        "accuracy": 0.86,
+        "fast_path_rate": 0.0,
+        "escalation_rate": 1.0,
+        "stage2_rate": 1.0,
+        "direct_stage3_rate": 0.0,
+        "direct_stage3_precision": 0.0,
+        "fast_path_precision": 0.0,
+        "agree_rate": 0.69,
+        "tier3a_cpu_rate": 0.1,
+        "tier3a_cpu_precision": 0.6,
+        "tier3b_llm_rate": 0.21,
+        "est_e2e_ms": 1987.9361655699959
+      },
+      "calibrated_operating_point": {
+        "tau_conf": 0.9104,
+        "tau_direct": 0.9,
+        "accuracy": 0.86,
+        "fast_path_rate": 0.58,
+        "escalation_rate": 0.42000000000000004,
+        "stage2_rate": 0.19,
+        "direct_stage3_rate": 0.23,
+        "direct_stage3_precision": 0.7391304347826086,
+        "fast_path_precision": 0.9655172413793104,
+        "agree_rate": 0.08,
+        "tier3a_cpu_rate": 0.1,
+        "tier3a_cpu_precision": 0.6,
+        "tier3b_llm_rate": 0.01,
+        "est_e2e_ms": 1255.2088816897497
+      }
+    },
+    "competition_math": {
+      "val_domains": [
+        "math500"
+      ],
+      "test_domains": [
+        "math500"
+      ],
+      "full_escalation_ref": {
+        "tau_conf": 1.01,
+        "tau_direct": -0.01,
+        "accuracy": 0.6166666666666667,
+        "fast_path_rate": 0.0,
+        "escalation_rate": 1.0,
+        "stage2_rate": 1.0,
+        "direct_stage3_rate": 0.0,
+        "direct_stage3_precision": 0.0,
+        "fast_path_precision": 0.0,
+        "agree_rate": 0.3333333333333333,
+        "tier3a_cpu_rate": 0.0,
+        "tier3a_cpu_precision": 0.0,
+        "tier3b_llm_rate": 0.6666666666666666,
+        "est_e2e_ms": 4054.6592589166685
+      },
+      "calibrated_operating_point": {
+        "tau_conf": 0.8096,
+        "tau_direct": 0.7735,
+        "accuracy": 0.6333333333333333,
+        "fast_path_rate": 0.5333333333333333,
+        "escalation_rate": 0.4666666666666667,
+        "stage2_rate": 0.1,
+        "direct_stage3_rate": 0.36666666666666664,
+        "direct_stage3_precision": 0.5,
+        "fast_path_precision": 0.78125,
+        "agree_rate": 0.016666666666666666,
+        "tier3a_cpu_rate": 0.0,
+        "tier3a_cpu_precision": 0.0,
+        "tier3b_llm_rate": 0.08333333333333333,
+        "est_e2e_ms": 2689.159562064588
+      }
+    }
+  },
+  "locked_domain_tau_conf": {
+    "task1b_solve": 0.8561,
+    "gsm8k": 0.9104,
+    "v1_p3_mix": 0.9104,
+    "math500": 0.8096
+  },
+  "locked_domain_tau_direct": {
+    "task1b_solve": -0.01,
+    "gsm8k": 0.9,
+    "v1_p3_mix": 0.9,
+    "math500": 0.7735
+  }
+}

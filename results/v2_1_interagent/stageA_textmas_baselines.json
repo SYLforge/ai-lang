@@ -1,0 +1,76 @@
+{
+  "protocol": "TextMAS (Natural-Language Multi-Agent Baseline)",
+  "sender_model": "Qwen/Qwen3.5-4B (base EN-CoT)",
+  "receiver_model": "google/gemma-4-E4B-it (base verify+answer)",
+  "sequential_single_gpu": true,
+  "domains": {
+    "task1b_relay": {
+      "count": 120,
+      "textmas_accuracy": 0.7,
+      "sender_solo_accuracy": 0.06666666666666667,
+      "inter_agent_tokens": 127.88333333333334,
+      "inter_agent_utf8_bytes": 383.15,
+      "receiver_tokens": 7.658333333333333,
+      "total_tokens": 135.54166666666666,
+      "sender_ms": 968.8056101833328,
+      "receiver_ms": 105.06070090833332,
+      "e2e_ms": 1073.8663110916661,
+      "receiver_peak_vram_gb": 8.665249347686768
+    },
+    "task1b_solve": {
+      "count": 120,
+      "textmas_accuracy": 1.0,
+      "sender_solo_accuracy": 0.9583333333333334,
+      "inter_agent_tokens": 183.45833333333334,
+      "inter_agent_utf8_bytes": 534.4083333333333,
+      "receiver_tokens": 58.425,
+      "total_tokens": 241.88333333333333,
+      "sender_ms": 1408.8491663416667,
+      "receiver_ms": 869.7930613000003,
+      "e2e_ms": 2278.6422276416665,
+      "receiver_peak_vram_gb": 8.665249347686768
+    },
+    "gsm8k": {
+      "count": 100,
+      "textmas_accuracy": 0.93,
+      "sender_solo_accuracy": 0.85,
+      "inter_agent_tokens": 263.01,
+      "inter_agent_utf8_bytes": 792.67,
+      "receiver_tokens": 69.1,
+      "total_tokens": 332.11,
+      "sender_ms": 1793.499813770001,
+      "receiver_ms": 1149.0604996000004,
+      "e2e_ms": 2942.5603133700015,
+      "receiver_peak_vram_gb": 8.665249347686768
+    },
+    "math500": {
+      "count": 100,
+      "textmas_accuracy": 0.71,
+      "sender_solo_accuracy": 0.44,
+      "inter_agent_tokens": 445.22,
+      "inter_agent_utf8_bytes": 1157.87,
+      "receiver_tokens": 140.15,
+      "total_tokens": 585.37,
+      "sender_ms": 2496.802678089999,
+      "receiver_ms": 2098.9937394300005,
+      "e2e_ms": 4595.7964175199995,
+      "receiver_peak_vram_gb": 8.665249347686768
+    },
+    "v1_p3_mix": {
+      "count": 60,
+      "textmas_accuracy": 0.9,
+      "sender_solo_accuracy": 0.7,
+      "inter_agent_tokens": 308.21666666666664,
+      "inter_agent_utf8_bytes": 760.1,
+      "receiver_tokens": 67.73333333333333,
+      "total_tokens": 375.95,
+      "sender_ms": 1798.0054899,
+      "receiver_ms": 1058.8006291833342,
+      "e2e_ms": 2856.806119083334,
+      "receiver_peak_vram_gb": 8.665249347686768
+    }
+  },
+  "sender_peak_vram_gb": 3.964322566986084,
+  "receiver_peak_vram_gb": 8.665249347686768,
+  "peak_vram_gb": 8.665249347686768
+}

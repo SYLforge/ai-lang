@@ -1,0 +1,88 @@
+{
+  "audit": {
+    "seed": 314159,
+    "val_seed": 20261,
+    "svamp_seed": 42,
+    "counts": {
+      "gsm8k_train": 500,
+      "math_train": 500,
+      "vr_train": 200,
+      "total_train": 1200
+    },
+    "forbidden_counts": {
+      "frozen_eval_items": 600,
+      "math500_full": 500,
+      "gsm8k_test_full": 1319,
+      "svamp_eval": 100,
+      "general_eval": 550,
+      "disjoint_val": 190,
+      "val_test_overlaps": 0,
+      "svamp_vs_val_overlaps": 0
+    },
+    "train_eval_overlaps": 0,
+    "val_test_overlaps": 0,
+    "svamp_vs_val_overlaps": 0,
+    "zero_leakage_verified": true
+  },
+  "train_accuracy": {
+    "overall": 0.6391666531562805,
+    "gsm8k": 0.7879999876022339,
+    "math_train": 0.41200000047683716,
+    "vr_train": 0.8349999785423279
+  },
+  "val_accuracy_qwen_solo": {
+    "overall": 0.7105262875556946,
+    "gsm8k": 0.7333333492279053,
+    "math500": 0.5,
+    "vr": 0.7749999761581421,
+    "task1b_solve": 1.0
+  },
+  "ablation_modes": {
+    "scalar_only": {
+      "param_count": 150218,
+      "cv_oof_auroc": 0.8915964843079572,
+      "cv_gsm_oof_auroc": 0.8944066660281582,
+      "val_auroc_overall": 0.9232323232323232,
+      "val_auroc_gsm8k": 0.8352272727272727,
+      "val_auroc_math500": 0.9588888888888889,
+      "val_auroc_vr": 0.9713261648745519,
+      "val_ece": 0.13812896289813673
+    },
+    "hidden_only": {
+      "param_count": 185137,
+      "cv_oof_auroc": 0.8660267199821746,
+      "cv_gsm_oof_auroc": 0.8410353414423906,
+      "val_auroc_overall": 0.9353535353535354,
+      "val_auroc_gsm8k": 0.875,
+      "val_auroc_math500": 0.9788888888888889,
+      "val_auroc_vr": 0.956989247311828,
+      "val_ece": 0.12907836961903063
+    },
+    "full": {
+      "param_count": 188234,
+      "cv_oof_auroc": 0.8790344192152624,
+      "cv_gsm_oof_auroc": 0.8682358011684704,
+      "val_auroc_overall": 0.9372390572390572,
+      "val_auroc_gsm8k": 0.8622159090909091,
+      "val_auroc_math500": 0.9766666666666667,
+      "val_auroc_vr": 0.956989247311828,
+      "val_ece": 0.0980040918388649
+    }
+  },
+  "baselines": {
+    "raw_mean_ans_logprob_val_gsm8k_auroc": 0.6988636363636364,
+    "v2_1_1_gsm8k_gate_auroc": 0.756
+  },
+  "deployed_probe": {
+    "checkpoint": "v2_2_ecc_hsrm/checkpoints/hsrm_probe.pt",
+    "param_count": 188234,
+    "ensemble_total_params": 941170,
+    "param_limit_ok": true,
+    "infer_ms_per_sample": 0.1258893650000914,
+    "infer_ms_batch8_per_sample": 0.02724430437499592,
+    "latency_limit_ok": true,
+    "loaded_val_gsm8k_auroc": 0.8622159090909091,
+    "auroc_target_ge_0_85_ok": true
+  },
+  "peak_vram_gb": 4.836663246154785
+}

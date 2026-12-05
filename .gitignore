@@ -21,3 +21,11 @@ paper/*.log
 paper/*.out
 paper/*.pdf
 !paper/main_v2.pdf
+
+# AI-Lang 2.1 / 2.2 checkpoints, caches, HF staging & local sync logs
+v2_1_interagent/checkpoints/
+v2_1_interagent/cache/
+v2_2_ecc_hsrm/checkpoints/
+v2_2_ecc_hsrm/cache/
+release/hf_v2_2_*/
+results/v2_1_interagent/EXPERIMENT_LOG.md

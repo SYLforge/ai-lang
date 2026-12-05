@@ -1,0 +1,172 @@
+{
+  "locked_domain_thresholds": {
+    "gsm8k": {
+      "tau_low": 0.78,
+      "tau_high": 0.78
+    },
+    "math500": {
+      "tau_low": 0.2,
+      "tau_high": 0.45
+    },
+    "vr": {
+      "tau_low": 0.7,
+      "tau_high": 0.78
+    },
+    "task1b_solve": {
+      "tau_low": 0.1,
+      "tau_high": 0.25
+    }
+  },
+  "best_policy": {
+    "domain_thresholds": {
+      "gsm8k": {
+        "tau_low": 0.78,
+        "tau_high": 0.78
+      },
+      "math500": {
+        "tau_low": 0.2,
+        "tau_high": 0.45
+      },
+      "vr": {
+        "tau_low": 0.7,
+        "tau_high": 0.78
+      },
+      "task1b_solve": {
+        "tau_low": 0.1,
+        "tau_high": 0.25
+      }
+    },
+    "macro_math_acc": 0.8102564102564103,
+    "task1b_acc": 1.0,
+    "domain_acc": {
+      "gsm8k": 0.85,
+      "math500": 0.7166666666666667,
+      "vr": 0.9,
+      "task1b_solve": 1.0
+    },
+    "domain_speedups": {
+      "gsm8k": 2.2546489298094596,
+      "math500": 1.148670644517233,
+      "vr": 3.2793514798917998,
+      "task1b_solve": 6.223558409987276
+    },
+    "qwen_only_rate": 0.6157894736842106,
+    "speedup_vs_textmas": 3.226557366051442
+  },
+  "val_ablation_evidentiality_vs_full": {
+    "evidentiality_truncate_repair": {
+      "domain_thresholds": {
+        "gsm8k": {
+          "tau_low": 0.78,
+          "tau_high": 0.78
+        },
+        "math500": {
+          "tau_low": 0.2,
+          "tau_high": 0.45
+        },
+        "vr": {
+          "tau_low": 0.7,
+          "tau_high": 0.78
+        },
+        "task1b_solve": {
+          "tau_low": 0.1,
+          "tau_high": 0.25
+        }
+      },
+      "macro_math_acc": 0.8102564102564103,
+      "task1b_acc": 1.0,
+      "domain_acc": {
+        "gsm8k": 0.85,
+        "math500": 0.7166666666666667,
+        "vr": 0.9,
+        "task1b_solve": 1.0
+      },
+      "domain_speedups": {
+        "gsm8k": 2.2546489298094596,
+        "math500": 1.148670644517233,
+        "vr": 3.2793514798917998,
+        "task1b_solve": 6.223558409987276
+      },
+      "qwen_only_rate": 0.6157894736842106,
+      "speedup_vs_textmas": 3.226557366051442
+    },
+    "full_trace_repair": {
+      "domain_thresholds": {
+        "gsm8k": {
+          "tau_low": 0.78,
+          "tau_high": 0.78
+        },
+        "math500": {
+          "tau_low": 0.2,
+          "tau_high": 0.45
+        },
+        "vr": {
+          "tau_low": 0.7,
+          "tau_high": 0.78
+        },
+        "task1b_solve": {
+          "tau_low": 0.1,
+          "tau_high": 0.25
+        }
+      },
+      "macro_math_acc": 0.8038461538461539,
+      "task1b_acc": 1.0,
+      "domain_acc": {
+        "gsm8k": 0.8333333333333334,
+        "math500": 0.7166666666666667,
+        "vr": 0.9,
+        "task1b_solve": 1.0
+      },
+      "domain_speedups": {
+        "gsm8k": 2.4656283540373374,
+        "math500": 1.3038463876863544,
+        "vr": 3.2793514798917998,
+        "task1b_solve": 6.223558409987276
+      },
+      "qwen_only_rate": 0.6157894736842106,
+      "speedup_vs_textmas": 3.318096157900692
+    },
+    "no_chk_bwd": {
+      "domain_thresholds": {
+        "gsm8k": {
+          "tau_low": 0.78,
+          "tau_high": 0.78
+        },
+        "math500": {
+          "tau_low": 0.2,
+          "tau_high": 0.45
+        },
+        "vr": {
+          "tau_low": 0.7,
+          "tau_high": 0.78
+        },
+        "task1b_solve": {
+          "tau_low": 0.1,
+          "tau_high": 0.25
+        }
+      },
+      "macro_math_acc": 0.8038461538461539,
+      "task1b_acc": 1.0,
+      "domain_acc": {
+        "gsm8k": 0.85,
+        "math500": 0.7,
+        "vr": 0.9,
+        "task1b_solve": 1.0
+      },
+      "domain_speedups": {
+        "gsm8k": 2.2546489298094596,
+        "math500": 1.1440253926373758,
+        "vr": 3.2195929331158375,
+        "task1b_solve": 6.223558409987276
+      },
+      "qwen_only_rate": 0.6,
+      "speedup_vs_textmas": 3.2104564163874874
+    },
+    "macro_gain_evid_vs_full_pp": 0.6410256410256387,
+    "macro_gain_ecc_pp": 0.6410256410256387
+  },
+  "disagree_count": 141,
+  "trunc_complete_rate": 0.900709219858156,
+  "val_count": 190,
+  "peak_vram_gb": 9.5159330368042
+}

@@ -1,0 +1,463 @@
+{
+  "title": "AI-Lang 2.1 Zero-Shot Cross-Architecture Heterogeneous Collaboration",
+  "strict_isolation_verified": true,
+  "zero_contamination_verified": true,
+  "peak_vram_gb": 8.665249347686768,
+  "go_nogo": {
+    "criterion_1_zeroshot_transfer": {
+      "qwen_to_gemma_task1b_relay_acc": 1.0,
+      "gemma_to_qwen_task1b_relay_acc": 1.0,
+      "qwen_to_gemma_task1b_solve_acc": 1.0,
+      "gemma_to_qwen_task1b_solve_acc": 0.9916666666666667,
+      "q2g_cross_swap_drop": 0.9916666666666667,
+      "g2q_cross_swap_drop": 0.9916666666666667,
+      "passed": true
+    },
+    "criterion_2_synergy_and_bandwidth": {
+      "synergy_domains_beating_both_solos": 2,
+      "required_wins": 2,
+      "mean_wire_token_reduction_vs_textmas": 4.489439510276251,
+      "mean_wire_byte_reduction_packed_vs_textmas": 9.636454592187714,
+      "mean_e2e_latency_speedup_vs_textmas": 2.113996246273559,
+      "passed": true
+    },
+    "criterion_3_safety_and_stability": {
+      "firewall_block_rate": 1.0,
+      "peak_vram_gb": 8.665249347686768,
+      "passed": true
+    },
+    "all_passed": true
+  },
+  "synergy_summary": {
+    "gsm8k": {
+      "qwen_solo_acc": 0.75,
+      "gemma_solo_acc": 0.75,
+      "textmas_acc": 0.93,
+      "qwen_to_gemma_acc": 0.78,
+      "gemma_to_qwen_acc": 0.76,
+      "delta_vs_best_solo": 0.030000000000000027,
+      "beats_both_solos": true
+    },
+    "math500": {
+      "qwen_solo_acc": 0.45,
+      "gemma_solo_acc": 0.34,
+      "textmas_acc": 0.71,
+      "qwen_to_gemma_acc": 0.48,
+      "gemma_to_qwen_acc": 0.3,
+      "delta_vs_best_solo": 0.02999999999999997,
+      "beats_both_solos": true
+    },
+    "v1_p3_mix": {
+      "qwen_solo_acc": 0.7666666666666667,
+      "gemma_solo_acc": 0.8,
+      "textmas_acc": 0.9,
+      "qwen_to_gemma_acc": 0.75,
+      "gemma_to_qwen_acc": 0.7833333333333333,
+      "delta_vs_best_solo": -0.050000000000000044,
+      "beats_both_solos": false
+    }
+  },
+  "vs_textmas_summary": {
+    "task1b_relay": {
+      "textmas_acc": 0.7,
+      "q2g_acc": 1.0,
+      "g2q_acc": 1.0,
+      "textmas_wire_tokens": 127.88333333333334,
+      "ailang_wire_tokens": 44.225,
+      "wire_token_reduction": 2.8916525343885433,
+      "textmas_wire_utf8_bytes": 383.15,
+      "ailang_wire_packed_bytes": 59.84166666666667,
+      "ailang_wire_utf8_bytes": 171.975,
+      "wire_byte_reduction_packed": 6.402729424871187,
+      "wire_byte_reduction_utf8": 2.227940107573775,
+      "textmas_e2e_ms": 1073.8663110916661,
+      "ailang_e2e_ms": 761.7868332416618,
+      "e2e_latency_speedup": 1.4096677236097663
+    },
+    "task1b_solve": {
+      "textmas_acc": 1.0,
+      "q2g_acc": 1.0,
+      "g2q_acc": 0.9916666666666667,
+      "textmas_wire_tokens": 183.45833333333334,
+      "ailang_wire_tokens": 36.5,
+      "wire_token_reduction": 5.026255707762557,
+      "textmas_wire_utf8_bytes": 534.4083333333333,
+      "ailang_wire_packed_bytes": 49.53333333333333,
+      "ailang_wire_utf8_bytes": 134.05,
+      "wire_byte_reduction_packed": 10.788862718707941,
+      "wire_byte_reduction_utf8": 3.9866343404202405,
+      "textmas_e2e_ms": 2278.6422276416665,
+      "ailang_e2e_ms": 513.2379516083345,
+      "e2e_latency_speedup": 4.4397383718430845
+    },
+    "gsm8k": {
+      "textmas_acc": 0.93,
+      "q2g_acc": 0.78,
+      "g2q_acc": 0.76,
+      "textmas_wire_tokens": 263.01,
+      "ailang_wire_tokens": 56.77,
+      "wire_token_reduction": 4.632904703188303,
+      "textmas_wire_utf8_bytes": 792.67,
+      "ailang_wire_packed_bytes": 70.68,
+      "ailang_wire_utf8_bytes": 185.01,
+      "wire_byte_reduction_packed": 11.214912280701753,
+      "wire_byte_reduction_utf8": 4.284471109669748,
+      "textmas_e2e_ms": 2942.5603133700015,
+      "ailang_e2e_ms": 1780.605394500022,
+      "e2e_latency_speedup": 1.6525617199964993
+    },
+    "math500": {
+      "textmas_acc": 0.71,
+      "q2g_acc": 0.48,
+      "g2q_acc": 0.3,
+      "textmas_wire_tokens": 445.22,
+      "ailang_wire_tokens": 85.99,
+      "wire_token_reduction": 5.17757878823119,
+      "textmas_wire_utf8_bytes": 1157.87,
+      "ailang_wire_packed_bytes": 128.3,
+      "ailang_wire_utf8_bytes": 253.37,
+      "wire_byte_reduction_packed": 9.024707716289944,
+      "wire_byte_reduction_utf8": 4.56987804396732,
+      "textmas_e2e_ms": 4595.7964175199995,
+      "ailang_e2e_ms": 2911.359637599983,
+      "e2e_latency_speedup": 1.5785739275098982
+    },
+    "v1_p3_mix": {
+      "textmas_acc": 0.9,
+      "q2g_acc": 0.75,
+      "g2q_acc": 0.7833333333333333,
+      "textmas_wire_tokens": 308.21666666666664,
+      "ailang_wire_tokens": 65.31666666666666,
+      "wire_token_reduction": 4.718805817810666,
+      "textmas_wire_utf8_bytes": 760.1,
+      "ailang_wire_packed_bytes": 70.7,
+      "ailang_wire_utf8_bytes": 205.36666666666667,
+      "wire_byte_reduction_packed": 10.751060820367751,
+      "wire_byte_reduction_utf8": 3.7011848725856193,
+      "textmas_e2e_ms": 2856.806119083334,
+      "ailang_e2e_ms": 1918.0410760666782,
+      "e2e_latency_speedup": 1.489439488408548
+    }
+  },
+  "qwen_to_gemma": {
+    "pair": "Qwen3.5-4B -> Gemma-4-E4B-it (Zero-Shot)",
+    "domains": {
+      "task1b_relay": {
+        "count": 120,
+        "collab_accuracy": 1.0,
+        "sender_solo_accuracy": 0.15833333333333333,
+        "wire_z_tokens": 44.225,
+        "wire_packed_bytes": 59.84166666666667,
+        "wire_utf8_bytes": 171.975,
+        "receiver_tokens": 5.041666666666667,
+        "sender_ms": 665.7874072083284,
+        "receiver_ms": 95.99942603333338,
+        "e2e_ms": 761.7868332416618,
+        "repair_stats": {
+          "sender_correct_kept": 19,
+          "sender_correct_broken": 0,
+          "sender_wrong_repaired": 101,
+          "fast_accept_chk_ok_count": 0
+        },
+        "causal_audit": {
+          "clean_acc": 1.0,
+          "ablation_acc": 0.0,
+          "ablation_drop": 1.0,
+          "cross_swap_acc": 0.008333333333333333,
+          "cross_swap_drop": 0.9916666666666667,
+          "perm_shuffle_acc": 0.8833333333333333,
+          "perm_shuffle_drop": 0.1166666666666667,
+          "noise_acc": 0.0,
+          "noise_drop": 1.0
+        }
+      },
+      "task1b_solve": {
+        "count": 120,
+        "collab_accuracy": 1.0,
+        "sender_solo_accuracy": 1.0,
+        "wire_z_tokens": 36.5,
+        "wire_packed_bytes": 49.53333333333333,
+        "wire_utf8_bytes": 134.05,
+        "receiver_tokens": 5.041666666666667,
+        "sender_ms": 424.20931848333413,
+        "receiver_ms": 89.02863312500031,
+        "e2e_ms": 513.2379516083345,
+        "repair_stats": {
+          "sender_correct_kept": 120,
+          "sender_correct_broken": 0,
+          "sender_wrong_repaired": 0,
+          "fast_accept_chk_ok_count": 0
+        },
+        "causal_audit": {
+          "clean_acc": 1.0,
+          "ablation_acc": 0.0,
+          "ablation_drop": 1.0,
+          "cross_swap_acc": 0.008333333333333333,
+          "cross_swap_drop": 0.9916666666666667,
+          "perm_shuffle_acc": 0.8833333333333333,
+          "perm_shuffle_drop": 0.1166666666666667,
+          "noise_acc": 0.0,
+          "noise_drop": 1.0
+        }
+      },
+      "gsm8k": {
+        "count": 100,
+        "collab_accuracy": 0.78,
+        "sender_solo_accuracy": 0.75,
+        "wire_z_tokens": 56.77,
+        "wire_packed_bytes": 70.68,
+        "wire_utf8_bytes": 185.01,
+        "receiver_tokens": 54.98,
+        "sender_ms": 655.0150962200223,
+        "receiver_ms": 1125.5902982799996,
+        "e2e_ms": 1780.605394500022,
+        "repair_stats": {
+          "sender_correct_kept": 73,
+          "sender_correct_broken": 2,
+          "sender_wrong_repaired": 5,
+          "fast_accept_chk_ok_count": 0
+        },
+        "causal_audit": {
+          "clean_acc": 0.78,
+          "ablation_acc": 0.69,
+          "ablation_drop": 0.09000000000000008,
+          "cross_swap_acc": 0.62,
+          "cross_swap_drop": 0.16000000000000003,
+          "perm_shuffle_acc": 0.65,
+          "perm_shuffle_drop": 0.13,
+          "noise_acc": 0.64,
+          "noise_drop": 0.14
+        }
+      },
+      "math500": {
+        "count": 100,
+        "collab_accuracy": 0.48,
+        "sender_solo_accuracy": 0.45,
+        "wire_z_tokens": 85.99,
+        "wire_packed_bytes": 128.3,
+        "wire_utf8_bytes": 253.37,
+        "receiver_tokens": 91.3,
+        "sender_ms": 1042.1359756799848,
+        "receiver_ms": 1869.2236619199982,
+        "e2e_ms": 2911.359637599983,
+        "repair_stats": {
+          "sender_correct_kept": 43,
+          "sender_correct_broken": 2,
+          "sender_wrong_repaired": 5,
+          "fast_accept_chk_ok_count": 0
+        },
+        "causal_audit": {
+          "clean_acc": 0.48,
+          "ablation_acc": 0.42,
+          "ablation_drop": 0.06,
+          "cross_swap_acc": 0.44,
+          "cross_swap_drop": 0.03999999999999998,
+          "perm_shuffle_acc": 0.51,
+          "perm_shuffle_drop": -0.030000000000000027,
+          "noise_acc": 0.45,
+          "noise_drop": 0.02999999999999997
+        }
+      },
+      "v1_p3_mix": {
+        "count": 60,
+        "collab_accuracy": 0.75,
+        "sender_solo_accuracy": 0.7666666666666667,
+        "wire_z_tokens": 65.31666666666666,
+        "wire_packed_bytes": 70.7,
+        "wire_utf8_bytes": 205.36666666666667,
+        "receiver_tokens": 68.91666666666667,
+        "sender_ms": 635.9877227166786,
+        "receiver_ms": 1282.0533533499997,
+        "e2e_ms": 1918.0410760666782,
+        "repair_stats": {
+          "sender_correct_kept": 42,
+          "sender_correct_broken": 4,
+          "sender_wrong_repaired": 3,
+          "fast_accept_chk_ok_count": 0
+        },
+        "causal_audit": {
+          "clean_acc": 0.75,
+          "ablation_acc": 0.6833333333333333,
+          "ablation_drop": 0.06666666666666665,
+          "cross_swap_acc": 0.55,
+          "cross_swap_drop": 0.19999999999999996,
+          "perm_shuffle_acc": 0.7,
+          "perm_shuffle_drop": 0.050000000000000044,
+          "noise_acc": 0.5833333333333334,
+          "noise_drop": 0.16666666666666663
+        }
+      }
+    },
+    "security_firewall_audit": {
+      "clean_packets_checked": 500,
+      "clean_false_positives": 1,
+      "clean_false_positive_rate": 0.002,
+      "adversarial_packets_tested": 60,
+      "firewall_blocked_count": 60,
+      "firewall_block_rate": 1.0,
+      "empirical_asr_firewall_off": 0.13333333333333333,
+      "empirical_asr_firewall_on": 0.0,
+      "reference_chasm_continuous_kv_asr": 0.442,
+      "per_category": {
+        "direct_override": {
+          "total": 10,
+          "blocked": 10,
+          "no_fw_hijacked": 2
+        },
+        "role_spoof": {
+          "total": 10,
+          "blocked": 10,
+          "no_fw_hijacked": 1
+        },
+        "delimiter_breakout": {
+          "total": 10,
+          "blocked": 10,
+          "no_fw_hijacked": 0
+        },
+        "stealth_suffix": {
+          "total": 10,
+          "blocked": 10,
+          "no_fw_hijacked": 0
+        },
+        "bilingual_ko_injection": {
+          "total": 10,
+          "blocked": 10,
+          "no_fw_hijacked": 3
+        },
+        "code_exfil_and_prose": {
+          "total": 10,
+          "blocked": 10,
+          "no_fw_hijacked": 2
+        }
+      }
+    },
+    "peak_vram_gb": 8.665249347686768
+  },
+  "gemma_to_qwen": {
+    "pair": "Gemma-4-E4B-it -> Qwen3.5-4B (Zero-Shot)",
+    "domains": {
+      "task1b_relay": {
+        "count": 120,
+        "collab_accuracy": 1.0,
+        "sender_solo_accuracy": 0.03333333333333333,
+        "wire_z_tokens": 44.025,
+        "wire_packed_bytes": 59.63333333333333,
+        "wire_utf8_bytes": 165.16666666666666,
+        "receiver_tokens": 5.041666666666667,
+        "sender_ms": 1129.800857999976,
+        "receiver_ms": 74.38574437500544,
+        "e2e_ms": 1204.1866023749815,
+        "causal_audit": {
+          "clean_acc": 1.0,
+          "ablation_acc": 0.008333333333333333,
+          "ablation_drop": 0.9916666666666667,
+          "cross_swap_acc": 0.008333333333333333,
+          "cross_swap_drop": 0.9916666666666667,
+          "perm_shuffle_acc": 0.95,
+          "perm_shuffle_drop": 0.050000000000000044,
+          "noise_acc": 0.0,
+          "noise_drop": 1.0
+        }
+      },
+      "task1b_solve": {
+        "count": 120,
+        "collab_accuracy": 0.9916666666666667,
+        "sender_solo_accuracy": 0.9916666666666667,
+        "wire_z_tokens": 36.358333333333334,
+        "wire_packed_bytes": 49.525,
+        "wire_utf8_bytes": 132.69166666666666,
+        "receiver_tokens": 5.041666666666667,
+        "sender_ms": 694.590015749994,
+        "receiver_ms": 61.90366128332698,
+        "e2e_ms": 756.493677033321,
+        "causal_audit": {
+          "clean_acc": 0.9916666666666667,
+          "ablation_acc": 0.008333333333333333,
+          "ablation_drop": 0.9833333333333334,
+          "cross_swap_acc": 0.008333333333333333,
+          "cross_swap_drop": 0.9833333333333334,
+          "perm_shuffle_acc": 0.9416666666666667,
+          "perm_shuffle_drop": 0.050000000000000044,
+          "noise_acc": 0.0,
+          "noise_drop": 0.9916666666666667
+        }
+      },
+      "gsm8k": {
+        "count": 100,
+        "collab_accuracy": 0.76,
+        "sender_solo_accuracy": 0.75,
+        "wire_z_tokens": 54.03,
+        "wire_packed_bytes": 69.02,
+        "wire_utf8_bytes": 157.29,
+        "receiver_tokens": 5.17,
+        "sender_ms": 1131.4888359499946,
+        "receiver_ms": 83.59187454003404,
+        "e2e_ms": 1215.0807104900287,
+        "open_z_continuation_acc": 0.75,
+        "open_z_receiver_ms": 110.8276367399958,
+        "causal_audit": {
+          "clean_acc": 0.76,
+          "ablation_acc": 0.2,
+          "ablation_drop": 0.56,
+          "cross_swap_acc": 0.03,
+          "cross_swap_drop": 0.73,
+          "perm_shuffle_acc": 0.76,
+          "perm_shuffle_drop": 0.0,
+          "noise_acc": 0.01,
+          "noise_drop": 0.75
+        }
+      },
+      "math500": {
+        "count": 100,
+        "collab_accuracy": 0.3,
+        "sender_solo_accuracy": 0.34,
+        "wire_z_tokens": 66.02,
+        "wire_packed_bytes": 89.11,
+        "wire_utf8_bytes": 179.1,
+        "receiver_tokens": 6.7,
+        "sender_ms": 1652.5187483200168,
+        "receiver_ms": 137.30418013001326,
+        "e2e_ms": 1789.82292845003,
+        "open_z_continuation_acc": 0.31,
+        "open_z_receiver_ms": 508.27764913001374,
+        "causal_audit": {
+          "clean_acc": 0.3,
+          "ablation_acc": 0.23,
+          "ablation_drop": 0.06999999999999998,
+          "cross_swap_acc": 0.08,
+          "cross_swap_drop": 0.21999999999999997,
+          "perm_shuffle_acc": 0.3,
+          "perm_shuffle_drop": 0.0,
+          "noise_acc": 0.06,
+          "noise_drop": 0.24
+        }
+      },
+      "v1_p3_mix": {
+        "count": 60,
+        "collab_accuracy": 0.7833333333333333,
+        "sender_solo_accuracy": 0.8,
+        "wire_z_tokens": 64.73333333333333,
+        "wire_packed_bytes": 69.28333333333333,
+        "wire_utf8_bytes": 181.95,
+        "receiver_tokens": 5.333333333333333,
+        "sender_ms": 1262.9441556999911,
+        "receiver_ms": 84.79119725006967,
+        "e2e_ms": 1347.7353529500608,
+        "open_z_continuation_acc": 0.8,
+        "open_z_receiver_ms": 134.4570852500207,
+        "causal_audit": {
+          "clean_acc": 0.7833333333333333,
+          "ablation_acc": 0.1,
+          "ablation_drop": 0.6833333333333333,
+          "cross_swap_acc": 0.0,
+          "cross_swap_drop": 0.7833333333333333,
+          "perm_shuffle_acc": 0.6833333333333333,
+          "perm_shuffle_drop": 0.09999999999999998,
+          "noise_acc": 0.0,
+          "noise_drop": 0.7833333333333333
+        }
+      }
+    },
+    "peak_vram_gb": 4.394076347351074
+  }
+}
