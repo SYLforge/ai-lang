@@ -1,0 +1,802 @@
+{
+  "mode": "full",
+  "sender_model": "Qwen/Qwen3.5-2B",
+  "receiver_model": "Qwen/Qwen3.5-0.8B",
+  "cross_sender_model": "openbmb/MiniCPM5-1B",
+  "task": "structured_scenario",
+  "train_samples": 800,
+  "eval_samples": 200,
+  "baselines": {
+    "no_comm": {
+      "tier": "no_comm",
+      "accuracy": 0.03333333333333333,
+      "avg_utf8_bits": 0.0,
+      "avg_token_index_bits": 0.0,
+      "avg_tokens": 0.0,
+      "avg_latency_ms": 39.18035735000179,
+      "bits_per_correct": 0.0,
+      "samples": [
+        {
+          "id": "eval_sc_0000",
+          "lang": "en",
+          "msg": "",
+          "pred": "Sector 1",
+          "gold": "PROXY"
+        },
+        {
+          "id": "eval_sc_0001",
+          "lang": "ko",
+          "msg": "",
+          "pred": "제약 조치 (Restriction)",
+          "gold": "검증"
+        },
+        {
+          "id": "eval_sc_0002",
+          "lang": "en",
+          "msg": "",
+          "pred": "High",
+          "gold": "LOW"
+        }
+      ]
+    },
+    "nl_standard": {
+      "tier": "nl_standard",
+      "accuracy": 0.9166666666666666,
+      "avg_utf8_bits": 2460.4666666666667,
+      "avg_token_index_bits": 1401.5118322920862,
+      "avg_tokens": 78.20833333333333,
+      "avg_latency_ms": 304.83463309166723,
+      "bits_per_correct": 2684.145454545455,
+      "samples": [
+        {
+          "id": "eval_sc_0000",
+          "lang": "en",
+          "msg": "**Incident ID:** 4965  \n**Location:** Zurich Cluster  \n**Affected Sector:** PROXY  \n**Triage Priority:** CRITICAL  \n**Metric Code:** 70  \n**Required Action:** M",
+          "pred": "PROXY",
+          "gold": "PROXY"
+        },
+        {
+          "id": "eval_sc_0001",
+          "lang": "ko",
+          "msg": "- **구역 (Sector)**: 릴레이 구역  \n- **우선순위 (Priority)**: 긴급 단계  \n- **지표 (Metric)**: 23  \n- **조치 (Action)**: 검증 절차 수행",
+          "pred": "검증 절차 수행",
+          "gold": "검증"
+        },
+        {
+          "id": "eval_sc_0002",
+          "lang": "en",
+          "msg": "**Incident ID:** 7342  \n**Location:** Seoul Cluster  \n**Affected Sector:** CORE  \n**Triage Priority:** LOW  \n**Metric Code:** 30  \n**Action Required:** ARCHIVE ",
+          "pred": "LOW",
+          "gold": "LOW"
+        }
+      ]
+    },
+    "nl_en": {
+      "tier": "nl_standard",
+      "accuracy": 1.0,
+      "avg_utf8_bits": 2919.866666666667,
+      "avg_token_index_bits": 1519.337387505561,
+      "avg_tokens": 84.78333333333333,
+      "avg_latency_ms": 310.2337275166671,
+      "bits_per_correct": 2919.866666666667,
+      "samples": [
+        {
+          "id": "eval_sc_0000",
+          "lang": "en",
+          "msg": "**Incident ID:** 4965  \n**Location:** Zurich Cluster  \n**Affected Sector:** PROXY  \n**Triage Priority:** CRITICAL  \n**Metric Code:** 70  \n**Required Action:** M",
+          "pred": "PROXY",
+          "gold": "PROXY"
+        },
+        {
+          "id": "eval_sc_0002",
+          "lang": "en",
+          "msg": "**Incident ID:** 7342  \n**Location:** Seoul Cluster  \n**Affected Sector:** CORE  \n**Triage Priority:** LOW  \n**Metric Code:** 30  \n**Action Required:** ARCHIVE ",
+          "pred": "LOW",
+          "gold": "LOW"
+        },
+        {
+          "id": "eval_sc_0004",
+          "lang": "en",
+          "msg": "**Incident ID:** #3412  \n**Location:** Munich Cluster  \n**Affected Sector:** NODE  \n**Triage Priority:** HIGH  \n**Metric Code:** 21  \n**Action Required:** ARCHI",
+          "pred": "NODE",
+          "gold": "NODE"
+        }
+      ]
+    },
+    "nl_ko": {
+      "tier": "nl_standard",
+      "accuracy": 0.85,
+      "avg_utf8_bits": 1972.9333333333334,
+      "avg_token_index_bits": 1263.9740168908068,
+      "avg_tokens": 70.53333333333333,
+      "avg_latency_ms": 327.12595658332856,
+      "bits_per_correct": 2321.098039215686,
+      "samples": [
+        {
+          "id": "eval_sc_0001",
+          "lang": "ko",
+          "msg": "- **구역 (Sector)**: 릴레이 구역  \n- **우선순위 (Priority)**: 긴급 단계  \n- **지표 (Metric)**: 23  \n- **조치 (Action)**: 검증 절차 수행",
+          "pred": "검증 절차 수행",
+          "gold": "검증"
+        },
+        {
+          "id": "eval_sc_0003",
+          "lang": "ko",
+          "msg": "- **구역 (Sector)**: 궤도 구역  \n- **우선순위 (Priority)**: 긴급 단계  \n- **지표 (Metric)**: 77 (지난 주 평균 기준선 대비)  \n- **조치 (Action)**: 재시작 절차 수행",
+          "pred": "77",
+          "gold": "77"
+        },
+        {
+          "id": "eval_sc_0005",
+          "lang": "ko",
+          "msg": "- **경고 대상**: 대전 센터 감시 데몬 (Remote Control Report #3264)\n- **영향 구역**: 노드 구역 (Node Zone)\n- **위험 우선순위**: 보통 (Normal)\n- **핵심 측정 지표 (Metric)**: 33 (Last week's baseli",
+          "pred": "제한 절차",
+          "gold": "제한"
+        }
+      ]
+    },
+    "shorthand": {
+      "tier": "shorthand",
+      "accuracy": 0.5083333333333333,
+      "avg_utf8_bits": 236.4,
+      "avg_token_index_bits": 248.6432819143661,
+      "avg_tokens": 13.875,
+      "avg_latency_ms": 76.40582508333107,
+      "bits_per_correct": 465.0491803278689,
+      "samples": [
+        {
+          "id": "eval_sc_0000",
+          "lang": "en",
+          "msg": "SECTOR:PROXY|ACTION:MIGRATE|PRIORITY:CRITICAL|METRIC:",
+          "pred": "PROXY",
+          "gold": "PROXY"
+        },
+        {
+          "id": "eval_sc_0001",
+          "lang": "ko",
+          "msg": "DEMON|SIGNAL|PRIORITY|23|ACTION|VERIFY|CORE|REBOOT",
+          "pred": "CORE",
+          "gold": "검증"
+        },
+        {
+          "id": "eval_sc_0002",
+          "lang": "en",
+          "msg": "CORE|ARCHIVE|LOW|30",
+          "pred": "30",
+          "gold": "LOW"
+        }
+      ]
+    }
+  },
+  "neural_tiers": [
+    {
+      "label": "tier2_raw_mse_m4",
+      "mode": "raw_mse",
+      "num_packets": 4,
+      "residual_dtype": "bf16",
+      "accuracy": 0.34,
+      "breakdown": {
+        "lang_acc": {
+          "en": 0.45,
+          "ko": 0.23
+        },
+        "field_acc": {
+          "sector": 0.2,
+          "action": 0.46,
+          "priority": 0.7,
+          "metric": 0.0
+        }
+      },
+      "causal_audit": {
+        "clean_acc": 0.34,
+        "zero_acc": 0.11,
+        "shuffle_acc": 0.105,
+        "noise_acc": 0.125,
+        "delta_zero": 0.23000000000000004,
+        "delta_shuffle": 0.23500000000000004,
+        "delta_noise": 0.21500000000000002
+      },
+      "info_metrics": {
+        "shannon_entropy_bits": -0.0,
+        "perplexity": 1.0,
+        "codebook_utilization": 7.8125e-05,
+        "unique_codes": 1.0,
+        "bits_per_transmission": 2048.0,
+        "bits_per_correct_answer": 6023.529411764705,
+        "compression_vs_nl": 1.2013997395833333,
+        "effective_rank": 3.3266448974609375,
+        "isotropy": 0.1039576530456543,
+        "topographic_similarity": 0.9025757448699075
+      },
+      "avg_latency_ms": 22.277595052883086,
+      "peak_vram_gb": 9.672037124633789,
+      "flow_recon_accuracy": null,
+      "flow_recon_bits": null,
+      "interpreter": null
+    },
+    {
+      "label": "tier3_fsq_only_m2",
+      "mode": "fsq_only",
+      "num_packets": 2,
+      "residual_dtype": "none",
+      "accuracy": 0.235,
+      "breakdown": {
+        "lang_acc": {
+          "en": 0.34,
+          "ko": 0.13
+        },
+        "field_acc": {
+          "sector": 0.36,
+          "action": 0.26,
+          "priority": 0.32,
+          "metric": 0.0
+        }
+      },
+      "causal_audit": {
+        "clean_acc": 0.235,
+        "zero_acc": 0.125,
+        "shuffle_acc": 0.13,
+        "noise_acc": 0.145,
+        "delta_zero": 0.10999999999999999,
+        "delta_shuffle": 0.10499999999999998,
+        "delta_noise": 0.09
+      },
+      "info_metrics": {
+        "shannon_entropy_bits": 4.644650936126709,
+        "perplexity": 25.01377569883235,
+        "codebook_utilization": 0.002890625,
+        "unique_codes": 37.0,
+        "bits_per_transmission": 27.287712379549447,
+        "bits_per_correct_answer": 116.11792501935936,
+        "compression_vs_nl": 90.16756818760092,
+        "effective_rank": 0.0,
+        "isotropy": 0.0,
+        "topographic_similarity": 0.7878844293763824
+      },
+      "avg_latency_ms": 22.260890471150454,
+      "peak_vram_gb": 9.570315837860107,
+      "flow_recon_accuracy": null,
+      "flow_recon_bits": null,
+      "interpreter": null
+    },
+    {
+      "label": "tier3_fsq_only_m4",
+      "mode": "fsq_only",
+      "num_packets": 4,
+      "residual_dtype": "none",
+      "accuracy": 0.69,
+      "breakdown": {
+        "lang_acc": {
+          "en": 0.88,
+          "ko": 0.5
+        },
+        "field_acc": {
+          "sector": 0.88,
+          "action": 1.0,
+          "priority": 0.88,
+          "metric": 0.0
+        }
+      },
+      "causal_audit": {
+        "clean_acc": 0.69,
+        "zero_acc": 0.08,
+        "shuffle_acc": 0.065,
+        "noise_acc": 0.12,
+        "delta_zero": 0.61,
+        "delta_shuffle": 0.625,
+        "delta_noise": 0.57
+      },
+      "info_metrics": {
+        "shannon_entropy_bits": 7.236810684204102,
+        "perplexity": 150.83325000250852,
+        "codebook_utilization": 0.0171875,
+        "unique_codes": 220.0,
+        "bits_per_transmission": 54.575424759098894,
+        "bits_per_correct_answer": 79.09481849144768,
+        "compression_vs_nl": 45.08378409380046,
+        "effective_rank": 0.0,
+        "isotropy": 0.0,
+        "topographic_similarity": 0.6015133049275798
+      },
+      "avg_latency_ms": 21.74864801922966,
+      "peak_vram_gb": 9.67003583908081,
+      "flow_recon_accuracy": null,
+      "flow_recon_bits": null,
+      "interpreter": null
+    },
+    {
+      "label": "tier4_ailang_m4_int4",
+      "mode": "ailang",
+      "num_packets": 4,
+      "residual_dtype": "int4",
+      "accuracy": 0.595,
+      "breakdown": {
+        "lang_acc": {
+          "en": 0.67,
+          "ko": 0.52
+        },
+        "field_acc": {
+          "sector": 1.0,
+          "action": 1.0,
+          "priority": 0.34,
+          "metric": 0.04
+        }
+      },
+      "causal_audit": {
+        "clean_acc": 0.595,
+        "zero_acc": 0.145,
+        "shuffle_acc": 0.105,
+        "noise_acc": 0.155,
+        "delta_zero": 0.44999999999999996,
+        "delta_shuffle": 0.49,
+        "delta_noise": 0.43999999999999995
+      },
+      "info_metrics": {
+        "shannon_entropy_bits": 8.072853088378906,
+        "perplexity": 269.25943502132725,
+        "codebook_utilization": 0.03078125,
+        "unique_codes": 394.0,
+        "bits_per_transmission": 630.575424759099,
+        "bits_per_correct_answer": 1059.790629847225,
+        "compression_vs_nl": 3.90193872145691,
+        "effective_rank": 23.209043502807617,
+        "isotropy": 0.725282609462738,
+        "topographic_similarity": 0.7722671928961495
+      },
+      "avg_latency_ms": 21.823998153840087,
+      "peak_vram_gb": 9.699944972991943,
+      "flow_recon_accuracy": 0.35,
+      "flow_recon_bits": 54.575424759098894,
+      "interpreter": null
+    },
+    {
+      "label": "tier4_ailang_m4_int8",
+      "mode": "ailang",
+      "num_packets": 4,
+      "residual_dtype": "int8",
+      "accuracy": 0.82,
+      "breakdown": {
+        "lang_acc": {
+          "en": 1.0,
+          "ko": 0.64
+        },
+        "field_acc": {
+          "sector": 1.0,
+          "action": 1.0,
+          "priority": 1.0,
+          "metric": 0.28
+        }
+      },
+      "causal_audit": {
+        "clean_acc": 0.82,
+        "zero_acc": 0.12,
+        "shuffle_acc": 0.08,
+        "noise_acc": 0.15,
+        "delta_zero": 0.7,
+        "delta_shuffle": 0.74,
+        "delta_noise": 0.6699999999999999
+      },
+      "info_metrics": {
+        "shannon_entropy_bits": 8.194666862487793,
+        "perplexity": 292.98172391691287,
+        "codebook_utilization": 0.03328125,
+        "unique_codes": 426.0,
+        "bits_per_transmission": 1142.575424759099,
+        "bits_per_correct_answer": 1393.3846643403647,
+        "compression_vs_nl": 2.153439163270497,
+        "effective_rank": 23.250585556030273,
+        "isotropy": 0.726580798625946,
+        "topographic_similarity": 0.648756347524575
+      },
+      "avg_latency_ms": 21.92251439903386,
+      "peak_vram_gb": 9.699944972991943,
+      "flow_recon_accuracy": 0.39,
+      "flow_recon_bits": 54.575424759098894,
+      "interpreter": {
+        "token_f1": 0.8796875,
+        "answer_recovery_rate": 0.7875,
+        "examples": [
+          {
+            "lang": "en",
+            "gold_rationale": "Sector: PROXY | Action: MIGRATE | Priority: CRITICAL | Metric: 70",
+            "decoded": "Sector: PROXY | Action: MIGRATE | Priority: CRITICAL | Metric: 55"
+          },
+          {
+            "lang": "ko",
+            "gold_rationale": "구역: 릴레이 | 조치: 검증 | 우선순위: 긴급 | 지표: 23",
+            "decoded": "구역: 릴레이 | 조치: 검증 | 우선순위: 높음 | 지표: 25"
+          },
+          {
+            "lang": "en",
+            "gold_rationale": "Sector: CORE | Action: ARCHIVE | Priority: LOW | Metric: 30",
+            "decoded": "Sector: CORE | Action: ARCHIVE | Priority: LOW | Metric: 31"
+          },
+          {
+            "lang": "ko",
+            "gold_rationale": "구역: 궤도 | 조치: 재시작 | 우선순위: 긴급 | 지표: 77",
+            "decoded": "구역: 궤도 | 조치: 재시작 | 우선순위: 긴급 | 지표: 77"
+          }
+        ]
+      }
+    },
+    {
+      "label": "tier4_ailang_m8_int8",
+      "mode": "ailang",
+      "num_packets": 8,
+      "residual_dtype": "int8",
+      "accuracy": 0.68,
+      "breakdown": {
+        "lang_acc": {
+          "en": 0.86,
+          "ko": 0.5
+        },
+        "field_acc": {
+          "sector": 0.98,
+          "action": 1.0,
+          "priority": 0.74,
+          "metric": 0.0
+        }
+      },
+      "causal_audit": {
+        "clean_acc": 0.68,
+        "zero_acc": 0.125,
+        "shuffle_acc": 0.11,
+        "noise_acc": 0.175,
+        "delta_zero": 0.555,
+        "delta_shuffle": 0.5700000000000001,
+        "delta_noise": 0.5050000000000001
+      },
+      "info_metrics": {
+        "shannon_entropy_bits": 8.771832466125488,
+        "perplexity": 437.1039078531107,
+        "codebook_utilization": 0.0578125,
+        "unique_codes": 740.0,
+        "bits_per_transmission": 2285.150849518198,
+        "bits_per_correct_answer": 3360.51595517382,
+        "compression_vs_nl": 1.0767195816352484,
+        "effective_rank": 28.903940200805664,
+        "isotropy": 0.903248131275177,
+        "topographic_similarity": 0.7923939226744368
+      },
+      "avg_latency_ms": 22.019110370199368,
+      "peak_vram_gb": 9.910838603973389,
+      "flow_recon_accuracy": 0.415,
+      "flow_recon_bits": 109.15084951819779,
+      "interpreter": null
+    }
+  ],
+  "cross_architecture": {
+    "label": "cross_arch_minicpm5_to_qwen35",
+    "mode": "ailang",
+    "num_packets": 4,
+    "residual_dtype": "int8",
+    "accuracy": 0.14,
+    "breakdown": {
+      "lang_acc": {
+        "en": 0.22,
+        "ko": 0.06
+      },
+      "field_acc": {
+        "sector": 0.1,
+        "action": 0.12,
+        "priority": 0.34,
+        "metric": 0.0
+      }
+    },
+    "causal_audit": {
+      "clean_acc": 0.14,
+      "zero_acc": 0.135,
+      "shuffle_acc": 0.15,
+      "noise_acc": 0.155,
+      "delta_zero": 0.0050000000000000044,
+      "delta_shuffle": -0.009999999999999981,
+      "delta_noise": -0.014999999999999986
+    },
+    "info_metrics": {
+      "shannon_entropy_bits": 5.447678565979004,
+      "perplexity": 43.643005923742955,
+      "codebook_utilization": 0.006640625,
+      "unique_codes": 85.0,
+      "bits_per_transmission": 1142.575424759099,
+      "bits_per_correct_answer": 8161.253033993563,
+      "compression_vs_nl": 2.153439163270497,
+      "effective_rank": 8.428050994873047,
+      "isotropy": 0.2633765935897827,
+      "topographic_similarity": 0.9748485257271162
+    },
+    "avg_latency_ms": 15.220412524036838,
+    "peak_vram_gb": 7.552582740783691,
+    "flow_recon_accuracy": 0.14,
+    "flow_recon_bits": 54.575424759098894,
+    "interpreter": null
+  },
+  "multihop_shannon_boundary": {
+    "task": "asymmetric_multihop",
+    "train_samples": 600,
+    "eval_samples": 120,
+    "baselines": {
+      "no_comm": {
+        "tier": "no_comm",
+        "accuracy": 0.0,
+        "avg_utf8_bits": 0.0,
+        "avg_token_index_bits": 0.0,
+        "avg_tokens": 0.0,
+        "avg_latency_ms": 10.81740885833066,
+        "bits_per_correct": 0.0,
+        "samples": [
+          {
+            "id": "mh_ev_mh_0000",
+            "lang": "en",
+            "msg": "",
+            "pred": "1",
+            "gold": "24"
+          },
+          {
+            "id": "mh_ev_mh_0001",
+            "lang": "ko",
+            "msg": "",
+            "pred": "1",
+            "gold": "-2"
+          },
+          {
+            "id": "mh_ev_mh_0002",
+            "lang": "en",
+            "msg": "",
+            "pred": "1",
+            "gold": "28"
+          }
+        ]
+      },
+      "nl_standard": {
+        "tier": "nl_standard",
+        "accuracy": 0.7583333333333333,
+        "avg_utf8_bits": 2132.4666666666667,
+        "avg_token_index_bits": 1577.1301503289,
+        "avg_tokens": 88.00833333333334,
+        "avg_latency_ms": 297.7599571166517,
+        "bits_per_correct": 2812.0439560439563,
+        "samples": [
+          {
+            "id": "mh_ev_mh_0000",
+            "lang": "en",
+            "msg": "Here is the summary of the key state fields and values from the report:\n\n*   **Node Orion**: Holds a standby value of **87**.\n*   **Node Beta**: Holds a base va",
+            "pred": "24",
+            "gold": "24"
+          },
+          {
+            "id": "mh_ev_mh_0001",
+            "lang": "ko",
+            "msg": "- **아라**: 7\n- **마루**: -3 (아라의 값 7에서 10을 뺀 값)\n- **은하**: -2 (마루의 값 -2에 4를 더한 값)\n- **바다**: 12 (비공개 다중 노드 원장의 보조 노드 바다의 예비 수치)",
+            "pred": "-2",
+            "gold": "-2"
+          },
+          {
+            "id": "mh_ev_mh_0002",
+            "lang": "en",
+            "msg": "Here is the summary of the key state fields and values for all nodes in the system:\n\n*   **Lyra**: Base value is **11**.\n*   **Flux**: Computed as Lyra + 12, re",
+            "pred": "10",
+            "gold": "28"
+          }
+        ]
+      },
+      "nl_en": {
+        "tier": "nl_standard",
+        "accuracy": 0.7666666666666667,
+        "avg_utf8_bits": 2505.2,
+        "avg_token_index_bits": 1714.9666363390857,
+        "avg_tokens": 95.7,
+        "avg_latency_ms": 315.3496587666723,
+        "bits_per_correct": 3267.652173913043,
+        "samples": [
+          {
+            "id": "mh_ev_mh_0000",
+            "lang": "en",
+            "msg": "Here is the summary of the key state fields and values from the report:\n\n*   **Node Orion**: Holds a standby value of **87**.\n*   **Node Beta**: Holds a base va",
+            "pred": "24",
+            "gold": "24"
+          },
+          {
+            "id": "mh_ev_mh_0002",
+            "lang": "en",
+            "msg": "Here is the summary of the key state fields and values for all nodes in the system:\n\n*   **Lyra**: Base value is **11**.\n*   **Flux**: Computed as Lyra + 12, re",
+            "pred": "10",
+            "gold": "28"
+          },
+          {
+            "id": "mh_ev_mh_0004",
+            "lang": "en",
+            "msg": "Here is the summary of the key state fields and values from the report:\n\n*   **Zephyr**: 34\n*   **Pulse**: 22 (calculated as Zephyr minus 12)\n*   **Gamma**: 52 ",
+            "pred": "52",
+            "gold": "52"
+          }
+        ]
+      },
+      "nl_ko": {
+        "tier": "nl_standard",
+        "accuracy": 0.8,
+        "avg_utf8_bits": 1741.0666666666666,
+        "avg_token_index_bits": 1431.5282284871541,
+        "avg_tokens": 79.88333333333334,
+        "avg_latency_ms": 316.41254028333304,
+        "bits_per_correct": 2176.333333333333,
+        "samples": [
+          {
+            "id": "mh_ev_mh_0001",
+            "lang": "ko",
+            "msg": "- **아라**: 7\n- **마루**: -3 (아라의 값 7에서 10을 뺀 값)\n- **은하**: -2 (마루의 값 -3에 2를 곱한 후 4를 더한 값)\n- **바다**: 12 (비공개 다중 노드 원장의 보조 노드 바다의 예비 수치)",
+            "pred": "4",
+            "gold": "-2"
+          },
+          {
+            "id": "mh_ev_mh_0003",
+            "lang": "ko",
+            "msg": "- **노드 아라**: 자람의 값에서 13를 뺀 값 (22)\n- **노드 파랑**: 예비 수치가 95\n- **노드 자람**: 초기 기준값 35\n\n모든 노드의 최종 상태는 다음과 같습니다:\n- **자람**: 35\n- **아라**: 22\n- **파랑**: 95",
+            "pred": "22",
+            "gold": "22"
+          },
+          {
+            "id": "mh_ev_mh_0005",
+            "lang": "ko",
+            "msg": "- **비공개 다중 노드 원장**: 보조 노드 마루의 예비 수치는 13입니다.\n- **노드 서율**: 노드 누리의 값에서 16를 뺀 값입니다.\n- **노드 누리**: 다온의 값에서 6를 뺀 값입니다.\n- **노드 차오름**: 노드 서율의 2 배에 2 를 더한 값입니다",
+            "pred": "14",
+            "gold": "46"
+          }
+        ]
+      },
+      "shorthand": {
+        "tier": "shorthand",
+        "accuracy": 0.30833333333333335,
+        "avg_utf8_bits": 236.26666666666668,
+        "avg_token_index_bits": 346.0099004177698,
+        "avg_tokens": 19.308333333333334,
+        "avg_latency_ms": 76.78499018333393,
+        "bits_per_correct": 766.2702702702703,
+        "samples": [
+          {
+            "id": "mh_ev_mh_0000",
+            "lang": "en",
+            "msg": "ORION|87|BETA|33|ZEPHYR|24|",
+            "pred": "33",
+            "gold": "24"
+          },
+          {
+            "id": "mh_ev_mh_0001",
+            "lang": "ko",
+            "msg": "ARA|7|MARU|-3|HEAVY|-2|SEA|12",
+            "pred": "12",
+            "gold": "-2"
+          },
+          {
+            "id": "mh_ev_mh_0002",
+            "lang": "en",
+            "msg": "LYRA|FLUX|KESTREL|NOVA|HELIOS|11|2",
+            "pred": "11",
+            "gold": "28"
+          }
+        ]
+      }
+    },
+    "neural_tiers": [
+      {
+        "label": "tier3_fsq_only_m4",
+        "mode": "fsq_only",
+        "num_packets": 4,
+        "residual_dtype": "none",
+        "accuracy": 0.10833333333333334,
+        "breakdown": {
+          "lang_acc": {
+            "en": 0.16666666666666666,
+            "ko": 0.05
+          },
+          "field_acc": {}
+        },
+        "causal_audit": {
+          "clean_acc": 0.10833333333333334,
+          "zero_acc": 0.008333333333333333,
+          "shuffle_acc": 0.0,
+          "noise_acc": 0.008333333333333333,
+          "delta_zero": 0.1,
+          "delta_shuffle": 0.10833333333333334,
+          "delta_noise": 0.1
+        },
+        "info_metrics": {
+          "shannon_entropy_bits": 6.856645584106445,
+          "perplexity": 115.89267585866283,
+          "codebook_utilization": 0.015,
+          "unique_codes": 192.0,
+          "bits_per_transmission": 54.575424759098894,
+          "bits_per_correct_answer": 503.77315162245134,
+          "compression_vs_nl": 39.073752995594205,
+          "effective_rank": 0.0,
+          "isotropy": 0.0,
+          "topographic_similarity": 0.805991520270197
+        },
+        "avg_latency_ms": 22.45931328126005,
+        "peak_vram_gb": 11.597379207611084,
+        "flow_recon_accuracy": null,
+        "flow_recon_bits": null,
+        "interpreter": null
+      },
+      {
+        "label": "tier4_ailang_m4_int8",
+        "mode": "ailang",
+        "num_packets": 4,
+        "residual_dtype": "int8",
+        "accuracy": 0.03333333333333333,
+        "breakdown": {
+          "lang_acc": {
+            "en": 0.016666666666666666,
+            "ko": 0.05
+          },
+          "field_acc": {}
+        },
+        "causal_audit": {
+          "clean_acc": 0.03333333333333333,
+          "zero_acc": 0.008333333333333333,
+          "shuffle_acc": 0.0,
+          "noise_acc": 0.008333333333333333,
+          "delta_zero": 0.025,
+          "delta_shuffle": 0.03333333333333333,
+          "delta_noise": 0.025
+        },
+        "info_metrics": {
+          "shannon_entropy_bits": 8.14038372039795,
+          "perplexity": 282.1627478404246,
+          "codebook_utilization": 0.02625,
+          "unique_codes": 336.0,
+          "bits_per_transmission": 1142.575424759099,
+          "bits_per_correct_answer": 34277.26274277297,
+          "compression_vs_nl": 1.866368399369588,
+          "effective_rank": 23.195140838623047,
+          "isotropy": 0.7248481512069702,
+          "topographic_similarity": 0.769829092284724
+        },
+        "avg_latency_ms": 22.342323914045892,
+        "peak_vram_gb": 11.624667644500732,
+        "flow_recon_accuracy": 0.05,
+        "flow_recon_bits": 54.575424759098894,
+        "interpreter": null
+      },
+      {
+        "label": "tier4_ailang_m8_int8",
+        "mode": "ailang",
+        "num_packets": 8,
+        "residual_dtype": "int8",
+        "accuracy": 0.008333333333333333,
+        "breakdown": {
+          "lang_acc": {
+            "en": 0.0,
+            "ko": 0.016666666666666666
+          },
+          "field_acc": {}
+        },
+        "causal_audit": {
+          "clean_acc": 0.008333333333333333,
+          "zero_acc": 0.008333333333333333,
+          "shuffle_acc": 0.008333333333333333,
+          "noise_acc": 0.008333333333333333,
+          "delta_zero": 0.0,
+          "delta_shuffle": 0.0,
+          "delta_noise": 0.0
+        },
+        "info_metrics": {
+          "shannon_entropy_bits": 9.195993423461914,
+          "perplexity": 586.5024901827602,
+          "codebook_utilization": 0.053203125,
+          "unique_codes": 681.0,
+          "bits_per_transmission": 2285.150849518198,
+          "bits_per_correct_answer": 274218.10194218374,
+          "compression_vs_nl": 0.933184199684794,
+          "effective_rank": 27.332054138183594,
+          "isotropy": 0.8541266918182373,
+          "topographic_similarity": 0.9063821321656802
+        },
+        "avg_latency_ms": 20.8618303828203,
+        "peak_vram_gb": 11.827857494354248,
+        "flow_recon_accuracy": 0.008333333333333333,
+        "flow_recon_bits": 109.15084951819779,
+        "interpreter": null
+      }
+    ]
+  }
+}

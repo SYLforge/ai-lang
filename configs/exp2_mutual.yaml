@@ -1,0 +1,37 @@
+experiment: phase2_mutual_coevolution
+seed: 42
+vram_limit_gb: 14.5
+
+models:
+  backbone: "Qwen/Qwen3.5-0.8B"
+  scale4b_backbone: "Qwen/Qwen3.5-4B"
+  gemma_baseline: "google/gemma-4-E4B-it"
+  dtype: "bfloat16"
+  lora_r: 16
+  lora_alpha: 32
+
+protocol:
+  fsq_levels: [8, 8, 8, 5, 5]
+  residual_dim: 32
+  num_packets: 4
+  residual_precision: "int8"
+  flow_steps: 4
+
+coevolution:
+  quick:
+    rounds: 2
+    tasks_per_round: 160
+    eval_samples: 80
+    teacher_candidates: 4
+    student_epochs: 3
+    lr_codec: 8.0e-4
+    lr_lora: 2.0e-4
+  full:
+    rounds: 3
+    tasks_per_round: 120
+    eval_samples: 60
+    teacher_candidates: 3
+    student_epochs: 3
+    lr_codec: 1.0e-3
+    lr_lora: 1.2e-4
+    lr_teacher_sft: 8.0e-5

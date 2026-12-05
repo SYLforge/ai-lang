@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-lang"
+version = "0.1.0"
+description = "Stratified Quantized-Continuous Native Protocol for Inter-AI Communication & Mutual Evolution"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "torch>=2.5",
+    "transformers>=4.49",
+    "accelerate>=1.0",
+    "peft>=0.14",
+    "bitsandbytes>=0.45",
+    "datasets>=3.0",
+    "scipy>=1.13",
+    "numpy>=1.26",
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "einops>=0.8",
+    "scikit-learn>=1.5",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

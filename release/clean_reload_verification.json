@@ -1,0 +1,27 @@
+{
+  "adapter_dir": "release/hf_adapter",
+  "isolated_subprocess_verified": true,
+  "peak_vram_gb": 3.862133026123047,
+  "gsm8k_10": {
+    "accuracy": 0.8,
+    "correct": 8,
+    "total": 10,
+    "avg_tokens": 50.5,
+    "avg_latency_ms": 919.1973611999969
+  },
+  "task1b_solve_10": {
+    "accuracy": 1.0,
+    "correct": 10,
+    "total": 10,
+    "avg_tokens": 40.1,
+    "avg_latency_ms": 610.7576486000028
+  },
+  "general_qa_2": {
+    "accuracy": 1.0,
+    "modes": [
+      "text",
+      "text"
+    ],
+    "stray_z_tokens": 0
+  }
+}

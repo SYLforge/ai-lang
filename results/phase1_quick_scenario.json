@@ -1,0 +1,297 @@
+{
+  "mode": "quick",
+  "sender_model": "Qwen/Qwen3.5-2B",
+  "receiver_model": "Qwen/Qwen3.5-0.8B",
+  "cross_sender_model": "openbmb/MiniCPM5-1B",
+  "task": "structured_scenario",
+  "train_samples": 800,
+  "eval_samples": 100,
+  "baselines": {
+    "no_comm": {
+      "tier": "no_comm",
+      "accuracy": 0.03,
+      "avg_utf8_bits": 0.0,
+      "avg_token_index_bits": 0.0,
+      "avg_tokens": 0.0,
+      "avg_latency_ms": 47.33762825999989,
+      "bits_per_correct": 0.0,
+      "samples": [
+        {
+          "id": "eval_sc_0000",
+          "lang": "en",
+          "msg": "",
+          "pred": "Sector 1",
+          "gold": "PROXY"
+        },
+        {
+          "id": "eval_sc_0001",
+          "lang": "ko",
+          "msg": "",
+          "pred": "제약 조치 (Restriction)",
+          "gold": "검증"
+        },
+        {
+          "id": "eval_sc_0002",
+          "lang": "en",
+          "msg": "",
+          "pred": "High",
+          "gold": "LOW"
+        }
+      ]
+    },
+    "nl_standard": {
+      "tier": "nl_standard",
+      "accuracy": 0.77,
+      "avg_utf8_bits": 2786.24,
+      "avg_token_index_bits": 1653.3210226608574,
+      "avg_tokens": 92.26,
+      "avg_latency_ms": 384.36191907000006,
+      "bits_per_correct": 3618.493506493506,
+      "samples": [
+        {
+          "id": "eval_sc_0000",
+          "lang": "en",
+          "msg": "**Incident Summary: Telemetry Log #4965**\n\n*   **Location:** Zurich Cluster\n*   **Status:** Anomaly detected during routine verification\n*   **Affected Componen",
+          "pred": "PROXY",
+          "gold": "PROXY"
+        },
+        {
+          "id": "eval_sc_0001",
+          "lang": "ko",
+          "msg": "**원격 관제 보고서 #7321**\n\n*   **상황**: 대구 센터 감시 데몬이 주기적 점검 중 이상 신호를 포착했습니다.\n*   **영향 구역**: 릴레이 구역 (Repeater Zone)\n*   **위험 우선순위**: 긴급 단계 (Critical)\n*   **측정 지표 (Metri",
+          "pred": "1. 긴급 조치 (Critical Action)",
+          "gold": "검증"
+        },
+        {
+          "id": "eval_sc_0002",
+          "lang": "en",
+          "msg": "**Incident Summary: Telemetry Log #7342**\n\n*   **Location:** Seoul Cluster\n*   **Affected Component:** Primary Sector **CORE**\n*   **Triage Priority:** LOW\n*   ",
+          "pred": "LOW",
+          "gold": "LOW"
+        }
+      ]
+    },
+    "nl_en": {
+      "tier": "nl_standard",
+      "accuracy": 1.0,
+      "avg_utf8_bits": 2691.68,
+      "avg_token_index_bits": 1613.896502285246,
+      "avg_tokens": 90.06,
+      "avg_latency_ms": 398.55974247999967,
+      "bits_per_correct": 2691.68,
+      "samples": [
+        {
+          "id": "eval_sc_0000",
+          "lang": "en",
+          "msg": "**Incident Summary: Telemetry Log #4965**\n\n*   **Location:** Zurich Cluster\n*   **Affected Component:** Primary Sector (Designation: PROXY)\n*   **Triage Engine:",
+          "pred": "PROXY",
+          "gold": "PROXY"
+        },
+        {
+          "id": "eval_sc_0002",
+          "lang": "en",
+          "msg": "**Incident Summary: Telemetry Log #7342**\n\n*   **Location:** Seoul Cluster\n*   **Affected Component:** Primary Sector **CORE**\n*   **Triage Priority:** LOW\n*   ",
+          "pred": "LOW",
+          "gold": "LOW"
+        },
+        {
+          "id": "eval_sc_0004",
+          "lang": "en",
+          "msg": "**Incident Summary: Telemetry Log #3412**\n\n*   **Location:** Munich Cluster\n*   **Affected Component:** Primary Sector **NODE**\n*   **Triage Engine:** Automated",
+          "pred": "NODE",
+          "gold": "NODE"
+        }
+      ]
+    },
+    "nl_ko": {
+      "tier": "nl_standard",
+      "accuracy": 0.58,
+      "avg_utf8_bits": 2871.2,
+      "avg_token_index_bits": 1681.9934011158477,
+      "avg_tokens": 93.86,
+      "avg_latency_ms": 417.1968569799995,
+      "bits_per_correct": 4950.3448275862065,
+      "samples": [
+        {
+          "id": "eval_sc_0001",
+          "lang": "ko",
+          "msg": "**원격 관제 보고서 #7321**\n\n*   **상황**: 대구 센터 감시 데몬이 주기적 점검 중 이상 신호를 포착했습니다.\n*   **영향 구역**: 릴레이 구역 (Repeater Zone)\n*   **위험 우선순위**: 긴급 단계 (Critical)\n*   **측정 지표 (Metri",
+          "pred": "1. 긴급 조치 (Critical Action)",
+          "gold": "검증"
+        },
+        {
+          "id": "eval_sc_0003",
+          "lang": "ko",
+          "msg": "**원격 관제 보고서 #5165**\n\n*   **상황**: 서울 센터 감시 데몬이 주기적 점검 중 이상 신호를 포착했습니다.\n*   **영향 구역**: 궤도 구역 (Orbit Zone)\n*   **위험 우선순위**: 긴급 단계 (Emergency)\n*   **측정 지표 (Metric)*",
+          "pred": "77",
+          "gold": "77"
+        },
+        {
+          "id": "eval_sc_0005",
+          "lang": "ko",
+          "msg": "**원격 관제 보고서 #3264**\n\n*   **상황**: 대전 센터 감시 데몬이 주기적 점검 중 이상 신호를 포착했습니다.\n*   **영향 구역**: 노드 구역 (Node Zone)\n*   **위험 우선순위**: 보통 (Normal)\n*   **측정 지표 (Metric)**: 33 (",
+          "pred": "보조 조치 (Action)",
+          "gold": "제한"
+        }
+      ]
+    },
+    "shorthand": {
+      "tier": "shorthand",
+      "accuracy": 0.53,
+      "avg_utf8_bits": 272.08,
+      "avg_token_index_bits": 283.4981419737132,
+      "avg_tokens": 15.82,
+      "avg_latency_ms": 94.09946093999991,
+      "bits_per_correct": 513.3584905660376,
+      "samples": [
+        {
+          "id": "eval_sc_0000",
+          "lang": "en",
+          "msg": "SECTOR:PROY|PRIORITY:CRIT|METRIC:70|ACTION:M",
+          "pred": "PROY",
+          "gold": "PROXY"
+        },
+        {
+          "id": "eval_sc_0001",
+          "lang": "ko",
+          "msg": "DEMON|SIGNAL|PRIORITY|EMERGENCY|METRIC|23|ACTION",
+          "pred": "ACTION",
+          "gold": "검증"
+        },
+        {
+          "id": "eval_sc_0002",
+          "lang": "en",
+          "msg": "CORE|LOW|ARCHIVE|30",
+          "pred": "30",
+          "gold": "LOW"
+        }
+      ]
+    }
+  },
+  "neural_tiers": [
+    {
+      "label": "tier2_raw_mse_m4",
+      "mode": "raw_mse",
+      "num_packets": 4,
+      "residual_dtype": "bf16",
+      "accuracy": 0.31,
+      "causal_audit": {
+        "clean_acc": 0.31,
+        "zero_acc": 0.15,
+        "shuffle_acc": 0.14,
+        "noise_acc": 0.18,
+        "delta_zero": 0.16,
+        "delta_shuffle": 0.16999999999999998,
+        "delta_noise": 0.13
+      },
+      "info_metrics": {
+        "shannon_entropy_bits": -0.0,
+        "perplexity": 1.0,
+        "codebook_utilization": 7.8125e-05,
+        "unique_codes": 1.0,
+        "bits_per_transmission": 2048.0,
+        "bits_per_correct_answer": 6606.451612903226,
+        "compression_vs_nl": 1.36046875,
+        "effective_rank": 3.1254069805145264,
+        "isotropy": 0.09766896814107895,
+        "topographic_similarity": 0.8288829674089633
+      },
+      "avg_latency_ms": 34.6633051339284,
+      "peak_vram_gb": 8.431605339050293,
+      "flow_recon_accuracy": null,
+      "flow_recon_bits": null,
+      "interpreter": null
+    },
+    {
+      "label": "tier3_fsq_only_m4",
+      "mode": "fsq_only",
+      "num_packets": 4,
+      "residual_dtype": "none",
+      "accuracy": 0.16,
+      "causal_audit": {
+        "clean_acc": 0.16,
+        "zero_acc": 0.16,
+        "shuffle_acc": 0.05,
+        "noise_acc": 0.16,
+        "delta_zero": 0.0,
+        "delta_shuffle": 0.11,
+        "delta_noise": 0.0
+      },
+      "info_metrics": {
+        "shannon_entropy_bits": 6.4674272537231445,
+        "perplexity": 88.4890633485268,
+        "codebook_utilization": 0.010234375,
+        "unique_codes": 131.0,
+        "bits_per_transmission": 54.575424759098894,
+        "bits_per_correct_answer": 341.0964047443681,
+        "compression_vs_nl": 51.05301538739694,
+        "effective_rank": 0.0,
+        "isotropy": 0.0,
+        "topographic_similarity": 0.8227800317107432
+      },
+      "avg_latency_ms": 30.33764796428581,
+      "peak_vram_gb": 8.430935382843018,
+      "flow_recon_accuracy": null,
+      "flow_recon_bits": null,
+      "interpreter": null
+    },
+    {
+      "label": "tier4_ailang_m4_int8",
+      "mode": "ailang",
+      "num_packets": 4,
+      "residual_dtype": "int8",
+      "accuracy": 0.5,
+      "causal_audit": {
+        "clean_acc": 0.5,
+        "zero_acc": 0.15,
+        "shuffle_acc": 0.16,
+        "noise_acc": 0.12,
+        "delta_zero": 0.35,
+        "delta_shuffle": 0.33999999999999997,
+        "delta_noise": 0.38
+      },
+      "info_metrics": {
+        "shannon_entropy_bits": 7.980676651000977,
+        "perplexity": 252.59401589744598,
+        "codebook_utilization": 0.0225,
+        "unique_codes": 288.0,
+        "bits_per_transmission": 1142.575424759099,
+        "bits_per_correct_answer": 2285.150849518198,
+        "compression_vs_nl": 2.438561113448989,
+        "effective_rank": 21.085355758666992,
+        "isotropy": 0.6589173674583435,
+        "topographic_similarity": 0.7882258517275741
+      },
+      "avg_latency_ms": 31.606578678564897,
+      "peak_vram_gb": 8.459291934967041,
+      "flow_recon_accuracy": 0.33,
+      "flow_recon_bits": 54.575424759098894,
+      "interpreter": {
+        "token_f1": 0.7328125,
+        "answer_recovery_rate": 0.5,
+        "examples": [
+          {
+            "lang": "en",
+            "gold_rationale": "Sector: PROXY | Action: MIGRATE | Priority: CRITICAL | Metric: 70",
+            "decoded": "Sector: PROXY | Action: MIGRATE | Priority: MEDIUM | Metric: 21"
+          },
+          {
+            "lang": "ko",
+            "gold_rationale": "구역: 릴레이 | 조치: 검증 | 우선순위: 긴급 | 지표: 23",
+            "decoded": "구역: 릴레이 | 조치: 검증 | 우선순위: 긴급 | 지표: 21"
+          },
+          {
+            "lang": "en",
+            "gold_rationale": "Sector: CORE | Action: ARCHIVE | Priority: LOW | Metric: 30",
+            "decoded": "Sector: CORE | Action: ARCHIVE | Priority: MEDIUM | Metric: 21"
+          },
+          {
+            "lang": "ko",
+            "gold_rationale": "구역: 궤도 | 조치: 재시작 | 우선순위: 긴급 | 지표: 77",
+            "decoded": "Sector: ORBIT | Action: REBOOT | Priority: CRITICAL | Metric: 98"
+          }
+        ]
+      }
+    }
+  ]
+}

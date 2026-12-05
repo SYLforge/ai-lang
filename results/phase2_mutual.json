@@ -1,0 +1,193 @@
+{
+  "mode": "full",
+  "backbone": "Qwen/Qwen3.5-0.8B",
+  "eval_samples": 60,
+  "ailang_rounds": [
+    {
+      "round": 0,
+      "student_accuracy": 0.4166666666666667,
+      "student_tokens": 269.8833333333333,
+      "student_latency_ms": 1303.1958078333332,
+      "guided_accuracy": 0.4166666666666667,
+      "guided_tokens": 269.8833333333333,
+      "guided_latency_ms": 1303.1958078333332,
+      "teacher_accuracy": 0.4166666666666667,
+      "teacher_tokens": 269.8833333333333,
+      "teacher_latency_ms": 1338.8823641166666
+    },
+    {
+      "student_accuracy": 0.5,
+      "student_tokens": 187.26666666666668,
+      "student_latency_ms": 1122.826845515622,
+      "causal_audit": {
+        "clean_acc": 0.5,
+        "zero_acc": 0.5,
+        "shuffle_acc": 0.5,
+        "noise_acc": 0.5,
+        "delta_zero": 0.0,
+        "delta_shuffle": 0.0,
+        "delta_noise": 0.0
+      },
+      "guided_accuracy": 0.5166666666666667,
+      "guided_tokens": 196.15,
+      "guided_latency_ms": 1156.3880192187507,
+      "guided_causal_audit": {
+        "clean_acc": 0.5166666666666667,
+        "zero_acc": 0.5166666666666667,
+        "shuffle_acc": 0.5166666666666667,
+        "noise_acc": 0.5166666666666667,
+        "delta_zero": 0.0,
+        "delta_shuffle": 0.0,
+        "delta_noise": 0.0
+      },
+      "info_metrics": {
+        "shannon_entropy_bits": 7.117318630218506,
+        "perplexity": 138.84376965285483,
+        "codebook_utilization": 0.012890625,
+        "unique_codes": 165.0,
+        "bits_per_transmission": 1142.575424759099,
+        "bits_per_correct_answer": 2211.4363059853526,
+        "effective_rank": 7.052231788635254,
+        "isotropy": 0.22038224339485168,
+        "topographic_similarity": 0.0
+      },
+      "teacher_accuracy": 0.5166666666666667,
+      "teacher_tokens": 255.08333333333334,
+      "teacher_latency_ms": 1300.9190470333313,
+      "round": 1,
+      "teacher_self_solve_rate": 0.675,
+      "peak_vram_gb": 2.2892274856567383,
+      "blind_spot_weights": {
+        "1": 0.5,
+        "2": 0.9761904761904762,
+        "3": 2.5
+      }
+    },
+    {
+      "student_accuracy": 0.6,
+      "student_tokens": 198.08333333333334,
+      "student_latency_ms": 1151.6354915937513,
+      "causal_audit": {
+        "clean_acc": 0.6,
+        "zero_acc": 0.6,
+        "shuffle_acc": 0.6,
+        "noise_acc": 0.6,
+        "delta_zero": 0.0,
+        "delta_shuffle": 0.0,
+        "delta_noise": 0.0
+      },
+      "guided_accuracy": 0.55,
+      "guided_tokens": 197.75,
+      "guided_latency_ms": 1157.8630172812368,
+      "guided_causal_audit": {
+        "clean_acc": 0.55,
+        "zero_acc": 0.55,
+        "shuffle_acc": 0.55,
+        "noise_acc": 0.55,
+        "delta_zero": 0.0,
+        "delta_shuffle": 0.0,
+        "delta_noise": 0.0
+      },
+      "info_metrics": {
+        "shannon_entropy_bits": 6.239519119262695,
+        "perplexity": 75.55834094226947,
+        "codebook_utilization": 0.009375,
+        "unique_codes": 120.0,
+        "bits_per_transmission": 1142.575424759099,
+        "bits_per_correct_answer": 2077.4098631983616,
+        "effective_rank": 8.93998908996582,
+        "isotropy": 0.2793746590614319,
+        "topographic_similarity": 0.0
+      },
+      "teacher_accuracy": 0.6,
+      "teacher_tokens": 187.1,
+      "teacher_latency_ms": 1310.9690442000026,
+      "round": 2,
+      "teacher_self_solve_rate": 0.45,
+      "peak_vram_gb": 2.5284767150878906,
+      "blind_spot_weights": {
+        "1": 0.5,
+        "2": 1.0555555555555556,
+        "3": 0.9102564102564102
+      }
+    },
+    {
+      "student_accuracy": 0.55,
+      "student_tokens": 163.53333333333333,
+      "student_latency_ms": 1148.6457439843748,
+      "causal_audit": {
+        "clean_acc": 0.55,
+        "zero_acc": 0.5333333333333333,
+        "shuffle_acc": 0.5666666666666667,
+        "noise_acc": 0.5833333333333334,
+        "delta_zero": 0.01666666666666672,
+        "delta_shuffle": -0.016666666666666607,
+        "delta_noise": -0.033333333333333326
+      },
+      "guided_accuracy": 0.5833333333333334,
+      "guided_tokens": 162.53333333333333,
+      "guided_latency_ms": 1152.6528418281287,
+      "guided_causal_audit": {
+        "clean_acc": 0.5833333333333334,
+        "zero_acc": 0.5333333333333333,
+        "shuffle_acc": 0.5333333333333333,
+        "noise_acc": 0.5833333333333334,
+        "delta_zero": 0.050000000000000044,
+        "delta_shuffle": 0.050000000000000044,
+        "delta_noise": 0.0
+      },
+      "info_metrics": {
+        "shannon_entropy_bits": 6.290768146514893,
+        "perplexity": 78.29065164117245,
+        "codebook_utilization": 0.00921875,
+        "unique_codes": 118.0,
+        "bits_per_transmission": 1142.575424759099,
+        "bits_per_correct_answer": 1958.7007281584551,
+        "effective_rank": 6.082510471343994,
+        "isotropy": 0.19007845222949982,
+        "topographic_similarity": 0.0
+      },
+      "teacher_accuracy": 0.5666666666666667,
+      "teacher_tokens": 182.41666666666666,
+      "teacher_latency_ms": 1210.571881316658,
+      "round": 3,
+      "teacher_self_solve_rate": 0.6083333333333333,
+      "peak_vram_gb": 2.409968376159668,
+      "blind_spot_weights": {
+        "1": 0.9285714285714286,
+        "2": 0.7222222222222222,
+        "3": 1.125
+      }
+    }
+  ],
+  "text_cot_control_rounds": [
+    {
+      "round": 0,
+      "accuracy": 0.4166666666666667,
+      "avg_tokens": 269.8833333333333,
+      "avg_utf8_bits": 5329.6,
+      "avg_latency_ms": 1326.012975249993
+    },
+    {
+      "round": 1,
+      "accuracy": 0.55,
+      "avg_tokens": 206.05,
+      "avg_utf8_bits": 4063.3333333333335,
+      "avg_latency_ms": 1266.3230383166742
+    },
+    {
+      "round": 2,
+      "accuracy": 0.45,
+      "avg_tokens": 173.76666666666668,
+      "avg_utf8_bits": 3586.0,
+      "avg_latency_ms": 1283.5300258666696
+    },
+    {
+      "round": 3,
+      "accuracy": 0.6,
+      "avg_tokens": 169.66666666666666,
+      "avg_utf8_bits": 3356.0,
+      "avg_latency_ms": 1268.1218400666921
+    }
+  ]
+}

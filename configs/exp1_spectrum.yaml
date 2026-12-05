@@ -1,0 +1,38 @@
+experiment: phase1_spectrum
+seed: 42
+vram_limit_gb: 14.5
+
+models:
+  sender: "Qwen/Qwen3.5-2B"
+  receiver: "Qwen/Qwen3.5-0.8B"
+  cross_sender_alt: "openbmb/MiniCPM5-1B"
+  dtype: "bfloat16"
+  load_in_4bit_sender: false
+
+protocol:
+  fsq_levels: [8, 8, 8, 5, 5]
+  residual_dim: 32
+  packet_counts: [2, 4, 8]
+  residual_precisions: ["none", "int4", "int8", "bf16"]
+  sigreg_slices: 128
+  sigreg_knots: 17
+  flow_steps: 4
+  flow_solver: "heun"
+
+training:
+  quick:
+    train_samples: 800
+    eval_samples: 100
+    epochs: 6
+    batch_size: 8
+    grad_accum: 1
+    lr_codec: 2.0e-3
+    lr_lora: 3.0e-4
+  full:
+    train_samples: 800
+    eval_samples: 200
+    epochs: 9
+    batch_size: 8
+    grad_accum: 1
+    lr_codec: 2.0e-3
+    lr_lora: 3.0e-4

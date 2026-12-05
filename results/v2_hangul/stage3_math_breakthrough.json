@@ -1,0 +1,1748 @@
+{
+  "model": "Qwen/Qwen3.5-4B + AI-Lang 3.0 Stage 3 (OPLoRA + Compositional-Jamo + OPSD + EP-GRPO/CISPO/SymPy)",
+  "phase3c2_skipped": true,
+  "peak_vram_gb": 6.270614147186279,
+  "contamination_audit": {
+    "math500_total_checked": 500,
+    "train_candidates_checked": 7500,
+    "dropped_overlaps": 29,
+    "dropped_unboxed_or_long": 367,
+    "selected_clean_samples": 1650,
+    "final_overlap_count": 0
+  },
+  "split_meta": {
+    "contamination_audit": {
+      "math500_total_checked": 500,
+      "train_candidates_checked": 7500,
+      "dropped_overlaps": 29,
+      "dropped_unboxed_or_long": 367,
+      "selected_clean_samples": 1650,
+      "final_overlap_count": 0
+    },
+    "sft_total": 3120,
+    "sft_breakdown": {
+      "gsm8k": 1600,
+      "math_train_verified": 900,
+      "task1b_solve": 240,
+      "vr": 230,
+      "synthetic_math": 150
+    },
+    "opsd_total": 480,
+    "opsd_breakdown": {
+      "gsm8k": 200,
+      "math_train_verified": 200,
+      "vr": 48,
+      "task1b_solve": 32
+    },
+    "rl_total": 640,
+    "rl_breakdown": {
+      "gsm8k": 288,
+      "math_train_clean": 256,
+      "vr": 64,
+      "task1b_solve": 32
+    },
+    "pairwise_disjoint_verified": true
+  },
+  "oplora_init_audit": {
+    "layers_checked": 128.0,
+    "max_rho_k": 0.0,
+    "mean_rho_k": 0.0,
+    "unprojected_mean_rho_k": 0.0
+  },
+  "oplora_final_audit": {
+    "layers_checked": 128.0,
+    "max_rho_k": 2.540677691911103e-15,
+    "mean_rho_k": 9.025456643057429e-16,
+    "unprojected_mean_rho_k": 0.0026351886913629193
+  },
+  "active_params": 62629382,
+  "total_tokens": 6413983,
+  "train_tflops": 2410.222748691036,
+  "verifier_calls": 1920,
+  "sft_before_opsd": {
+    "gsm8k": {
+      "accuracy": 0.74,
+      "tokens_per_sample": 60.29,
+      "wall_clock_ms": 660.1824678400001
+    },
+    "math500": {
+      "accuracy": 0.47,
+      "tokens_per_sample": 103.12,
+      "wall_clock_ms": 1238.5061094999996
+    },
+    "v1_p3_mix": {
+      "accuracy": 0.8,
+      "tokens_per_sample": 67.75,
+      "wall_clock_ms": 696.4690877166655
+    }
+  },
+  "opsd_summary": {
+    "sync_interval_m": 50,
+    "sync_steps": [
+      0,
+      50,
+      100,
+      150,
+      200
+    ],
+    "opt_steps": 240,
+    "teacher_priv_sanity_acc": 1.0,
+    "rollout_ok": 324,
+    "rollout_total": 472,
+    "skipped_trunc": 8,
+    "opsd_rolled_back": false,
+    "mean_reverse_kl": 0.28626325592236845,
+    "post_opsd_eval": {
+      "gsm8k": {
+        "accuracy": 0.71,
+        "tokens_per_sample": 56.12,
+        "wall_clock_ms": 617.125554959996
+      },
+      "math500": {
+        "accuracy": 0.47,
+        "tokens_per_sample": 96.36,
+        "wall_clock_ms": 1296.9570361199976
+      },
+      "v1_p3_mix": {
+        "accuracy": 0.8,
+        "tokens_per_sample": 64.7,
+        "wall_clock_ms": 704.647128666655
+      }
+    }
+  },
+  "rl_history": [
+    {
+      "phase": 1.0,
+      "rollout_accuracy": 0.47239583333333335,
+      "mean_latent_ratio": 0.8171736227078,
+      "mean_atom_ratio": 0.14419263836279672,
+      "lambda_dual": 0.25,
+      "sympy_eqs_checked": 5487.0,
+      "sympy_eqs_passed": 3215.0,
+      "sympy_timeouts": 0.0,
+      "silent_groups_rescued": 187.0,
+      "peak_vram_gb": 6.270614147186279
+    }
+  ],
+  "domains_t1": {
+    "task1b_solve": {
+      "accuracy": 0.9666666666666667,
+      "tokens_per_sample": 42.95,
+      "retry_adjusted_tokens": 44.431034482758626,
+      "wall_clock_ms": 477.0543287750115,
+      "bits_per_sample": 476.275,
+      "pat_control_gap": 0.47500000000000003,
+      "train_tflops": 2410.222748691036,
+      "verifier_calls": 120,
+      "fprm_k_steps": 1,
+      "sympy_step_pass_rate": 0.36,
+      "sympy_eqs_checked": 325,
+      "causal_audit": {
+        "clean_acc": 0.9666666666666667,
+        "ablation_acc": 0.7166666666666667,
+        "cross_swap_acc": 0.041666666666666664,
+        "perm_shuffle_acc": 0.175,
+        "ablation_drop": 0.25,
+        "cross_swap_drop": 0.925,
+        "perm_shuffle_drop": 0.7916666666666667,
+        "pat_control_gap": 0.47500000000000003
+      },
+      "geometry_vocab_audit": {
+        "codebook_utilization": 0.375,
+        "op_utilization": 0.375,
+        "role_utilization": 0.375,
+        "syllable_utilization": 0.0625,
+        "unique_codes": 9.0,
+        "unique_syllables": 8.0,
+        "shannon_entropy_bits": 2.4949391311832323,
+        "zipf_alpha": 2.8073934695341736,
+        "eRank": 9.78132438659668
+      },
+      "top_atom_counts": [
+        [
+          16,
+          200
+        ],
+        [
+          8,
+          140
+        ],
+        [
+          14,
+          121
+        ],
+        [
+          12,
+          61
+        ],
+        [
+          23,
+          35
+        ],
+        [
+          7,
+          32
+        ],
+        [
+          20,
+          30
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "top_syllable_counts": [
+        [
+          64,
+          139
+        ],
+        [
+          96,
+          61
+        ],
+        [
+          63,
+          32
+        ],
+        [
+          116,
+          29
+        ],
+        [
+          119,
+          1
+        ],
+        [
+          95,
+          1
+        ],
+        [
+          127,
+          1
+        ],
+        [
+          68,
+          1
+        ]
+      ],
+      "token_reduction_vs_en_cot": 4.941210710128056,
+      "latency_speedup_vs_en_cot": 2.9884964908033527,
+      "latency_speedup_vs_text_cot": 1.028297843877248,
+      "latency_speedup_vs_gemma4": 4.985467375729482
+    },
+    "gsm8k": {
+      "accuracy": 0.73,
+      "tokens_per_sample": 63.96,
+      "retry_adjusted_tokens": 87.61643835616438,
+      "wall_clock_ms": 806.2123636799879,
+      "bits_per_sample": 707.29,
+      "pat_control_gap": 0.52,
+      "train_tflops": 2410.222748691036,
+      "verifier_calls": 100,
+      "fprm_k_steps": 1,
+      "sympy_step_pass_rate": 0.956386292834891,
+      "sympy_eqs_checked": 321,
+      "causal_audit": {
+        "clean_acc": 0.73,
+        "ablation_acc": 0.2,
+        "cross_swap_acc": 0.01,
+        "perm_shuffle_acc": 0.12,
+        "ablation_drop": 0.53,
+        "cross_swap_drop": 0.72,
+        "perm_shuffle_drop": 0.61,
+        "pat_control_gap": 0.52
+      },
+      "geometry_vocab_audit": {
+        "codebook_utilization": 0.3333333333333333,
+        "op_utilization": 0.375,
+        "role_utilization": 0.25,
+        "syllable_utilization": 0.0546875,
+        "unique_codes": 8.0,
+        "unique_syllables": 7.0,
+        "shannon_entropy_bits": 2.1623547824399503,
+        "zipf_alpha": 3.164713647522574,
+        "eRank": 17.492948532104492
+      },
+      "top_atom_counts": [
+        [
+          16,
+          267
+        ],
+        [
+          8,
+          152
+        ],
+        [
+          12,
+          114
+        ],
+        [
+          23,
+          64
+        ],
+        [
+          3,
+          59
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "top_syllable_counts": [
+        [
+          64,
+          152
+        ],
+        [
+          96,
+          114
+        ],
+        [
+          31,
+          59
+        ],
+        [
+          119,
+          3
+        ],
+        [
+          63,
+          1
+        ],
+        [
+          127,
+          1
+        ],
+        [
+          112,
+          1
+        ]
+      ],
+      "token_reduction_vs_en_cot": 3.7589118198874294,
+      "latency_speedup_vs_en_cot": 1.9722676274921846,
+      "latency_speedup_vs_text_cot": 1.7996522358418068,
+      "latency_speedup_vs_gemma4": 3.0577731744368855,
+      "latency_speedup_vs_en1024": 3.8293175822783936,
+      "token_reduction_vs_en1024": 4.517667292057536
+    },
+    "math500": {
+      "accuracy": 0.48,
+      "tokens_per_sample": 120.08,
+      "retry_adjusted_tokens": 250.16666666666669,
+      "wall_clock_ms": 1467.1313663099684,
+      "bits_per_sample": 1551.24,
+      "pat_control_gap": 0.19,
+      "train_tflops": 2410.222748691036,
+      "verifier_calls": 100,
+      "fprm_k_steps": 1,
+      "sympy_step_pass_rate": 0.3184713375796178,
+      "sympy_eqs_checked": 314,
+      "causal_audit": {
+        "clean_acc": 0.48,
+        "ablation_acc": 0.08,
+        "cross_swap_acc": 0.04,
+        "perm_shuffle_acc": 0.13,
+        "ablation_drop": 0.39999999999999997,
+        "cross_swap_drop": 0.44,
+        "perm_shuffle_drop": 0.35,
+        "pat_control_gap": 0.19
+      },
+      "geometry_vocab_audit": {
+        "codebook_utilization": 0.375,
+        "op_utilization": 0.4375,
+        "role_utilization": 0.25,
+        "syllable_utilization": 0.0546875,
+        "unique_codes": 9.0,
+        "unique_syllables": 7.0,
+        "shannon_entropy_bits": 2.114869142175487,
+        "zipf_alpha": 3.279849312413312,
+        "eRank": 16.14532470703125
+      },
+      "top_atom_counts": [
+        [
+          16,
+          401
+        ],
+        [
+          12,
+          297
+        ],
+        [
+          23,
+          104
+        ],
+        [
+          3,
+          100
+        ],
+        [
+          8,
+          94
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "top_syllable_counts": [
+        [
+          96,
+          297
+        ],
+        [
+          31,
+          100
+        ],
+        [
+          64,
+          94
+        ],
+        [
+          104,
+          4
+        ],
+        [
+          119,
+          3
+        ],
+        [
+          32,
+          1
+        ],
+        [
+          127,
+          1
+        ]
+      ],
+      "token_reduction_vs_en_cot": 2.6009327115256498,
+      "latency_speedup_vs_en_cot": 1.090273111700379,
+      "latency_speedup_vs_text_cot": 1.1808002477495887,
+      "latency_speedup_vs_gemma4": 1.6778252333267465,
+      "latency_speedup_vs_en1024": 3.327930857118929,
+      "token_reduction_vs_en1024": 5.4525316455696204
+    },
+    "v1_p3_mix": {
+      "accuracy": 0.7666666666666667,
+      "tokens_per_sample": 71.05,
+      "retry_adjusted_tokens": 92.67391304347825,
+      "wall_clock_ms": 812.1898161833391,
+      "bits_per_sample": 687.6833333333333,
+      "pat_control_gap": 0.6833333333333333,
+      "train_tflops": 2410.222748691036,
+      "verifier_calls": 60,
+      "fprm_k_steps": 1,
+      "sympy_step_pass_rate": 0.5863453815261044,
+      "sympy_eqs_checked": 249,
+      "causal_audit": {
+        "clean_acc": 0.7666666666666667,
+        "ablation_acc": 0.1,
+        "cross_swap_acc": 0.03333333333333333,
+        "perm_shuffle_acc": 0.03333333333333333,
+        "ablation_drop": 0.6666666666666667,
+        "cross_swap_drop": 0.7333333333333334,
+        "perm_shuffle_drop": 0.7333333333333334,
+        "pat_control_gap": 0.6833333333333333
+      },
+      "geometry_vocab_audit": {
+        "codebook_utilization": 0.5,
+        "op_utilization": 0.5,
+        "role_utilization": 0.5,
+        "syllable_utilization": 0.078125,
+        "unique_codes": 12.0,
+        "unique_syllables": 10.0,
+        "shannon_entropy_bits": 2.5661082041542214,
+        "zipf_alpha": 2.0114615623216046,
+        "eRank": 16.82206916809082
+      },
+      "top_atom_counts": [
+        [
+          16,
+          200
+        ],
+        [
+          8,
+          122
+        ],
+        [
+          12,
+          73
+        ],
+        [
+          23,
+          60
+        ],
+        [
+          3,
+          42
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          19,
+          10
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          20,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          6,
+          2
+        ]
+      ],
+      "top_syllable_counts": [
+        [
+          64,
+          122
+        ],
+        [
+          96,
+          73
+        ],
+        [
+          31,
+          42
+        ],
+        [
+          123,
+          10
+        ],
+        [
+          127,
+          10
+        ],
+        [
+          63,
+          6
+        ],
+        [
+          60,
+          3
+        ],
+        [
+          32,
+          3
+        ],
+        [
+          48,
+          2
+        ],
+        [
+          119,
+          2
+        ]
+      ],
+      "token_reduction_vs_en_cot": 3.847525216983345,
+      "latency_speedup_vs_en_cot": 1.9473852204269013,
+      "latency_speedup_vs_text_cot": 1.4507920593249106,
+      "latency_speedup_vs_gemma4": 3.109829556390898,
+      "latency_speedup_vs_en1024": 3.034440291102678,
+      "token_reduction_vs_en1024": 4.414965986394558
+    }
+  },
+  "fprm_sweep": {
+    "k0": {
+      "task1b_solve": {
+        "accuracy": 0.975,
+        "tokens_per_sample": 43.675,
+        "retry_adjusted_tokens": 44.794871794871796,
+        "wall_clock_ms": 527.8693865500069,
+        "bits_per_sample": 466.84166666666664,
+        "pat_control_gap": 0.48333333333333334,
+        "train_tflops": 2410.222748691036,
+        "verifier_calls": 120,
+        "fprm_k_steps": 0,
+        "sympy_step_pass_rate": 0.3793103448275862,
+        "sympy_eqs_checked": 319,
+        "causal_audit": null,
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.375,
+          "op_utilization": 0.375,
+          "role_utilization": 0.375,
+          "syllable_utilization": 0.0546875,
+          "unique_codes": 9.0,
+          "unique_syllables": 7.0,
+          "shannon_entropy_bits": 2.2731030412635027,
+          "zipf_alpha": 2.5921914523284437,
+          "eRank": 9.845431327819824
+        },
+        "top_atom_counts": [
+          [
+            16,
+            390
+          ],
+          [
+            8,
+            139
+          ],
+          [
+            14,
+            124
+          ],
+          [
+            20,
+            53
+          ],
+          [
+            12,
+            49
+          ],
+          [
+            23,
+            38
+          ],
+          [
+            7,
+            34
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "top_syllable_counts": [
+          [
+            64,
+            139
+          ],
+          [
+            116,
+            53
+          ],
+          [
+            96,
+            49
+          ],
+          [
+            63,
+            34
+          ],
+          [
+            119,
+            2
+          ],
+          [
+            127,
+            2
+          ],
+          [
+            32,
+            1
+          ]
+        ]
+      },
+      "gsm8k": {
+        "accuracy": 0.77,
+        "tokens_per_sample": 62.54,
+        "retry_adjusted_tokens": 81.22077922077922,
+        "wall_clock_ms": 766.3127236800028,
+        "bits_per_sample": 684.61,
+        "pat_control_gap": 0.56,
+        "train_tflops": 2410.222748691036,
+        "verifier_calls": 100,
+        "fprm_k_steps": 0,
+        "sympy_step_pass_rate": 0.9668674698795181,
+        "sympy_eqs_checked": 332,
+        "causal_audit": null,
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.3333333333333333,
+          "op_utilization": 0.375,
+          "role_utilization": 0.25,
+          "syllable_utilization": 0.046875,
+          "unique_codes": 8.0,
+          "unique_syllables": 6.0,
+          "shannon_entropy_bits": 2.247109614420566,
+          "zipf_alpha": 3.2184040323845875,
+          "eRank": 17.619115829467773
+        },
+        "top_atom_counts": [
+          [
+            16,
+            249
+          ],
+          [
+            8,
+            160
+          ],
+          [
+            23,
+            98
+          ],
+          [
+            3,
+            93
+          ],
+          [
+            12,
+            89
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            15,
+            1
+          ]
+        ],
+        "top_syllable_counts": [
+          [
+            64,
+            160
+          ],
+          [
+            31,
+            93
+          ],
+          [
+            96,
+            89
+          ],
+          [
+            63,
+            3
+          ],
+          [
+            119,
+            1
+          ],
+          [
+            127,
+            1
+          ]
+        ]
+      },
+      "math500": {
+        "accuracy": 0.51,
+        "tokens_per_sample": 124.45,
+        "retry_adjusted_tokens": 244.01960784313727,
+        "wall_clock_ms": 1518.938143369978,
+        "bits_per_sample": 1634.23,
+        "pat_control_gap": 0.22000000000000003,
+        "train_tflops": 2410.222748691036,
+        "verifier_calls": 100,
+        "fprm_k_steps": 0,
+        "sympy_step_pass_rate": 0.2597402597402597,
+        "sympy_eqs_checked": 308,
+        "causal_audit": null,
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.5,
+          "op_utilization": 0.625,
+          "role_utilization": 0.25,
+          "syllable_utilization": 0.0859375,
+          "unique_codes": 12.0,
+          "unique_syllables": 11.0,
+          "shannon_entropy_bits": 2.1392687399259436,
+          "zipf_alpha": 2.7566775800287338,
+          "eRank": 16.47162628173828
+        },
+        "top_atom_counts": [
+          [
+            16,
+            398
+          ],
+          [
+            12,
+            306
+          ],
+          [
+            23,
+            105
+          ],
+          [
+            3,
+            100
+          ],
+          [
+            8,
+            83
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            13,
+            1
+          ]
+        ],
+        "top_syllable_counts": [
+          [
+            96,
+            306
+          ],
+          [
+            31,
+            100
+          ],
+          [
+            64,
+            83
+          ],
+          [
+            112,
+            4
+          ],
+          [
+            119,
+            2
+          ],
+          [
+            63,
+            2
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            48,
+            1
+          ],
+          [
+            127,
+            1
+          ],
+          [
+            104,
+            1
+          ]
+        ]
+      }
+    },
+    "k1": {
+      "task1b_solve": {
+        "accuracy": 0.9666666666666667,
+        "tokens_per_sample": 42.95,
+        "retry_adjusted_tokens": 44.431034482758626,
+        "wall_clock_ms": 477.0543287750115,
+        "bits_per_sample": 476.275,
+        "pat_control_gap": 0.47500000000000003,
+        "train_tflops": 2410.222748691036,
+        "verifier_calls": 120,
+        "fprm_k_steps": 1,
+        "sympy_step_pass_rate": 0.36,
+        "sympy_eqs_checked": 325,
+        "causal_audit": {
+          "clean_acc": 0.9666666666666667,
+          "ablation_acc": 0.7166666666666667,
+          "cross_swap_acc": 0.041666666666666664,
+          "perm_shuffle_acc": 0.175,
+          "ablation_drop": 0.25,
+          "cross_swap_drop": 0.925,
+          "perm_shuffle_drop": 0.7916666666666667,
+          "pat_control_gap": 0.47500000000000003
+        },
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.375,
+          "op_utilization": 0.375,
+          "role_utilization": 0.375,
+          "syllable_utilization": 0.0625,
+          "unique_codes": 9.0,
+          "unique_syllables": 8.0,
+          "shannon_entropy_bits": 2.4949391311832323,
+          "zipf_alpha": 2.8073934695341736,
+          "eRank": 9.78132438659668
+        },
+        "top_atom_counts": [
+          [
+            16,
+            200
+          ],
+          [
+            8,
+            140
+          ],
+          [
+            14,
+            121
+          ],
+          [
+            12,
+            61
+          ],
+          [
+            23,
+            35
+          ],
+          [
+            7,
+            32
+          ],
+          [
+            20,
+            30
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            15,
+            1
+          ]
+        ],
+        "top_syllable_counts": [
+          [
+            64,
+            139
+          ],
+          [
+            96,
+            61
+          ],
+          [
+            63,
+            32
+          ],
+          [
+            116,
+            29
+          ],
+          [
+            119,
+            1
+          ],
+          [
+            95,
+            1
+          ],
+          [
+            127,
+            1
+          ],
+          [
+            68,
+            1
+          ]
+        ],
+        "token_reduction_vs_en_cot": 4.941210710128056,
+        "latency_speedup_vs_en_cot": 2.9884964908033527,
+        "latency_speedup_vs_text_cot": 1.028297843877248,
+        "latency_speedup_vs_gemma4": 4.985467375729482
+      },
+      "gsm8k": {
+        "accuracy": 0.73,
+        "tokens_per_sample": 63.96,
+        "retry_adjusted_tokens": 87.61643835616438,
+        "wall_clock_ms": 806.2123636799879,
+        "bits_per_sample": 707.29,
+        "pat_control_gap": 0.52,
+        "train_tflops": 2410.222748691036,
+        "verifier_calls": 100,
+        "fprm_k_steps": 1,
+        "sympy_step_pass_rate": 0.956386292834891,
+        "sympy_eqs_checked": 321,
+        "causal_audit": {
+          "clean_acc": 0.73,
+          "ablation_acc": 0.2,
+          "cross_swap_acc": 0.01,
+          "perm_shuffle_acc": 0.12,
+          "ablation_drop": 0.53,
+          "cross_swap_drop": 0.72,
+          "perm_shuffle_drop": 0.61,
+          "pat_control_gap": 0.52
+        },
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.3333333333333333,
+          "op_utilization": 0.375,
+          "role_utilization": 0.25,
+          "syllable_utilization": 0.0546875,
+          "unique_codes": 8.0,
+          "unique_syllables": 7.0,
+          "shannon_entropy_bits": 2.1623547824399503,
+          "zipf_alpha": 3.164713647522574,
+          "eRank": 17.492948532104492
+        },
+        "top_atom_counts": [
+          [
+            16,
+            267
+          ],
+          [
+            8,
+            152
+          ],
+          [
+            12,
+            114
+          ],
+          [
+            23,
+            64
+          ],
+          [
+            3,
+            59
+          ],
+          [
+            14,
+            4
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            15,
+            1
+          ]
+        ],
+        "top_syllable_counts": [
+          [
+            64,
+            152
+          ],
+          [
+            96,
+            114
+          ],
+          [
+            31,
+            59
+          ],
+          [
+            119,
+            3
+          ],
+          [
+            63,
+            1
+          ],
+          [
+            127,
+            1
+          ],
+          [
+            112,
+            1
+          ]
+        ],
+        "token_reduction_vs_en_cot": 3.7589118198874294,
+        "latency_speedup_vs_en_cot": 1.9722676274921846,
+        "latency_speedup_vs_text_cot": 1.7996522358418068,
+        "latency_speedup_vs_gemma4": 3.0577731744368855,
+        "latency_speedup_vs_en1024": 3.8293175822783936,
+        "token_reduction_vs_en1024": 4.517667292057536
+      },
+      "math500": {
+        "accuracy": 0.48,
+        "tokens_per_sample": 120.08,
+        "retry_adjusted_tokens": 250.16666666666669,
+        "wall_clock_ms": 1467.1313663099684,
+        "bits_per_sample": 1551.24,
+        "pat_control_gap": 0.19,
+        "train_tflops": 2410.222748691036,
+        "verifier_calls": 100,
+        "fprm_k_steps": 1,
+        "sympy_step_pass_rate": 0.3184713375796178,
+        "sympy_eqs_checked": 314,
+        "causal_audit": {
+          "clean_acc": 0.48,
+          "ablation_acc": 0.08,
+          "cross_swap_acc": 0.04,
+          "perm_shuffle_acc": 0.13,
+          "ablation_drop": 0.39999999999999997,
+          "cross_swap_drop": 0.44,
+          "perm_shuffle_drop": 0.35,
+          "pat_control_gap": 0.19
+        },
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.375,
+          "op_utilization": 0.4375,
+          "role_utilization": 0.25,
+          "syllable_utilization": 0.0546875,
+          "unique_codes": 9.0,
+          "unique_syllables": 7.0,
+          "shannon_entropy_bits": 2.114869142175487,
+          "zipf_alpha": 3.279849312413312,
+          "eRank": 16.14532470703125
+        },
+        "top_atom_counts": [
+          [
+            16,
+            401
+          ],
+          [
+            12,
+            297
+          ],
+          [
+            23,
+            104
+          ],
+          [
+            3,
+            100
+          ],
+          [
+            8,
+            94
+          ],
+          [
+            13,
+            4
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            15,
+            1
+          ]
+        ],
+        "top_syllable_counts": [
+          [
+            96,
+            297
+          ],
+          [
+            31,
+            100
+          ],
+          [
+            64,
+            94
+          ],
+          [
+            104,
+            4
+          ],
+          [
+            119,
+            3
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            127,
+            1
+          ]
+        ],
+        "token_reduction_vs_en_cot": 2.6009327115256498,
+        "latency_speedup_vs_en_cot": 1.090273111700379,
+        "latency_speedup_vs_text_cot": 1.1808002477495887,
+        "latency_speedup_vs_gemma4": 1.6778252333267465,
+        "latency_speedup_vs_en1024": 3.327930857118929,
+        "token_reduction_vs_en1024": 5.4525316455696204
+      }
+    },
+    "k2": {
+      "task1b_solve": {
+        "accuracy": 0.9333333333333333,
+        "tokens_per_sample": 43.275,
+        "retry_adjusted_tokens": 46.36607142857142,
+        "wall_clock_ms": 470.9920877833004,
+        "bits_per_sample": 483.78333333333336,
+        "pat_control_gap": 0.4416666666666667,
+        "train_tflops": 2410.222748691036,
+        "verifier_calls": 120,
+        "fprm_k_steps": 2,
+        "sympy_step_pass_rate": 0.31044776119402984,
+        "sympy_eqs_checked": 335,
+        "causal_audit": null,
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.4166666666666667,
+          "op_utilization": 0.4375,
+          "role_utilization": 0.375,
+          "syllable_utilization": 0.0625,
+          "unique_codes": 10.0,
+          "unique_syllables": 8.0,
+          "shannon_entropy_bits": 2.487857878449642,
+          "zipf_alpha": 2.749013187912288,
+          "eRank": 9.588582992553711
+        },
+        "top_atom_counts": [
+          [
+            16,
+            203
+          ],
+          [
+            8,
+            143
+          ],
+          [
+            14,
+            118
+          ],
+          [
+            12,
+            60
+          ],
+          [
+            23,
+            41
+          ],
+          [
+            7,
+            37
+          ],
+          [
+            20,
+            14
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            11,
+            1
+          ]
+        ],
+        "top_syllable_counts": [
+          [
+            64,
+            142
+          ],
+          [
+            96,
+            60
+          ],
+          [
+            63,
+            37
+          ],
+          [
+            116,
+            11
+          ],
+          [
+            127,
+            3
+          ],
+          [
+            104,
+            1
+          ],
+          [
+            95,
+            1
+          ],
+          [
+            68,
+            1
+          ]
+        ]
+      },
+      "gsm8k": {
+        "accuracy": 0.73,
+        "tokens_per_sample": 63.83,
+        "retry_adjusted_tokens": 87.43835616438356,
+        "wall_clock_ms": 759.8714981099874,
+        "bits_per_sample": 718.58,
+        "pat_control_gap": 0.52,
+        "train_tflops": 2410.222748691036,
+        "verifier_calls": 100,
+        "fprm_k_steps": 2,
+        "sympy_step_pass_rate": 0.9650793650793651,
+        "sympy_eqs_checked": 315,
+        "causal_audit": null,
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.3333333333333333,
+          "op_utilization": 0.375,
+          "role_utilization": 0.25,
+          "syllable_utilization": 0.046875,
+          "unique_codes": 8.0,
+          "unique_syllables": 6.0,
+          "shannon_entropy_bits": 2.0872905584751344,
+          "zipf_alpha": 3.28980153837188,
+          "eRank": 17.65413475036621
+        },
+        "top_atom_counts": [
+          [
+            16,
+            273
+          ],
+          [
+            8,
+            149
+          ],
+          [
+            12,
+            124
+          ],
+          [
+            23,
+            51
+          ],
+          [
+            3,
+            47
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            14,
+            1
+          ]
+        ],
+        "top_syllable_counts": [
+          [
+            64,
+            149
+          ],
+          [
+            96,
+            124
+          ],
+          [
+            31,
+            47
+          ],
+          [
+            63,
+            2
+          ],
+          [
+            127,
+            1
+          ],
+          [
+            119,
+            1
+          ]
+        ]
+      },
+      "math500": {
+        "accuracy": 0.42,
+        "tokens_per_sample": 117.25,
+        "retry_adjusted_tokens": 279.1666666666667,
+        "wall_clock_ms": 1475.2976248400048,
+        "bits_per_sample": 1463.69,
+        "pat_control_gap": 0.13,
+        "train_tflops": 2410.222748691036,
+        "verifier_calls": 100,
+        "fprm_k_steps": 2,
+        "sympy_step_pass_rate": 0.38697318007662834,
+        "sympy_eqs_checked": 261,
+        "causal_audit": null,
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.3333333333333333,
+          "op_utilization": 0.375,
+          "role_utilization": 0.25,
+          "syllable_utilization": 0.0546875,
+          "unique_codes": 8.0,
+          "unique_syllables": 7.0,
+          "shannon_entropy_bits": 2.125517347221712,
+          "zipf_alpha": 3.44368226481688,
+          "eRank": 15.676599502563477
+        },
+        "top_atom_counts": [
+          [
+            16,
+            389
+          ],
+          [
+            12,
+            260
+          ],
+          [
+            8,
+            114
+          ],
+          [
+            23,
+            101
+          ],
+          [
+            3,
+            100
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            13,
+            1
+          ]
+        ],
+        "top_syllable_counts": [
+          [
+            96,
+            260
+          ],
+          [
+            64,
+            114
+          ],
+          [
+            31,
+            100
+          ],
+          [
+            112,
+            2
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            104,
+            1
+          ],
+          [
+            119,
+            1
+          ]
+        ]
+      }
+    },
+    "k4": {
+      "task1b_solve": {
+        "accuracy": 0.5833333333333334,
+        "tokens_per_sample": 88.31666666666666,
+        "retry_adjusted_tokens": 151.39999999999998,
+        "wall_clock_ms": 1390.1676933166527,
+        "bits_per_sample": 932.5,
+        "pat_control_gap": 0.09166666666666673,
+        "train_tflops": 2410.222748691036,
+        "verifier_calls": 120,
+        "fprm_k_steps": 4,
+        "sympy_step_pass_rate": 0.33620689655172414,
+        "sympy_eqs_checked": 348,
+        "causal_audit": null,
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.3333333333333333,
+          "op_utilization": 0.3125,
+          "role_utilization": 0.375,
+          "syllable_utilization": 0.046875,
+          "unique_codes": 8.0,
+          "unique_syllables": 6.0,
+          "shannon_entropy_bits": 2.4693431763411446,
+          "zipf_alpha": 2.627174979173271,
+          "eRank": 9.659788131713867
+        },
+        "top_atom_counts": [
+          [
+            16,
+            211
+          ],
+          [
+            8,
+            161
+          ],
+          [
+            14,
+            119
+          ],
+          [
+            12,
+            58
+          ],
+          [
+            23,
+            50
+          ],
+          [
+            7,
+            46
+          ],
+          [
+            20,
+            11
+          ],
+          [
+            11,
+            4
+          ]
+        ],
+        "top_syllable_counts": [
+          [
+            64,
+            153
+          ],
+          [
+            96,
+            58
+          ],
+          [
+            63,
+            46
+          ],
+          [
+            116,
+            10
+          ],
+          [
+            95,
+            4
+          ],
+          [
+            68,
+            1
+          ]
+        ]
+      },
+      "gsm8k": {
+        "accuracy": 0.49,
+        "tokens_per_sample": 106.37,
+        "retry_adjusted_tokens": 217.08163265306123,
+        "wall_clock_ms": 1613.4229475499524,
+        "bits_per_sample": 1074.44,
+        "pat_control_gap": 0.28,
+        "train_tflops": 2410.222748691036,
+        "verifier_calls": 100,
+        "fprm_k_steps": 4,
+        "sympy_step_pass_rate": 0.9406528189910979,
+        "sympy_eqs_checked": 337,
+        "causal_audit": null,
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.3333333333333333,
+          "op_utilization": 0.375,
+          "role_utilization": 0.25,
+          "syllable_utilization": 0.046875,
+          "unique_codes": 8.0,
+          "unique_syllables": 6.0,
+          "shannon_entropy_bits": 2.1221279820235583,
+          "zipf_alpha": 3.332826397828619,
+          "eRank": 17.556556701660156
+        },
+        "top_atom_counts": [
+          [
+            16,
+            289
+          ],
+          [
+            8,
+            162
+          ],
+          [
+            12,
+            125
+          ],
+          [
+            23,
+            62
+          ],
+          [
+            3,
+            60
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "top_syllable_counts": [
+          [
+            64,
+            162
+          ],
+          [
+            96,
+            125
+          ],
+          [
+            31,
+            60
+          ],
+          [
+            127,
+            2
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            32,
+            1
+          ]
+        ]
+      },
+      "math500": {
+        "accuracy": 0.2,
+        "tokens_per_sample": 147.55,
+        "retry_adjusted_tokens": 737.75,
+        "wall_clock_ms": 1604.0667410600145,
+        "bits_per_sample": 1955.42,
+        "pat_control_gap": -0.08999999999999997,
+        "train_tflops": 2410.222748691036,
+        "verifier_calls": 100,
+        "fprm_k_steps": 4,
+        "sympy_step_pass_rate": 0.4146341463414634,
+        "sympy_eqs_checked": 246,
+        "causal_audit": null,
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.375,
+          "op_utilization": 0.375,
+          "role_utilization": 0.375,
+          "syllable_utilization": 0.046875,
+          "unique_codes": 9.0,
+          "unique_syllables": 6.0,
+          "shannon_entropy_bits": 2.1448324877448717,
+          "zipf_alpha": 3.2995662568523105,
+          "eRank": 15.210232734680176
+        },
+        "top_atom_counts": [
+          [
+            16,
+            396
+          ],
+          [
+            12,
+            259
+          ],
+          [
+            8,
+            116
+          ],
+          [
+            23,
+            101
+          ],
+          [
+            3,
+            100
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            15,
+            1
+          ]
+        ],
+        "top_syllable_counts": [
+          [
+            96,
+            259
+          ],
+          [
+            64,
+            116
+          ],
+          [
+            31,
+            100
+          ],
+          [
+            40,
+            4
+          ],
+          [
+            112,
+            2
+          ],
+          [
+            127,
+            1
+          ]
+        ]
+      }
+    }
+  }
+}

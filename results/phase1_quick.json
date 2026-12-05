@@ -1,0 +1,329 @@
+{
+  "mode": "quick",
+  "sender_model": "Qwen/Qwen3-1.7B",
+  "receiver_model": "Qwen/Qwen3-0.6B",
+  "cross_sender_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "train_samples": 240,
+  "eval_samples": 60,
+  "baselines": {
+    "no_comm": {
+      "tier": "no_comm",
+      "accuracy": 0.0,
+      "avg_utf8_bits": 0.0,
+      "avg_token_index_bits": 0.0,
+      "avg_tokens": 0.0,
+      "avg_latency_ms": 248.98579923333367,
+      "bits_per_correct": 0.0,
+      "samples": [
+        {
+          "id": "eval_mh_0000",
+          "lang": "en",
+          "msg": "",
+          "pred": "2",
+          "gold": "58"
+        },
+        {
+          "id": "eval_mh_0001",
+          "lang": "ko",
+          "msg": "",
+          "pred": "0",
+          "gold": "38"
+        },
+        {
+          "id": "eval_mh_0002",
+          "lang": "en",
+          "msg": "",
+          "pred": "2",
+          "gold": "66"
+        }
+      ]
+    },
+    "nl_standard": {
+      "tier": "nl_standard",
+      "accuracy": 0.45,
+      "avg_utf8_bits": 640.8,
+      "avg_token_index_bits": 602.6480168729589,
+      "avg_tokens": 35.016666666666666,
+      "avg_latency_ms": 296.7223681499992,
+      "bits_per_correct": 1423.9999999999998,
+      "samples": [
+        {
+          "id": "eval_mh_0000",
+          "lang": "en",
+          "msg": "28 * 2 + 2 = 58\n\nFinal value of Node Beta: 58",
+          "pred": "58",
+          "gold": "58"
+        },
+        {
+          "id": "eval_mh_0001",
+          "lang": "ko",
+          "msg": "태양의 값은 솔바람의 값에 7을 더한 값입니다. 솔바람의 초기 기준값은 14입니다. 따라서 태양의 값은 14 + 7 = 21입니다.",
+          "pred": "21",
+          "gold": "38"
+        },
+        {
+          "id": "eval_mh_0002",
+          "lang": "en",
+          "msg": "35 - 3 = 32",
+          "pred": "32",
+          "gold": "66"
+        }
+      ]
+    },
+    "nl_en": {
+      "tier": "nl_standard",
+      "accuracy": 0.6333333333333333,
+      "avg_utf8_bits": 671.7333333333333,
+      "avg_token_index_bits": 678.660260790776,
+      "avg_tokens": 39.43333333333333,
+      "avg_latency_ms": 284.6326024666686,
+      "bits_per_correct": 1060.6315789473686,
+      "samples": [
+        {
+          "id": "eval_mh_0000",
+          "lang": "en",
+          "msg": "28 * 2 + 2 = 58\n\nFinal value of Node Beta: 58",
+          "pred": "58",
+          "gold": "58"
+        },
+        {
+          "id": "eval_mh_0002",
+          "lang": "en",
+          "msg": "35 - 3 = 32",
+          "pred": "32",
+          "gold": "66"
+        },
+        {
+          "id": "eval_mh_0004",
+          "lang": "en",
+          "msg": "18",
+          "pred": "18",
+          "gold": "9"
+        }
+      ]
+    },
+    "nl_ko": {
+      "tier": "nl_standard",
+      "accuracy": 0.26666666666666666,
+      "avg_utf8_bits": 576.0,
+      "avg_token_index_bits": 497.95190732577663,
+      "avg_tokens": 28.933333333333334,
+      "avg_latency_ms": 256.80419023333155,
+      "bits_per_correct": 2160.0,
+      "samples": [
+        {
+          "id": "eval_mh_0001",
+          "lang": "ko",
+          "msg": "태양의 값은 솔바람의 값에 7을 더한 값입니다. 솔바람의 초기 기준값은 14입니다. 따라서 태양의 값은 14 + 7 = 21입니다.",
+          "pred": "21",
+          "gold": "38"
+        },
+        {
+          "id": "eval_mh_0003",
+          "lang": "ko",
+          "msg": "76 + (2×6) = 76 + 12 = 88\n\n답: 88",
+          "pred": "88",
+          "gold": "58"
+        },
+        {
+          "id": "eval_mh_0005",
+          "lang": "ko",
+          "msg": "노드 라온의 최종 값은 62입니다.",
+          "pred": "62",
+          "gold": "78"
+        }
+      ]
+    },
+    "shorthand": {
+      "tier": "shorthand",
+      "accuracy": 0.2,
+      "avg_utf8_bits": 158.0,
+      "avg_token_index_bits": 296.30433195134054,
+      "avg_tokens": 17.216666666666665,
+      "avg_latency_ms": 110.57159028333339,
+      "bits_per_correct": 790.0,
+      "samples": [
+        {
+          "id": "eval_mh_0000",
+          "lang": "en",
+          "msg": "A=12; B=19; C=38",
+          "pred": "38",
+          "gold": "58"
+        },
+        {
+          "id": "eval_mh_0001",
+          "lang": "ko",
+          "msg": "A=12; B=19; C=38",
+          "pred": "38",
+          "gold": "38"
+        },
+        {
+          "id": "eval_mh_0002",
+          "lang": "en",
+          "msg": "K=35-10=25",
+          "pred": "25",
+          "gold": "66"
+        }
+      ]
+    }
+  },
+  "neural_tiers": [
+    {
+      "label": "tier2_raw_mse_m4",
+      "mode": "raw_mse",
+      "num_packets": 4,
+      "residual_dtype": "bf16",
+      "accuracy": 0.016666666666666666,
+      "causal_audit": {
+        "clean_acc": 0.016666666666666666,
+        "zero_acc": 0.0,
+        "shuffle_acc": 0.016666666666666666,
+        "noise_acc": 0.016666666666666666,
+        "delta_zero": 0.016666666666666666,
+        "delta_shuffle": 0.0,
+        "delta_noise": 0.0
+      },
+      "info_metrics": {
+        "shannon_entropy_bits": -0.0,
+        "perplexity": 1.0,
+        "codebook_utilization": 7.8125e-05,
+        "unique_codes": 1.0,
+        "bits_per_transmission": 2048.0,
+        "bits_per_correct_answer": 122880.0,
+        "compression_vs_nl": 0.312890625,
+        "effective_rank": 3.300124168395996,
+        "isotropy": 0.10312888026237488,
+        "topographic_similarity": 0.9475019965142153
+      },
+      "avg_latency_ms": 26.655582596874083,
+      "peak_vram_gb": 2.577730655670166,
+      "flow_recon_accuracy": null,
+      "flow_recon_bits": null,
+      "interpreter": null
+    },
+    {
+      "label": "tier3_fsq_only_m4",
+      "mode": "fsq_only",
+      "num_packets": 4,
+      "residual_dtype": "none",
+      "accuracy": 0.0,
+      "causal_audit": {
+        "clean_acc": 0.0,
+        "zero_acc": 0.0,
+        "shuffle_acc": 0.016666666666666666,
+        "noise_acc": 0.016666666666666666,
+        "delta_zero": 0.0,
+        "delta_shuffle": -0.016666666666666666,
+        "delta_noise": -0.016666666666666666
+      },
+      "info_metrics": {
+        "shannon_entropy_bits": 1.776355266571045,
+        "perplexity": 3.4255965944183253,
+        "codebook_utilization": 0.000390625,
+        "unique_codes": 5.0,
+        "bits_per_transmission": 54.575424759098894,
+        "bits_per_correct_answer": 545754.2475909889,
+        "compression_vs_nl": 11.741548560154172,
+        "effective_rank": 0.0,
+        "isotropy": 0.0,
+        "topographic_similarity": 0.8619853608660973
+      },
+      "avg_latency_ms": 25.79909676874994,
+      "peak_vram_gb": 2.5776515007019043,
+      "flow_recon_accuracy": null,
+      "flow_recon_bits": null,
+      "interpreter": null
+    },
+    {
+      "label": "tier4_ailang_m4_int8",
+      "mode": "ailang",
+      "num_packets": 4,
+      "residual_dtype": "int8",
+      "accuracy": 0.016666666666666666,
+      "causal_audit": {
+        "clean_acc": 0.016666666666666666,
+        "zero_acc": 0.0,
+        "shuffle_acc": 0.016666666666666666,
+        "noise_acc": 0.0,
+        "delta_zero": 0.016666666666666666,
+        "delta_shuffle": 0.0,
+        "delta_noise": 0.016666666666666666
+      },
+      "info_metrics": {
+        "shannon_entropy_bits": 2.9337730407714844,
+        "perplexity": 7.641061334156612,
+        "codebook_utilization": 0.000859375,
+        "unique_codes": 11.0,
+        "bits_per_transmission": 1142.575424759099,
+        "bits_per_correct_answer": 68554.52548554594,
+        "compression_vs_nl": 0.5608382484990927,
+        "effective_rank": 3.787829637527466,
+        "isotropy": 0.1183696761727333,
+        "topographic_similarity": 0.9558272609453851
+      },
+      "avg_latency_ms": 27.35497845624959,
+      "peak_vram_gb": 2.607973098754883,
+      "flow_recon_accuracy": 0.0,
+      "flow_recon_bits": 54.575424759098894,
+      "interpreter": {
+        "token_f1": 0.2844876421256721,
+        "answer_recovery_rate": 0.15,
+        "examples": [
+          {
+            "lang": "en",
+            "gold_rationale": "Chain for Beta: Prism=28 -> Beta=2*Prism+2=58. Answer: 58",
+            "decoded": "Chain for Nova: Cortex=19 -> Nova=Cortex+11=30 -> Pulse=Nova+14=44 -> Beta=Pulse-17=27 -> Nova=2*Beta+1=5"
+          },
+          {
+            "lang": "ko",
+            "gold_rationale": "노드 태양의 계산 경로: 솔바람=14 -> 차오름=2*솔바람+3=31 -> 태양=차오름+7=38. 정답: 38",
+            "decoded": "노드 아라의 계산 경로: 아라=20 -> 누리=아라+10=30 -> 아라=누리-15=15 -> 솔바람=아라+"
+          },
+          {
+            "lang": "en",
+            "gold_rationale": "Chain for Kestrel: Nova=35 -> Beta=2*Nova+9=79 -> Prism=Beta-3=76 -> Kestrel=Prism-10=66. Answer: 66",
+            "decoded": "Chain for Nova: Cortex=19 -> Nova=Cortex+11=30 -> Beta=Nova+14=44 -> Pulse=2*Beta+11=99 -> Nova=Pulse-19="
+          },
+          {
+            "lang": "ko",
+            "gold_rationale": "노드 마루의 계산 경로: 아라=26 -> 마루=2*아라+6=58. 정답: 58",
+            "decoded": "노드 아라의 계산 경로: 아라=20 -> 솔바람=아라+10=30 -> 아라=2*솔바람+11=71 -> 정답:"
+          }
+        ]
+      }
+    }
+  ],
+  "cross_architecture": {
+    "label": "cross_arch_qwen25_to_qwen3",
+    "mode": "ailang",
+    "num_packets": 4,
+    "residual_dtype": "int8",
+    "accuracy": 0.016666666666666666,
+    "causal_audit": {
+      "clean_acc": 0.016666666666666666,
+      "zero_acc": 0.0,
+      "shuffle_acc": 0.016666666666666666,
+      "noise_acc": 0.016666666666666666,
+      "delta_zero": 0.016666666666666666,
+      "delta_shuffle": 0.0,
+      "delta_noise": 0.0
+    },
+    "info_metrics": {
+      "shannon_entropy_bits": 3.3734493255615234,
+      "perplexity": 10.363571209511273,
+      "codebook_utilization": 0.001171875,
+      "unique_codes": 15.0,
+      "bits_per_transmission": 1142.575424759099,
+      "bits_per_correct_answer": 68554.52548554594,
+      "compression_vs_nl": 0.5608382484990927,
+      "effective_rank": 3.8883304595947266,
+      "isotropy": 0.1215103268623352,
+      "topographic_similarity": 0.9223714903243198
+    },
+    "avg_latency_ms": 21.797037184373618,
+    "peak_vram_gb": 2.5979299545288086,
+    "flow_recon_accuracy": 0.0,
+    "flow_recon_bits": 54.575424759098894,
+    "interpreter": null
+  }
+}

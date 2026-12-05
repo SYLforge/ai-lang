@@ -1,0 +1,129 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "max_new_tokens": 1024,
+  "strategies": {
+    "EN-CoT": {
+      "gsm8k": {
+        "accuracy": 0.93,
+        "tokens_per_sample": 288.95,
+        "retry_adjusted_tokens": 310.6989247311828,
+        "wall_clock_ms": 3087.24317929,
+        "bits_per_sample": 7041.84,
+        "pat_control_gap": null,
+        "max_new_tokens": 1024,
+        "truncation_count": 4,
+        "truncation_rate": 0.04,
+        "verifier_calls": 100,
+        "stage0_320tok_acc": 0.75,
+        "stage0_320tok_tokens": 240.42,
+        "acc_gain_over_320tok": 0.18000000000000005,
+        "peak_vram_gb": 3.785801887512207
+      },
+      "math500": {
+        "accuracy": 0.69,
+        "tokens_per_sample": 654.74,
+        "retry_adjusted_tokens": 948.8985507246377,
+        "wall_clock_ms": 4882.511745389998,
+        "bits_per_sample": 13227.44,
+        "pat_control_gap": null,
+        "max_new_tokens": 1024,
+        "truncation_count": 28,
+        "truncation_rate": 0.28,
+        "verifier_calls": 100,
+        "stage0_320tok_acc": 0.19,
+        "stage0_320tok_tokens": 312.32,
+        "acc_gain_over_320tok": 0.49999999999999994,
+        "peak_vram_gb": 3.9514341354370117
+      },
+      "v1_p3_mix": {
+        "accuracy": 0.8166666666666667,
+        "tokens_per_sample": 313.68333333333334,
+        "retry_adjusted_tokens": 384.10204081632656,
+        "wall_clock_ms": 2464.541502250002,
+        "bits_per_sample": 6207.6,
+        "pat_control_gap": null,
+        "max_new_tokens": 1024,
+        "truncation_count": 0,
+        "truncation_rate": 0.0,
+        "verifier_calls": 60,
+        "stage0_320tok_acc": 0.5833333333333334,
+        "stage0_320tok_tokens": 273.3666666666667,
+        "acc_gain_over_320tok": 0.23333333333333328,
+        "peak_vram_gb": 3.9514341354370117
+      }
+    },
+    "KO-CoT": {
+      "gsm8k": {
+        "accuracy": 0.8,
+        "tokens_per_sample": 126.4,
+        "retry_adjusted_tokens": 158.0,
+        "wall_clock_ms": 1328.1211334799993,
+        "bits_per_sample": 3088.0,
+        "pat_control_gap": null,
+        "max_new_tokens": 1024,
+        "truncation_count": 0,
+        "truncation_rate": 0.0,
+        "verifier_calls": 100,
+        "stage0_320tok_acc": 0.78,
+        "stage0_320tok_tokens": 122.13,
+        "acc_gain_over_320tok": 0.020000000000000018,
+        "peak_vram_gb": 3.9514341354370117
+      },
+      "math500": {
+        "accuracy": 0.67,
+        "tokens_per_sample": 458.61,
+        "retry_adjusted_tokens": 684.4925373134328,
+        "wall_clock_ms": 4612.769357150002,
+        "bits_per_sample": 9397.28,
+        "pat_control_gap": null,
+        "max_new_tokens": 1024,
+        "truncation_count": 17,
+        "truncation_rate": 0.17,
+        "verifier_calls": 100,
+        "stage0_320tok_acc": 0.47,
+        "stage0_320tok_tokens": 253.79,
+        "acc_gain_over_320tok": 0.20000000000000007,
+        "peak_vram_gb": 3.961296558380127
+      },
+      "v1_p3_mix": {
+        "accuracy": 0.75,
+        "tokens_per_sample": 146.25,
+        "retry_adjusted_tokens": 195.0,
+        "wall_clock_ms": 1552.2748887333364,
+        "bits_per_sample": 2844.0,
+        "pat_control_gap": null,
+        "max_new_tokens": 1024,
+        "truncation_count": 1,
+        "truncation_rate": 0.016666666666666666,
+        "verifier_calls": 60,
+        "stage0_320tok_acc": 0.75,
+        "stage0_320tok_tokens": 134.51666666666668,
+        "acc_gain_over_320tok": 0.0,
+        "peak_vram_gb": 3.961296558380127
+      }
+    }
+  },
+  "fairness_deltas": {
+    "gsm8k": {
+      "ko_minus_en_acc_1024": -0.13,
+      "en_over_ko_tok_ratio_1024": 2.2859968354430378,
+      "ko_speedup_over_en_1024": 2.324519278750331,
+      "en_truncation_rate_1024": 0.04,
+      "ko_truncation_rate_1024": 0.0
+    },
+    "math500": {
+      "ko_minus_en_acc_1024": -0.019999999999999907,
+      "en_over_ko_tok_ratio_1024": 1.4276618477573537,
+      "ko_speedup_over_en_1024": 1.0584773196652209,
+      "en_truncation_rate_1024": 0.28,
+      "ko_truncation_rate_1024": 0.17
+    },
+    "v1_p3_mix": {
+      "ko_minus_en_acc_1024": -0.06666666666666665,
+      "en_over_ko_tok_ratio_1024": 2.1448433048433047,
+      "ko_speedup_over_en_1024": 1.5876965607947697,
+      "en_truncation_rate_1024": 0.0,
+      "ko_truncation_rate_1024": 0.016666666666666666
+    }
+  }
+}

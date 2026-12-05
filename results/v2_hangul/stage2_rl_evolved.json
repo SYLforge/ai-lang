@@ -1,0 +1,927 @@
+{
+  "model": "Qwen/Qwen3.5-4B + AI-Lang 2.0 (Recurrent + 2-Stage GRPO)",
+  "peak_vram_gb": 4.715402603149414,
+  "active_params": 42348136,
+  "total_tokens": 1039556,
+  "train_tflops": 264.139553205696,
+  "verifier_calls": 512,
+  "sft_before_grpo": {
+    "gsm8k": {
+      "accuracy": 0.58,
+      "tokens_per_sample": 48.89,
+      "wall_clock_ms": 625.9992413199996
+    },
+    "v1_p3_mix": {
+      "accuracy": 0.6333333333333333,
+      "tokens_per_sample": 57.983333333333334,
+      "wall_clock_ms": 617.4811596333333
+    }
+  },
+  "grpo_history": [
+    {
+      "phase": 1.0,
+      "rollout_accuracy": 0.6953125,
+      "mean_latent_ratio": 0.8495325927826367,
+      "mean_jamo_ratio": 0.06895056467983669,
+      "lambda_dual": 0.25,
+      "peak_vram_gb": 4.872806549072266
+    },
+    {
+      "phase": 2.0,
+      "rollout_accuracy": 0.68359375,
+      "mean_latent_ratio": 0.8483772582074763,
+      "mean_jamo_ratio": 0.0704346888392374,
+      "lambda_dual": 0.10509456496224463,
+      "peak_vram_gb": 4.7150726318359375
+    }
+  ],
+  "learned_mix_weight": 0.8809399604797363,
+  "domains_t4": {
+    "task1b_solve": {
+      "accuracy": 0.9916666666666667,
+      "tokens_per_sample": 38.68333333333333,
+      "retry_adjusted_tokens": 39.008403361344534,
+      "wall_clock_ms": 429.9287088583336,
+      "bits_per_sample": 499.8,
+      "pat_control_gap": 0.5,
+      "train_tflops": 264.139553205696,
+      "verifier_calls": 120,
+      "t_lat": 4,
+      "avg_t_eff": 4.0,
+      "causal_audit": {
+        "clean_acc": 0.9916666666666667,
+        "ablation_acc": 0.39166666666666666,
+        "cross_swap_acc": 0.008333333333333333,
+        "perm_shuffle_acc": 0.3,
+        "ablation_drop": 0.6000000000000001,
+        "cross_swap_drop": 0.9833333333333334,
+        "perm_shuffle_drop": 0.6916666666666667,
+        "pat_control_gap": 0.5
+      },
+      "geometry_vocab_audit": {
+        "codebook_utilization": 0.0703125,
+        "unique_codes": 9.0,
+        "shannon_entropy_bits": 2.0211139599366774,
+        "zipf_alpha": 2.5921457439115225,
+        "eRank": 6.022305965423584
+      },
+      "top_jamo_counts": [
+        [
+          0,
+          115
+        ],
+        [
+          76,
+          113
+        ],
+        [
+          113,
+          101
+        ],
+        [
+          112,
+          19
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          30,
+          3
+        ],
+        [
+          63,
+          2
+        ],
+        [
+          108,
+          1
+        ],
+        [
+          12,
+          1
+        ]
+      ],
+      "token_reduction_vs_en_cot": 5.486212839293408,
+      "latency_speedup_vs_en_cot": 3.3160734747221707,
+      "latency_speedup_vs_text_cot": 1.1410122831627307,
+      "latency_speedup_vs_gemma4": 5.531937606292851
+    },
+    "gsm8k": {
+      "accuracy": 0.65,
+      "tokens_per_sample": 48.45,
+      "retry_adjusted_tokens": 74.53846153846155,
+      "wall_clock_ms": 618.3957727199981,
+      "bits_per_sample": 531.07,
+      "pat_control_gap": 0.44000000000000006,
+      "train_tflops": 264.139553205696,
+      "verifier_calls": 100,
+      "t_lat": 4,
+      "avg_t_eff": 4.0,
+      "causal_audit": {
+        "clean_acc": 0.65,
+        "ablation_acc": 0.32,
+        "cross_swap_acc": 0.02,
+        "perm_shuffle_acc": 0.15,
+        "ablation_drop": 0.33,
+        "cross_swap_drop": 0.63,
+        "perm_shuffle_drop": 0.5,
+        "pat_control_gap": 0.44000000000000006
+      },
+      "geometry_vocab_audit": {
+        "codebook_utilization": 0.1171875,
+        "unique_codes": 15.0,
+        "shannon_entropy_bits": 2.9989928737168126,
+        "zipf_alpha": 1.9290725607416304,
+        "eRank": 12.825149536132812
+      },
+      "top_jamo_counts": [
+        [
+          63,
+          85
+        ],
+        [
+          79,
+          66
+        ],
+        [
+          55,
+          53
+        ],
+        [
+          127,
+          50
+        ],
+        [
+          68,
+          31
+        ],
+        [
+          48,
+          16
+        ],
+        [
+          108,
+          16
+        ],
+        [
+          124,
+          12
+        ],
+        [
+          25,
+          8
+        ],
+        [
+          71,
+          3
+        ],
+        [
+          59,
+          3
+        ],
+        [
+          115,
+          1
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          44,
+          1
+        ],
+        [
+          78,
+          1
+        ]
+      ],
+      "token_reduction_vs_en_cot": 4.962229102167182,
+      "latency_speedup_vs_en_cot": 2.5712765447540638,
+      "latency_speedup_vs_text_cot": 2.346235124600291,
+      "latency_speedup_vs_gemma4": 3.9864673196532987
+    },
+    "math500": {
+      "accuracy": 0.29,
+      "tokens_per_sample": 82.44,
+      "retry_adjusted_tokens": 284.2758620689655,
+      "wall_clock_ms": 1212.379551360002,
+      "bits_per_sample": 932.51,
+      "pat_control_gap": 0.0,
+      "train_tflops": 264.139553205696,
+      "verifier_calls": 100,
+      "t_lat": 4,
+      "avg_t_eff": 4.0,
+      "causal_audit": {
+        "clean_acc": 0.29,
+        "ablation_acc": 0.08,
+        "cross_swap_acc": 0.06,
+        "perm_shuffle_acc": 0.23,
+        "ablation_drop": 0.20999999999999996,
+        "cross_swap_drop": 0.22999999999999998,
+        "perm_shuffle_drop": 0.05999999999999997,
+        "pat_control_gap": 0.0
+      },
+      "geometry_vocab_audit": {
+        "codebook_utilization": 0.2734375,
+        "unique_codes": 35.0,
+        "shannon_entropy_bits": 3.79248661120503,
+        "zipf_alpha": 1.6344563009220197,
+        "eRank": 13.186572074890137
+      },
+      "top_jamo_counts": [
+        [
+          63,
+          145
+        ],
+        [
+          55,
+          105
+        ],
+        [
+          80,
+          59
+        ],
+        [
+          48,
+          53
+        ],
+        [
+          59,
+          42
+        ],
+        [
+          71,
+          41
+        ],
+        [
+          79,
+          31
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          61,
+          25
+        ],
+        [
+          127,
+          11
+        ],
+        [
+          53,
+          11
+        ],
+        [
+          19,
+          10
+        ],
+        [
+          124,
+          8
+        ],
+        [
+          68,
+          6
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          112,
+          5
+        ],
+        [
+          35,
+          5
+        ],
+        [
+          36,
+          5
+        ],
+        [
+          113,
+          5
+        ],
+        [
+          31,
+          4
+        ],
+        [
+          32,
+          4
+        ],
+        [
+          108,
+          3
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          110,
+          3
+        ],
+        [
+          88,
+          3
+        ]
+      ],
+      "token_reduction_vs_en_cot": 3.7884522076661815,
+      "latency_speedup_vs_en_cot": 1.3193672544424357,
+      "latency_speedup_vs_text_cot": 1.428916446897074,
+      "latency_speedup_vs_gemma4": 2.0303790378505573
+    },
+    "v1_p3_mix": {
+      "accuracy": 0.7,
+      "tokens_per_sample": 60.63333333333333,
+      "retry_adjusted_tokens": 86.61904761904762,
+      "wall_clock_ms": 643.9449867833332,
+      "bits_per_sample": 606.7833333333333,
+      "pat_control_gap": 0.6166666666666666,
+      "train_tflops": 264.139553205696,
+      "verifier_calls": 60,
+      "t_lat": 4,
+      "avg_t_eff": 4.0,
+      "causal_audit": {
+        "clean_acc": 0.7,
+        "ablation_acc": 0.25,
+        "cross_swap_acc": 0.016666666666666666,
+        "perm_shuffle_acc": 0.1,
+        "ablation_drop": 0.44999999999999996,
+        "cross_swap_drop": 0.6833333333333332,
+        "perm_shuffle_drop": 0.6,
+        "pat_control_gap": 0.6166666666666666
+      },
+      "geometry_vocab_audit": {
+        "codebook_utilization": 0.1640625,
+        "unique_codes": 21.0,
+        "shannon_entropy_bits": 3.738388632035012,
+        "zipf_alpha": 1.3047184173419004,
+        "eRank": 14.463510513305664
+      },
+      "top_jamo_counts": [
+        [
+          63,
+          69
+        ],
+        [
+          79,
+          26
+        ],
+        [
+          48,
+          25
+        ],
+        [
+          55,
+          21
+        ],
+        [
+          71,
+          16
+        ],
+        [
+          127,
+          16
+        ],
+        [
+          112,
+          15
+        ],
+        [
+          59,
+          13
+        ],
+        [
+          108,
+          12
+        ],
+        [
+          50,
+          11
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          52,
+          9
+        ],
+        [
+          124,
+          8
+        ],
+        [
+          68,
+          8
+        ],
+        [
+          25,
+          4
+        ],
+        [
+          46,
+          1
+        ],
+        [
+          53,
+          1
+        ],
+        [
+          31,
+          1
+        ],
+        [
+          80,
+          1
+        ],
+        [
+          93,
+          1
+        ]
+      ],
+      "token_reduction_vs_en_cot": 4.508521165475536,
+      "latency_speedup_vs_en_cot": 2.456182557018414,
+      "latency_speedup_vs_text_cot": 1.8298434806820127,
+      "latency_speedup_vs_gemma4": 3.9223411123728176
+    }
+  },
+  "t_lat_sweep": {
+    "T1": {
+      "task1b_solve": {
+        "accuracy": 0.9916666666666667,
+        "tokens_per_sample": 38.68333333333333,
+        "retry_adjusted_tokens": 39.008403361344534,
+        "wall_clock_ms": 421.85832249167373,
+        "bits_per_sample": 499.8,
+        "pat_control_gap": 0.5,
+        "train_tflops": 264.139553205696,
+        "verifier_calls": 120,
+        "t_lat": 1,
+        "avg_t_eff": 1.0,
+        "causal_audit": null,
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.0625,
+          "unique_codes": 8.0,
+          "shannon_entropy_bits": 2.1457964231588553,
+          "zipf_alpha": 2.260795085122963,
+          "eRank": 6.022305965423584
+        },
+        "top_jamo_counts": [
+          [
+            76,
+            111
+          ],
+          [
+            0,
+            104
+          ],
+          [
+            113,
+            101
+          ],
+          [
+            112,
+            19
+          ],
+          [
+            1,
+            16
+          ],
+          [
+            63,
+            5
+          ],
+          [
+            30,
+            3
+          ],
+          [
+            108,
+            1
+          ]
+        ]
+      },
+      "gsm8k": {
+        "accuracy": 0.62,
+        "tokens_per_sample": 49.15,
+        "retry_adjusted_tokens": 79.27419354838709,
+        "wall_clock_ms": 614.4507910799985,
+        "bits_per_sample": 535.49,
+        "pat_control_gap": 0.41000000000000003,
+        "train_tflops": 264.139553205696,
+        "verifier_calls": 100,
+        "t_lat": 1,
+        "avg_t_eff": 1.0,
+        "causal_audit": null,
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.1484375,
+          "unique_codes": 19.0,
+          "shannon_entropy_bits": 3.1567927302201193,
+          "zipf_alpha": 1.8749744470936125,
+          "eRank": 12.825149536132812
+        },
+        "top_jamo_counts": [
+          [
+            63,
+            84
+          ],
+          [
+            79,
+            67
+          ],
+          [
+            127,
+            49
+          ],
+          [
+            55,
+            48
+          ],
+          [
+            68,
+            26
+          ],
+          [
+            48,
+            24
+          ],
+          [
+            108,
+            13
+          ],
+          [
+            124,
+            11
+          ],
+          [
+            25,
+            9
+          ],
+          [
+            71,
+            6
+          ],
+          [
+            59,
+            3
+          ],
+          [
+            112,
+            2
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            80,
+            2
+          ],
+          [
+            19,
+            1
+          ],
+          [
+            36,
+            1
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            44,
+            1
+          ],
+          [
+            78,
+            1
+          ]
+        ]
+      }
+    },
+    "T2": {
+      "task1b_solve": {
+        "accuracy": 0.9916666666666667,
+        "tokens_per_sample": 38.68333333333333,
+        "retry_adjusted_tokens": 39.008403361344534,
+        "wall_clock_ms": 425.0829498333322,
+        "bits_per_sample": 499.8,
+        "pat_control_gap": 0.5,
+        "train_tflops": 264.139553205696,
+        "verifier_calls": 120,
+        "t_lat": 2,
+        "avg_t_eff": 2.0,
+        "causal_audit": null,
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.0703125,
+          "unique_codes": 9.0,
+          "shannon_entropy_bits": 2.0211139599366774,
+          "zipf_alpha": 2.5921457439115225,
+          "eRank": 6.022305965423584
+        },
+        "top_jamo_counts": [
+          [
+            0,
+            115
+          ],
+          [
+            76,
+            113
+          ],
+          [
+            113,
+            101
+          ],
+          [
+            112,
+            19
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            30,
+            3
+          ],
+          [
+            63,
+            2
+          ],
+          [
+            108,
+            1
+          ],
+          [
+            12,
+            1
+          ]
+        ]
+      },
+      "gsm8k": {
+        "accuracy": 0.63,
+        "tokens_per_sample": 48.37,
+        "retry_adjusted_tokens": 76.77777777777777,
+        "wall_clock_ms": 618.9917668099883,
+        "bits_per_sample": 529.3,
+        "pat_control_gap": 0.42000000000000004,
+        "train_tflops": 264.139553205696,
+        "verifier_calls": 100,
+        "t_lat": 2,
+        "avg_t_eff": 2.0,
+        "causal_audit": null,
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.1171875,
+          "unique_codes": 15.0,
+          "shannon_entropy_bits": 3.0203859514348648,
+          "zipf_alpha": 1.90520308857612,
+          "eRank": 12.825149536132812
+        },
+        "top_jamo_counts": [
+          [
+            63,
+            85
+          ],
+          [
+            79,
+            65
+          ],
+          [
+            55,
+            51
+          ],
+          [
+            127,
+            49
+          ],
+          [
+            68,
+            32
+          ],
+          [
+            48,
+            16
+          ],
+          [
+            108,
+            15
+          ],
+          [
+            124,
+            14
+          ],
+          [
+            25,
+            8
+          ],
+          [
+            59,
+            4
+          ],
+          [
+            71,
+            3
+          ],
+          [
+            115,
+            1
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            44,
+            1
+          ],
+          [
+            78,
+            1
+          ]
+        ]
+      }
+    },
+    "T4": {
+      "task1b_solve": {
+        "accuracy": 0.9916666666666667,
+        "tokens_per_sample": 38.68333333333333,
+        "retry_adjusted_tokens": 39.008403361344534,
+        "wall_clock_ms": 429.9287088583336,
+        "bits_per_sample": 499.8,
+        "pat_control_gap": 0.5,
+        "train_tflops": 264.139553205696,
+        "verifier_calls": 120,
+        "t_lat": 4,
+        "avg_t_eff": 4.0,
+        "causal_audit": {
+          "clean_acc": 0.9916666666666667,
+          "ablation_acc": 0.39166666666666666,
+          "cross_swap_acc": 0.008333333333333333,
+          "perm_shuffle_acc": 0.3,
+          "ablation_drop": 0.6000000000000001,
+          "cross_swap_drop": 0.9833333333333334,
+          "perm_shuffle_drop": 0.6916666666666667,
+          "pat_control_gap": 0.5
+        },
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.0703125,
+          "unique_codes": 9.0,
+          "shannon_entropy_bits": 2.0211139599366774,
+          "zipf_alpha": 2.5921457439115225,
+          "eRank": 6.022305965423584
+        },
+        "top_jamo_counts": [
+          [
+            0,
+            115
+          ],
+          [
+            76,
+            113
+          ],
+          [
+            113,
+            101
+          ],
+          [
+            112,
+            19
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            30,
+            3
+          ],
+          [
+            63,
+            2
+          ],
+          [
+            108,
+            1
+          ],
+          [
+            12,
+            1
+          ]
+        ],
+        "token_reduction_vs_en_cot": 5.486212839293408,
+        "latency_speedup_vs_en_cot": 3.3160734747221707,
+        "latency_speedup_vs_text_cot": 1.1410122831627307,
+        "latency_speedup_vs_gemma4": 5.531937606292851
+      },
+      "gsm8k": {
+        "accuracy": 0.65,
+        "tokens_per_sample": 48.45,
+        "retry_adjusted_tokens": 74.53846153846155,
+        "wall_clock_ms": 618.3957727199981,
+        "bits_per_sample": 531.07,
+        "pat_control_gap": 0.44000000000000006,
+        "train_tflops": 264.139553205696,
+        "verifier_calls": 100,
+        "t_lat": 4,
+        "avg_t_eff": 4.0,
+        "causal_audit": {
+          "clean_acc": 0.65,
+          "ablation_acc": 0.32,
+          "cross_swap_acc": 0.02,
+          "perm_shuffle_acc": 0.15,
+          "ablation_drop": 0.33,
+          "cross_swap_drop": 0.63,
+          "perm_shuffle_drop": 0.5,
+          "pat_control_gap": 0.44000000000000006
+        },
+        "geometry_vocab_audit": {
+          "codebook_utilization": 0.1171875,
+          "unique_codes": 15.0,
+          "shannon_entropy_bits": 2.9989928737168126,
+          "zipf_alpha": 1.9290725607416304,
+          "eRank": 12.825149536132812
+        },
+        "top_jamo_counts": [
+          [
+            63,
+            85
+          ],
+          [
+            79,
+            66
+          ],
+          [
+            55,
+            53
+          ],
+          [
+            127,
+            50
+          ],
+          [
+            68,
+            31
+          ],
+          [
+            48,
+            16
+          ],
+          [
+            108,
+            16
+          ],
+          [
+            124,
+            12
+          ],
+          [
+            25,
+            8
+          ],
+          [
+            71,
+            3
+          ],
+          [
+            59,
+            3
+          ],
+          [
+            115,
+            1
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            44,
+            1
+          ],
+          [
+            78,
+            1
+          ]
+        ],
+        "token_reduction_vs_en_cot": 4.962229102167182,
+        "latency_speedup_vs_en_cot": 2.5712765447540638,
+        "latency_speedup_vs_text_cot": 2.346235124600291,
+        "latency_speedup_vs_gemma4": 3.9864673196532987
+      }
+    }
+  }
+}

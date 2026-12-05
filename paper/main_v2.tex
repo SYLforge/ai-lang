@@ -1,0 +1,547 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!70!black
+}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{AI-Lang 2.0: An AI-Native Compositional Reasoning Language with Orthogonal Non-Forgetting Adaptation and Sublinear Test-Time Scaling}}
+
+\author{
+  AI-Lang Open Research Project \\
+  \texttt{https://github.com/SYLforge/ai-lang}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Natural-language Chain-of-Thought (CoT)~\cite{wei2022cot} forces autoregressive reasoning models to serialize intermediate states into verbose, culturally asymmetric surface text, inflating decoding latency across reasoning steps. Conversely, continuous latent-thought methods~\cite{hao2024coconut,shen2025codi} and our own v1 vector-bottleneck protocol suffer sharp arithmetic truncation below Shannon rate-distortion limits ($3.3\%$ on multi-hop Task~1B) and can degenerate into causally ignored placeholders~\cite{zhang2026dolatent}. We present \textbf{AI-Lang 2.0}, a hybrid discrete--symbolic \emph{Glass-Box Machine Reasoning Language} engineered for single consumer GPUs ($\le 14.5$\,GB VRAM on RTX~5080). AI-Lang~2.0 combines: (1)~a \textbf{Dual-Track Compositional Grammar} coupling $16 \times 8 = 24$ orthogonal machine control primitives (\texttt{<Op>} $\times$ \texttt{<Role>}) with an exact-precision symbolic register (\texttt{<REG>}) spliced into unused \texttt{Qwen3.5-4B} vocabulary slots; (2)~\textbf{Orthogonal Subspace Projection LoRA (OPLoRA)} ($k=16$ across all $128$ text-backbone layers) paired with \emph{In-Domain Mode-Gated Replay}, enforcing zero-interference weight updates ($\max \rho_k = 2.10\times 10^{-15}$, foldable with zero runtime overhead); (3)~\textbf{True Chunked FP32 EP-GRPO+CISPO with DAPO Dynamic Filtering and Online Verified RFT Anchoring}, eliminating full-vocabulary WDDM paging ($15.9$\,GB $\to 4.94$--$5.13$\,GB RL VRAM) while achieving $<10^{-5}$ gradient equivalence; and (4)~\textbf{Goldilocks Dynamic Budgeting} ($R \propto \sqrt{Q}$) alongside \textbf{Lossless Validation-Guarded Macro-Op Evolution} that reclaims dead slots without altering \texttt{<REG>} precision. Under zero benchmark contamination ($0/500$ \texttt{MATH-500}, $0$ \texttt{MBPP}, $0$ general-eval overlap), AI-Lang~2.0 improves Track~4A general intelligence by \textbf{+7.22 percentage points} over \texttt{Base Qwen3.5-4B} (\textbf{76.39\%} vs.\ $69.17\%$ across MMLU, ARC-Challenge, and BBH, accelerating BBH by \textbf{1.89$\times$} with $\le 0.48\%$ stray control tokens), attains \textbf{100.0\%} on \texttt{Task~1B Solve}, \textbf{78.3\%} on \texttt{v1~P3~Mix} (\textbf{+10.0\,pts} and \textbf{1.77$\times$} speedup over \texttt{Text-CoT LoRA}), \textbf{75.0\%} on \texttt{GSM8K} (\textbf{2.20$\times$} faster than \texttt{Text-CoT LoRA} and \textbf{4.68$\times$} faster than uncapped \texttt{EN-1024}, $97.0\%$ SymPy step validity), and \textbf{48.0\%} on \texttt{MATH-500} (\textbf{1.50$\times$} vs.\ \texttt{Text-CoT LoRA}, \textbf{4.23$\times$} vs.\ \texttt{EN-1024}), while satisfying a sublinear scaling law $L_{\text{AI}} \propto L_{\text{EN}}^{0.497}$ ($\kappa = 0.503$, $R^2=0.823$, up to \textbf{9.16$\times$} compression at Level~5) and reusing \textbf{80.0\%} of coding primitives from mathematics on \texttt{MBPP}. Alongside these gains, we transparently report single-pass accuracy gaps against uncapped \texttt{EN-1024} and \texttt{Text-CoT LoRA} on hard math and coding, and weak causal dependence in \texttt{MBPP} ($-5.0$\,pts ablation drop).
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Chain-of-Thought prompting and reinforcement learning over verifiable rewards (RLVR) have unlocked strong multi-step reasoning in large language models~\cite{wei2022cot,shao2024deepseekmath,deepseek2025r1}, yet standard reasoning models still think inside human natural languages such as English or Korean. Because natural-language subwords evolved via statistical Byte-Pair Encoding (BPE)~\cite{sennrich2016bpe} to serialize fluent prose rather than algebraic computation graphs, natural-language CoT imposes severe inference friction: \texttt{Qwen3.5-4B} emits $288.9$--$654.7$ tokens per solution on GSM8K and MATH-500 ($3.09$--$4.88$\,s wall-clock latency), and subword granularity varies sharply across languages.
+
+Two main alternatives have emerged to escape verbose text, and both face fundamental obstacles:
+\begin{enumerate}
+  \item \textbf{Concise Natural-Language Prompting:} Methods such as Chain-of-Draft~\cite{xu2025cod} and Sketch-of-Thought~\cite{aytes2025sot} compress verbal steps via prompting heuristics. While effective on toy sequences, our compute-normalized Stage~0 audit (Section~\ref{sec:stage0}) shows severe accuracy collapse on multi-step math (\texttt{GSM8K}: $39.0\%$ and $62.0\%$ vs.\ $75.0\%$ \texttt{EN-CoT} on \texttt{Qwen3.5-4B}; \texttt{MATH-500}: $2.0\%$ for Sketch-of-Thought).
+  \item \textbf{Opaque Continuous Latent Thinking:} Approaches such as COCONUT~\cite{hao2024coconut}, CODI~\cite{shen2025codi}, CALM~\cite{shao2025calm}, Pause Tokens~\cite{goyal2024pause}, and Recurrent Depth~\cite{geiping2025huginn} iterate inside continuous hidden states. However, adversarial causal audits demonstrate that continuous latent tokens can act as uninterpretable shortcut placeholders unresponsive to steering~\cite{zhang2026dolatent}, echoing CoT unfaithfulness concerns~\cite{lanham2023measuring,turpin2023unfaithful}. Moreover, by Shannon's rate-distortion theorem~\cite{shannon1948mathematical}, forcing multi-hop arbitrary-precision arithmetic through fixed-width quantized bottlenecks (as in AI-Lang~v1's $4$-slot FSQ wire, which scored $3.3\%$ on \texttt{Task~1B}) triggers catastrophic numerical corruption.
+\end{enumerate}
+
+We therefore ask: \emph{Can a language model learn a compositional, discrete machine reasoning language that is dramatically shorter and faster than human text, remains causally faithful under token interventions, preserves general pre-trained intelligence without forgetting, scales sublinearly with problem difficulty, and runs end-to-end on a single consumer GPU?}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../assets/hero_summary.pdf}
+  \caption{\textbf{AI-Lang 2.0 Overview (\texttt{Qwen3.5-4B}, single RTX~5080).} \textbf{Left (A):} Sublinear token scaling across \texttt{MATH-500} Levels~1--5 yields $L_{\text{AI}} \propto L_{\text{EN}}^{0.497}$ ($\kappa=0.503$, $R^2=0.823$), lifting compression from $6.15\times$ (L1) to \textbf{9.16$\times$} (L5). \textbf{Center (B):} \texttt{OPLoRA} ($k=16$) plus \emph{Mode-Gated Replay} raises Track~4A general intelligence (\texttt{MMLU}, \texttt{ARC-C}, \texttt{BBH}) by \textbf{+7.22\,pts} over Base with $\le 0.48\%$ stray \texttt{<Z>} leakage. \textbf{Right (C):} Speed--accuracy Pareto frontier and 4-way causal audit cross-swap drops ($+42.0$ to $+97.5$\,pts across mathematical domains vs.\ $0$\,pts for \texttt{PaT} baselines).}
+  \label{fig:hero}
+\end{figure}
+
+Our answer is \textbf{AI-Lang 2.0}, summarized in Figure~\ref{fig:hero}, making five core contributions:
+\begin{enumerate}
+  \item \textbf{Dual-Track Compositional Machine Grammar (\texttt{<Jamo>} + \texttt{<REG>}):} We decouple algorithmic control flow—factorized into a $16 \times 8$ product space of orthogonal operator and role primitives (\texttt{<Op\_0..15>}, \texttt{<Role\_0..7>})—from exact numerical/algebraic invariants housed inside variable-length \texttt{<REG>} slots, breaking the Shannon precision wall from $3.3\%$ to \textbf{100.0\%} on \texttt{Task~1B Solve}.
+  \item \textbf{Zero-Forgetting \texttt{OPLoRA} + Mode-Gated Replay:} Orthogonalizing LoRA updates against top-$16$ base singular subspaces across $128$ backbone modules~\cite{xiong2025oplora} and folding projections directly at deployment keeps subspace interference at $\rho_k \le 2.20\times 10^{-15}$, while $300$ strictly in-domain direct replay samples eliminate mode leakage ($\le 0.48\%$ stray \texttt{<Z>} tokens) and \emph{improve} zero-overlap general intelligence by \textbf{+7.22\,pts}.
+  \item \textbf{Exact Chunked FP32 EP-GRPO+CISPO with DAPO \& RFT Anchoring:} Computing analytic log-probability gradients in $16$-token FP32 chunks over a frozen BF16 base LM head matches naive full-vocabulary FP32 autograd within $<10^{-5}$ while cutting RL peak VRAM from $15.9$\,GB WDDM paging to \textbf{4.94--5.13\,GB}. Combining \texttt{DAPO} zero-variance group filtering~\cite{yu2025dapo} with online verified \texttt{RFT} anchoring~\cite{yuan2023rft} and \texttt{CISPO} clipping~\cite{minimax2025cispo} reverses silent-group RL regression across all five domains.
+  \item \textbf{Goldilocks Scaling \& Lossless Cross-Domain Macro-Op Evolution:} Prompt-observable complexity budgeting ($R \propto \sqrt{Q}$) discovers empirical sublinear scaling ($1-\kappa = 0.497$) across \texttt{MATH-500} Levels~1--5. Furthermore, mining verified bigrams outside \texttt{<REG>} promotes $4$ cross-domain \emph{Macro-Ops} into culled dead slots via Fast Vocabulary Transfer~\cite{gee2022fvt}, raising validation accuracy by $+2.5$\,pts ($42.5\% \to 45.0\%$) with $80.0\%$ math-to-code primitive reuse.
+  \item \textbf{Rigorous Causal Auditing \& Transparent Negative Findings:} Across four causal interventions, spectral effective rank ($\text{eRank}$~\cite{roy2007erank}), Zipf exponent ($\alpha$~\cite{zipf1949human}), SymPy~\cite{meurer2017sympy} step validity ($97.0\%$ on \texttt{GSM8K}), and clean-reload packaging ($3.40$--$3.86$\,GB VRAM), we also document concrete failures: bare-number pivot collapse, global repetition penalty interference, mid-layer recurrence drift ($k=0$ beats $k\ge 1$), \texttt{OPSD} accuracy loss, single-pass math gaps, and weak \texttt{MBPP} causal reliance.
+\end{enumerate}
+
+\section{Diagnostic Preliminaries: Language Efficiency Map and Cross-Lingual Fairness}
+\label{sec:stage0}
+
+Before designing an artificial reasoning language, we establish a strict compute- and budget-normalized baseline (Stage~0) across six natural/prompted/latent regimes on four open-weight models cached locally: \texttt{Qwen3.5-0.8B}, \texttt{Qwen3.5-2B}, \texttt{Qwen3.5-4B}~\cite{qwen2025qwen3,qwen2026qwen35}, and \texttt{Gemma-4-E4B-it}~\cite{gemma2026gemma4}. All baselines use identical frozen evaluation suites (\texttt{task1b\_solve} $N=120$, \texttt{gsm8k} $N=100$~\cite{cobbe2021gsm8k}, \texttt{math500} $N=100$~\cite{hendrycks2021math,lightman2024verify}, \texttt{v1\_p3\_mix} $N=60$) under deterministic greedy decoding within a $320$-token cap, followed by an uncapped $1024$-token \texttt{KO-CoT} vs.\ \texttt{EN-CoT} fairness audit in Stage~2.5.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Stage~0 Efficiency Spectrum (320-tok cap) and Stage~2.5 Uncapped (1024-tok) Cross-Lingual Fairness Audit.} Acc (\%): single-pass exact match; Tok: generated tokens/sample; Retry: $\text{Tok}/\text{Acc}$ (retry-adjusted tokens per correct solution); ms: wall-clock latency/sample on RTX~5080.}
+\label{tab:stage0_fairness}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{@{}ll|rrr|rrr|rrr|rrr@{}}
+\toprule
+& & \multicolumn{3}{c|}{\textbf{Task 1B Solve ($N{=}120$)}} & \multicolumn{3}{c|}{\textbf{GSM8K ($N{=}100$)}} & \multicolumn{3}{c|}{\textbf{MATH-500 ($N{=}100$)}} & \multicolumn{3}{c}{\textbf{v1 P3 Mix ($N{=}60$)}} \\
+\textbf{Backbone} & \textbf{Regime} & \textbf{Acc} & \textbf{Tok (Retry)} & \textbf{ms} & \textbf{Acc} & \textbf{Tok (Retry)} & \textbf{ms} & \textbf{Acc} & \textbf{Tok (Retry)} & \textbf{ms} & \textbf{Acc} & \textbf{Tok (Retry)} & \textbf{ms} \\
+\midrule
+\texttt{Qwen3.5-0.8B} & \texttt{EN-CoT} & 69.2 & 130.5 (188.6) & 412.1 & 51.0 & 215.6 (422.8) & 496.6 & 20.0 & 305.1 (1525) & 561.4 & -- & -- & -- \\
+\texttt{Qwen3.5-0.8B} & \texttt{KO-CoT} & 45.0 & 76.5 (169.9) & 332.3 & 38.0 & 116.8 (307.5) & 398.4 & 25.0 & 257.1 (1029) & 509.6 & -- & -- & -- \\
+\texttt{Qwen3.5-0.8B} & \texttt{Text-CoT LoRA} & 73.3 & 51.3 (69.9) & 271.5 & 31.0 & 112.7 (363.5) & 871.7 & 22.0 & 127.4 (579.0) & 992.5 & -- & -- & -- \\
+\texttt{Qwen3.5-2B} & \texttt{EN-CoT} & 75.8 & 170.5 (224.8) & 1052.8 & 65.0 & 221.6 (340.9) & 1140.9 & 22.0 & 304.5 (1384) & 1192.4 & -- & -- & -- \\
+\texttt{Qwen3.5-2B} & \texttt{KO-CoT} & 67.5 & 88.8 (131.6) & 633.5 & 62.0 & 132.6 (213.8) & 910.1 & 33.0 & 263.2 (797.5) & 1187.3 & -- & -- & -- \\
+\midrule
+\texttt{Gemma-4-E4B-it} & \texttt{EN-CoT} & 85.0 & 260.6 (306.6) & 2378.3 & 71.0 & 270.4 (380.9) & 2465.2 & 19.0 & 312.2 (1643) & 2461.6 & 68.3 & 289.2 (423.3) & 2525.8 \\
+\texttt{Qwen3.5-4B} & \texttt{EN-CoT} (320t) & 87.5 & 212.2 (242.5) & 1425.7 & 75.0 & 240.4 (320.6) & 1590.1 & 19.0 & 312.3 (1644) & 1599.6 & 58.3 & 273.4 (468.6) & 1581.6 \\
+\texttt{Qwen3.5-4B} & \texttt{KO-CoT} (320t) & 93.3 & 86.6 (92.8) & 663.0 & 78.0 & 122.1 (156.6) & 1141.8 & 47.0 & 253.8 (540.0) & 1594.8 & 75.0 & 134.5 (179.4) & 1065.5 \\
+\texttt{Qwen3.5-4B} & \texttt{Chain-of-Draft} & 69.2 & 32.7 (47.3) & 262.8 & 39.0 & 40.4 (103.6) & 317.0 & 32.0 & 66.0 (206.2) & 597.6 & 28.3 & 42.5 (150.2) & 359.0 \\
+\texttt{Qwen3.5-4B} & \texttt{Sketch-of-Thought} & 92.5 & 55.6 (60.1) & 451.1 & 62.0 & 111.5 (179.8) & 794.9 & 2.0 & 160.0 (8000) & 804.3 & 50.0 & 119.9 (239.8) & 804.8 \\
+\texttt{Qwen3.5-4B} & \texttt{PaT} ($K{=}12$) & 49.2 & 23.6 (48.1) & 221.9 & 21.0 & 18.9 (89.8) & 171.4 & 29.0 & 21.5 (74.0) & 232.9 & 8.3 & 19.1 (228.6) & 177.8 \\
+\texttt{Qwen3.5-4B} & \texttt{Text-CoT LoRA} & \textbf{99.2} & 51.5 (51.9) & 490.6 & 80.0 & 116.7 (145.8) & 1450.9 & 52.0 & 125.3 (241.0) & 1732.4 & 68.3 & 99.3 (145.3) & 1178.3 \\
+\midrule
+\texttt{Qwen3.5-4B} & \texttt{EN-1024} (Fairness) & -- & -- & -- & \textbf{93.0} & 288.9 (310.6) & 3087.2 & \textbf{69.0} & 654.7 (948.8) & 4882.5 & \textbf{81.7} & 313.7 (384.0) & 2464.5 \\
+\texttt{Qwen3.5-4B} & \texttt{KO-1024} (Fairness) & -- & -- & -- & 80.0 & 126.4 (158.0) & 1328.1 & 67.0 & 458.6 (684.5) & 4612.8 & 75.0 & 146.2 (194.9) & 1552.3 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:stage0_fairness} yields two critical scientific diagnostics visualized in Figure~\ref{fig:stage0_map}:
+\begin{enumerate}
+  \item \textbf{Token-Truncation Illusion vs.\ True Cross-Lingual Fairness:} At a tight $320$-token cap, \texttt{KO-CoT} outperforms \texttt{EN-CoT} dramatically on \texttt{Qwen3.5-4B} ($47.0\%$ vs.\ $19.0\%$ on \texttt{MATH-500}; $75.0\%$ vs.\ $58.3\%$ on \texttt{v1~P3~Mix}) simply because verbose English runs hit the $320$-token wall. Uncapping generation to $1024$ tokens reverses raw accuracy: \texttt{EN-1024} achieves \textbf{93.0\%} on GSM8K ($4.0\%$ truncation), \textbf{69.0\%} on \texttt{MATH-500} ($28.0\%$ truncation), and \textbf{81.7\%} on \texttt{v1~P3~Mix}, exceeding \texttt{KO-1024} by $+13.0$, $+2.0$, and $+6.7$ points respectively. Yet \texttt{KO-1024} uses \textbf{2.29$\times$}, \textbf{1.43$\times$}, and \textbf{2.14$\times$} fewer tokens than \texttt{EN-1024} ($2.32\times$ speedup on GSM8K), proving that linguistic syntax density and arithmetic fidelity are distinct axes.
+  \item \textbf{Prompted Compression \& Latent Pause Baselines Fail Under Load:} Neither zero-shot CoT compression (\texttt{Chain-of-Draft}, \texttt{Sketch-of-Thought}) nor learned continuous pause tokens (\texttt{PaT}, $K=12$~\cite{goyal2024pause}) preserves accuracy: \texttt{PaT} collapses to $21.0\%$ on GSM8K and $8.3\%$ on \texttt{v1~P3~Mix}, leaving \texttt{Text-CoT LoRA} ($80.0\%$ GSM8K, $52.0\%$ \texttt{MATH-500}, $68.3\%$ P3~Mix) as the decisive supervised ceiling to surpass.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{../results/v2_hangul/fig_v2_1_language_efficiency_map.pdf}
+  \caption{\textbf{Stage~0 \& Stage~2 Compute-Normalized Frontier on \texttt{Qwen3.5-4B}.} Natural-language prompting strategies suffer either accuracy collapse (\texttt{Chain-of-Draft}, \texttt{Sketch-of-Thought}, \texttt{PaT}) or high retry-adjusted token tax (\texttt{EN-CoT}, \texttt{KO-CoT}), whereas Dual-Track AI-Lang pushes toward the upper-left Pareto corner.}
+  \label{fig:stage0_map}
+\end{figure}
+
+\section{The AI-Lang 2.0 Architecture and Training Framework}
+\label{sec:method}
+
+\subsection{Dual-Track Compositional Grammar (\texttt{<Jamo>} + \texttt{<REG>})}
+\label{sec:dual_track}
+
+Why did AI-Lang~v1 succeed at structured field extraction ($82.0\%$) yet collapse to $3.3\%$ on multi-hop arithmetic (\texttt{Task~1B})? By Shannon's source coding bound~\cite{shannon1948mathematical}, a fixed $4$-slot continuous--discrete packet carries insufficient exact precision to encode chained arbitrary-precision integers. Even when we allowed variable-length discrete emission in Stage~1 Attempt~1 using \emph{bare numeric pivots} inside \texttt{<REG>} (without semantic keys), \texttt{Qwen3.5-2B} stalled at $14.0\%$ on GSM8K because numbers detached from variable bindings cannot drive autoregressive composition.
+
+Inspired by Hangul's featural compositionality, AI-Lang~2.0 partitions every reasoning trace $\mathcal{Z} = \texttt{<Z\_START>}\, z_1 \dots z_T\, \texttt{<Z\_END>}$ into two orthogonal channels spliced into $28$ previously unused token IDs $[248096, 248123]$ inside \texttt{Qwen3.5}'s $248{,}320$-entry embedding table via \texttt{DualTrackEmbedWrapper} and \texttt{DualTrackLMHeadWrapper}:
+\begin{itemize}
+  \item \textbf{Control Channel (\texttt{<Jamo>} Product-Space Atoms):} $24$ pure machine primitives ($248100$--$248123$) factorized into $16$ operator codes (\texttt{<Op\_0..15>}) and $8$ state-role codes (\texttt{<Role\_0..7>}), forming a compositional $16 \times 8 = 128$-syllable grammar trained from Step-1 continuous hidden states via Straight-Through Gumbel/arg-max Quantization and Sketched Isotropic Gaussian Regularization (\texttt{SIGReg}~\cite{balestriero2025lejepa}).
+  \item \textbf{Precision Channel (\texttt{<REG>} Symbolic Invariants):} Delimited by structural tokens \texttt{<Z\_START>} ($248096$), \texttt{<Z\_END>} ($248097$), \texttt{<REG>} ($248098$), and \texttt{<PAUSE>} ($248099$), each \texttt{<REG>} span emits concise base-vocabulary symbolic bindings (e.g., \texttt{<REG> days1: 25*4=100}, \texttt{<REG> 3x = 21}, or Python helper signatures) without English filler prose.
+  \item \textbf{Selective Jamo Loop-Breaker Decoding:} Applying a global repetition penalty $>1.0$ severely harms multi-digit and algebraic symbol reuse (Section~\ref{sec:ablations}). We keep global $\text{rep\_penalty}=1.0$, apply a mild $1.05$ penalty \emph{exclusively} on the $24$ \texttt{<Jamo>} atoms, cap any single \texttt{<REG>} span at $48$ tokens, and inject logits forcing immediate transition to \texttt{<Z\_END>} if duplicate \texttt{<REG>} substrings repeat consecutively.
+\end{itemize}
+
+\subsection{Orthogonal Subspace Projection LoRA (\texttt{OPLoRA}) and Deployment Folding}
+\label{sec:oplora}
+
+Standard QLoRA fine-tuning overwrites pre-trained attention and MLP circuits, degrading both \texttt{EN-1024} math competence and general knowledge. Following \texttt{OPLoRA}~\cite{xiong2025oplora}, before training we extract the top-$k$ left and right singular vectors $(U_k, V_k)$ in FP32 via CPU Gram eigendecomposition from every text-backbone BF16 projection matrix $W_0^{(\ell)} \in \mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$ across all $128$ attention (\texttt{q,k,v,o\_proj}) and MLP (\texttt{gate,up,down\_proj}) modules (explicitly excluding vision/multimodal connectors):
+\begin{equation}
+  P_L^{(\ell)} = I - U_k^{(\ell)} (U_k^{(\ell)})^\top, \qquad
+  P_R^{(\ell)} = I - V_k^{(\ell)} (V_k^{(\ell)})^\top, \qquad k=16.
+\end{equation}
+Rather than allocating dense $O(d^2)$ projection matrices, during training each LoRA rank-$r$ ($r=32$, $\alpha=64$) update $\Delta W^{(\ell)} = \frac{\alpha}{r} B^{(\ell)} A^{(\ell)}$ is doubly projected in $O(k r (d_{\text{out}}+d_{\text{in}}))$ time via PEFT's \texttt{lora\_variant} hook:
+\begin{equation}
+  \Delta W_{\perp}^{(\ell)}(x) = \frac{\alpha}{r} \Big(B^{(\ell)} \big(A^{(\ell)} P_R^{(\ell)} x\big) - U_k^{(\ell)}\big((U_k^{(\ell)})^\top B^{(\ell)} (A^{(\ell)} P_R^{(\ell)} x)\big)\Big).
+\end{equation}
+We monitor subspace leakage via the normalized Frobenius projection norm
+\begin{equation}
+  \rho_k^{(\ell)} = \frac{\big\| (U_k^{(\ell)})^\top \Delta W_{\perp}^{(\ell)} V_k^{(\ell)} \big\|_F}{\big\|\Delta W_{\perp}^{(\ell)}\big\|_F + \epsilon}.
+\end{equation}
+
+\begin{proposition}[Zero-Overhead Deployment Folding Invariance]
+\label{prop:fold}
+Define folded LoRA factors $B_{\text{fold}}^{(\ell)} = P_L^{(\ell)} B^{(\ell)}$ and $A_{\text{fold}}^{(\ell)} = A^{(\ell)} P_R^{(\ell)}$. For every input $x \in \mathbb{R}^{d_{\text{in}}}$, $\frac{\alpha}{r} B_{\text{fold}}^{(\ell)} A_{\text{fold}}^{(\ell)} x = P_L^{(\ell)} \Delta W^{(\ell)} P_R^{(\ell)} x$ identically, and $(U_k^{(\ell)})^\top B_{\text{fold}}^{(\ell)} = 0$, $A_{\text{fold}}^{(\ell)} V_k^{(\ell)} = 0$. Consequently, released checkpoints eliminate both runtime SVD caches and orthogonal-projection FLOPs while preserving $\rho_k^{(\ell)} \approx 0$ ($\le 2.20 \times 10^{-15}$).
+\end{proposition}
+
+To prevent assistant mode leakage—wherein non-reasoning general queries erroneously trigger \texttt{<Z\_START>} emission—we mix $300$ strictly in-domain non-\texttt{<Z>} direct-mode replay pairs ($120$ GSM8K-MC, $90$ concise VR/T1B, $90$ direct MBPP, $0\%$ general-eval overlap) into SFT every $12$ mini-batches (\emph{Mode-Gated Replay}).
+
+\subsection{True Chunked FP32 EP-GRPO+CISPO with DAPO and Online RFT}
+\label{sec:chunked_rl}
+
+Casting a $248{,}320$-vocabulary LM head into FP32 for RL rollout optimization allocates $[G, L, 248320]$ activation tensors inside autograd, exceeding $14.5$\,GB VRAM and triggering $15.9$\,GB Windows WDDM system-RAM paging (Stage~3). Stage~4 eliminates this bottleneck completely without sacrificing numerical precision (Algorithm~\ref{alg:chunked_rl}).
+
+Let $y_g = (y_{g,1}, \dots, y_{g,L})$ be one of $G=6$ trajectories sampled at $T=0.80$ with terminal reward
+\begin{equation}
+  R(y_g) = \mathbb{I}_{\text{valid}\langle\text{Z}\rangle}(y_g) \cdot \text{Acc}(y_g) \cdot \Big(1 - 0.05 \max\Big(0, \frac{|y_g|}{B(x)} - 0.75\Big)\Big) + R_{\text{aux}}(y_g),
+\end{equation}
+where $R_{\text{aux}}$ scores deterministic SymPy equation validity on \texttt{<REG>} spans ($R_{\text{sym}} \le 0.15$) for math or syntax/function-signature grounding ($0.08$--$0.10$) for \texttt{MBPP}, and $B(x)$ is the Goldilocks budget. Under \texttt{DAPO} dynamic filtering~\cite{yu2025dapo}, any group with $\max_g \text{Acc}(y_g) < 0.5$ is skipped immediately ($0$ gradient), eliminating the noisy downward drift observed when rescuing all-wrong groups. For remaining groups, we form normalized advantages $A_g$ and optimize the \texttt{EP-GRPO+CISPO}~\cite{shao2024deepseekmath,minimax2025cispo} objective regularized toward the frozen \texttt{teacher} reference policy $\pi_{\text{ref}}$ plus an online verified Rejection-Sampling Fine-Tuning (\texttt{RFT}~\cite{yuan2023rft}) anchor ($\gamma_{\text{RFT}}=0.25$ on the highest-reward correct trajectory $g^\star$):
+\begin{equation}
+\begin{split}
+  \mathcal{L}_{\text{RL}} = &-\frac{1}{Z}\sum_{g=1}^G \sum_{t=1}^L m_{g,t}\Big[\text{sg}(\hat{r}_{g,t})\tilde{A}_{g,t}\log\pi_\theta(y_{g,t}\mid\cdot) \\
+  &\qquad\qquad\qquad - \beta_{\text{KL}}\big(e^{\ell^{\text{ref}}_{g,t}-\ell_{g,t}} - (\ell^{\text{ref}}_{g,t}-\ell_{g,t}) - 1\big)\Big]
+  - \frac{\gamma_{\text{eff}}}{|y_{g^\star}|}\sum_{t=1}^L m_{g^\star,t}\log\pi_\theta(y_{g^\star,t}\mid\cdot),
+\end{split}
+\end{equation}
+where $\hat{r}_{g,t} = \text{clip}(\pi_\theta/\pi_{\text{old}}, 1-\epsilon_{\text{low}}, 1+\epsilon_{\text{high}})$ uses asymmetric bounds $(\epsilon_{\text{low}}, \epsilon_{\text{high}}) = (0.20, 0.28)$, $\tilde{A}_{g,t}$ preserves positive entropy exploration weighted by verified SymPy step spans, and $\beta_{\text{KL}} \in \{0.025, 0.03\}$.
+
+\begin{proposition}[Analytic Chunked FP32 Gradient Equivalence]
+\label{prop:chunked}
+Keep the frozen vocabulary head $W_{\text{base}} \in \mathbb{R}^{V' \times d}$ in BF16 and only the $28$-row overlay head $W_{\text{jamo}}$ in FP32 ($1.27$\,GB permanent saving). Evaluate $\ell_{g,t} = \log\pi_\theta(y_{g,t})$ in $C=16$ token chunks under \texttt{no\_grad}, compute exact scalar partials $w_{g,t} = \partial\mathcal{L}_{\text{RL}} / \partial\ell_{g,t}$, create a detached hidden leaf $H_{\text{leaf}} = \text{sg}(H_{\text{gen}})$, and run per-chunk autograd on $\sum_{t\in\mathcal{C}} w_{g,t}\ell_{g,t}(H_{\text{leaf}})$ before one backbone backward $H_{\text{gen}}.\text{backward}(\nabla_{H_{\text{leaf}}}\mathcal{L}_{\text{RL}})$. Then gradients with respect to both \texttt{OPLoRA} parameters and $W_{\text{jamo}}$ match full-sequence FP32 autograd identically ($<10^{-5}$ max abs diff) while bounding peak LM-head logit memory to $[G, C, 248320]$.
+\end{proposition}
+
+\begin{algorithm}[t]
+\caption{True Chunked FP32 DAPO+RFT+CISPO Backward Pass (Stage 4)}
+\label{alg:chunked_rl}
+\begin{algorithmic}[1]
+\Require Prompt+rollout tokens $Y \in \mathbb{Z}^{G \times (P+L)}$, old/ref logprobs $\ell_{\text{old}}, \ell_{\text{ref}}$, rewards $\{R_g, \text{Acc}_g\}_{g=1}^G$, chunk size $C=16$, RFT weight $\gamma_{\text{RFT}}=0.25$
+\If{$\max_g \text{Acc}_g < 0.5$} \Return \textsc{Skip} \Comment{DAPO dynamic filtering of all-wrong groups}
+\EndIf
+\State Extract QLoRA hidden states $H_{\text{gen}} \in \mathbb{R}^{G \times L \times d}$
+\State \textbf{Pass A (\texttt{with no\_grad}):} compute exact FP32 logprobs and analytic $w_{g,t} = \partial\mathcal{L}_{\text{RL}}/\partial\ell_{g,t}$
+\For{chunk $[t_0:t_1]$ of width $C$}
+  \State Splice $W_{\text{base}}(H_{\text{gen}, t_0:t_1})$ (BF16$\to$FP32) and $W_{\text{jamo}}(H_{\text{gen}, t_0:t_1})$ (FP32)
+  \State Accumulate $\ell_{g, t_0:t_1} \gets \log\text{softmax}(\text{logits})$
+\EndFor
+\State Compute $\hat{r}_{g,t}$, $\tilde{A}_{g,t}$, $\text{KL}(\ell_{\text{ref}} \| \ell)$, best verified index $g^\star$, and analytic weights $w_{g,t}$
+\State $H_{\text{leaf}} \gets H_{\text{gen}}.\text{detach}().\text{requires\_grad}\_(True)$ \Comment{Pass B: memory-bounded per-chunk autograd}
+\For{chunk $[t_0:t_1]$ of width $C$}
+  \State $\ell^{\text{chunk}} \gets \log\text{softmax}(\text{SpliceFP32}(H_{\text{leaf}, t_0:t_1}))$
+  \State $\big(\sum_{g, t \in [t_0:t_1]} w_{g,t}\,\ell^{\text{chunk}}_{g,t}\big).\text{backward}()$ \Comment{Frees $[G, C, 248320]$ tensor immediately}
+\EndFor
+\State $H_{\text{gen}}.\text{backward}(H_{\text{leaf}}.\text{grad})$ \Comment{Single backbone backward through QLoRA + OPLoRA}
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Goldilocks Budgeting and Lossless Macro-Op Evolution}
+\label{sec:macro_goldilocks}
+
+\paragraph{Goldilocks Dynamic Budgeting ($R \propto \sqrt{Q}$).}
+To eliminate fixed token truncation on hard reasoning while avoiding verbose padding on easy items, we estimate prompt complexity $Q(x)$ strictly from observable input features (token count, numeric literal density, algebraic/code symbols, and domain keywords) and assign $R(x) = \sqrt{Q(x)}$ into hard generation caps: math/graph tiers $\{\text{easy}:96, \text{medium}:160, \text{hard}:288\}$ and \texttt{MBPP} code tiers $\{\text{medium}:224, \text{hard}:320\}$.
+
+\paragraph{Lossless Cross-Domain Macro-Op Evolution (Gen~0 $\to$ Gen~1).}
+Expanding the overlay table after pre-training destabilizes the LM head, while mutating \texttt{<REG>} breaks numerical precision. Algorithm~\ref{alg:macro} mines frequent control motifs $m$ (lengths $2$--$4$) strictly from verified-correct Gen~0 traces \emph{outside} \texttt{<REG>}, ranks them by reward-amortization score $S(m) = f_{\text{correct}}(m)\cdot(|m|-1)\cdot\max(0.02, \bar{R}_m - \bar{R}_{\text{all}})$, reclaims the $K=4$ lowest-frequency non-constituent primitive slots, initializes both embedding and LM-head rows via norm-preserving position-decayed Fast Vocabulary Transfer~\cite{gee2022fvt}, micro-aligns over $128$ macro-rewritten traces ($\text{lr}=1.5\times 10^{-4}$ overlay / $5\times 10^{-6}$ OPLoRA), runs Gen~1 RL ($240 \times G=6$), and automatically restores a lossless CPU snapshot if unseen validation accuracy drops by $\ge 0.5$\,pts.
+
+\begin{algorithm}[t]
+\caption{Lossless Validation-Guarded Macro-Op Evolution (Phase 4C)}
+\label{alg:macro}
+\begin{algorithmic}[1]
+\Require Gen~0 verified rollouts $\mathcal{T}_0$, CPU snapshot $\Theta_{\text{gen0}}$, validation pool $\mathcal{D}_{\text{val}}$, $K=4$
+\State Mine contiguous \texttt{<Jamo>} motifs $m$ strictly outside \texttt{<REG>} across correct traces $\mathcal{T}_0^+$
+\State Score $S(m) = f_{\text{correct}}(m)\cdot (|m|-1)\cdot \max(0.02, \bar{R}_m - \bar{R}_{\text{all}})$; take top $K$ motifs $\{m_j\}_{j=1}^K$
+\State Select $K$ lowest-usage non-constituent atom slots $\{s_j\}_{j=1}^K \subset [0..23]$
+\For{$j = 1 \dots K$} \Comment{FVT weight initialization preserving mean row norm}
+  \State $e_{s_j} \gets \text{NormAlign}\big(\sum_{i \in m_j} w_i e_i\big)$, \quad $h_{s_j} \gets \text{NormAlign}\big(\sum_{i \in m_j} w_i h_i\big)$
+\EndFor
+\State Rewrite $\mathcal{T}_0^+$ outside \texttt{<REG>} ($\texttt{<REG>}$ $100\%$ invariant), micro-align $128$ traces, run Gen~1 RL
+\If{$\text{Acc}(\mathcal{D}_{\text{val}}; \Theta_{\text{gen1}}) - \text{Acc}(\mathcal{D}_{\text{val}}; \Theta_{\text{gen0}}) < -0.005$}
+  \State Restore $\Theta_{\text{gen0}}$ \Comment{Lossless rollback guard}
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{2026 Causal Auditing and Vocabulary Geometry Protocol}
+\label{sec:audit_proto}
+
+Following causal faithfulness critiques of latent tokens~\cite{zhang2026dolatent,lanham2023measuring}, every final domain checkpoint must pass a 4-way intervention audit on the emitted \texttt{<Z>} trace before emitting the final \texttt{Answer:} prediction: (1)~\textbf{Ablation} ($\Delta_{\text{abl}}$: stripping \texttt{<Z>} to \texttt{<Z\_START><Z\_END>}), (2)~\textbf{Cross-Swap} ($\Delta_{\text{swap}}$: replacing \texttt{<Z>} with another problem's trace), (3)~\textbf{Permutation Shuffle} ($\Delta_{\text{shuf}}$: permuting interior steps), and (4)~\textbf{\texttt{PaT} Control Gap} (accuracy above $K=12$ continuous pause tokens). We pair causal drops with Roy--Vetterli spectral effective rank $\text{eRank}$~\cite{roy2007erank}, Zipf exponent $\alpha$~\cite{zipf1949human}, retry-adjusted tokens ($\text{avg\_tok}/\text{Acc}$), and SymPy symbolic step verification~\cite{meurer2017sympy}.
+
+\section{Experimental Setup and Zero-Contamination Verification}
+\label{sec:setup}
+
+All experiments execute on a single consumer NVIDIA RTX~5080 ($16$\,GB VRAM, enforced hard guard $\le 14.5$\,GB; Stage~4 actual peak $6.89$\,GB, RL phase $4.94$--$5.13$\,GB) using $4$-bit NF4 QLoRA~\cite{dettmers2023qlora,hu2022lora} ($r=32$, $\alpha=64$, dropout $0.05$) with gradient checkpointing and $8$-bit AdamW on \texttt{Qwen/Qwen3.5-4B}.
+
+\paragraph{Evaluation Benchmarks and Leakage Hygiene.}
+We evaluate across five primary reasoning/coding benchmarks plus three held-out general intelligence suites:
+\texttt{task1b\_solve} ($N=120$ multi-hop arithmetic graphs), \texttt{gsm8k} ($N=100$~\cite{cobbe2021gsm8k}), \texttt{math500} ($N=100$ stratified 20/level across Levels~1--5~\cite{hendrycks2021math,lightman2024verify}), \texttt{v1\_p3\_mix} ($N=60$ algorithmic VR+GSM8K mix), \texttt{mbpp} ($N=100$ Python synthesis~\cite{austin2021mbpp} executed in an isolated $2$\,s unit-test sandbox), and Track~4A zero-overlap slices of \texttt{MMLU} ($N=200$~\cite{hendrycks2021mmlu}), \texttt{ARC-Challenge} ($N=200$~\cite{clark2018arc}), and \texttt{BBH} ($N=150$~\cite{suzgun2023bbh}, $256$-tok cap). Strict normalized string and SHA-256 deduplication removes $29$ candidate math overlaps against all $500$ \texttt{MATH-500} problems, certifying \textbf{0/500 MATH-500 contamination}, \textbf{0 MBPP task-ID/prompt-SHA overlaps}, and \textbf{0 general-eval overlaps} across pairwise-disjoint training pools ($3{,}844$ SFT, $560$ Gen~0 RL, $240$ Gen~1 RL, $120$ rollback validation; $42{,}966{,}022$ active parameters, $9{,}148{,}123$ total tokens, $2{,}358.35$ TFLOPs, $4{,}800$ deterministic verifier calls).
+
+\section{Main Results}
+\label{sec:results}
+
+\subsection{Track 4A: Dual-Mode Zero-Forgetting General Intelligence Audit}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Track 4A Dual-Mode Zero-Forgetting General Intelligence Audit (\texttt{Qwen3.5-4B}, $0$ training overlap).} Mixing $300$ strictly in-domain non-\texttt{<Z>} direct replay pairs eliminates Stage~3's \texttt{<Z>} mode leakage ($33.4\% \to 0.48\%$) and elevates Macro Avg general accuracy by \textbf{+7.22\,pts} over \texttt{Base Qwen3.5-4B} while accelerating \texttt{BBH} by \textbf{1.89$\times$}.}
+\label{tab:nonforgetting}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{@{}l|cc|cc|ccc|cc@{}}
+\toprule
+\textbf{Checkpoint / Eval Mode} & \textbf{MMLU ($200$)} & \textbf{Stray \texttt{<Z>}} & \textbf{ARC-C ($200$)} & \textbf{Stray \texttt{<Z>}} & \textbf{BBH ($150$)} & \textbf{BBH ms} & \textbf{Stray \texttt{<Z>}} & \textbf{Macro Avg} & \textbf{$\Delta$ vs Base} \\
+\midrule
+\texttt{Base Qwen3.5-4B} & 68.5 & 0.00\% & 91.0 & 0.00\% & 48.0 & 1013.7 & 0.00\% & 69.17 & -- \\
+\texttt{Stage 3 3C1 ($k{=}0$) Unrest.} & 39.0 & 33.36\% & 65.0 & 37.57\% & 58.0 & 712.8 & 21.10\% & 54.00 & $-15.17$ \\
+\texttt{Stage 3 3C1 ($k{=}0$) OPLoRA Text} & 69.0 & 0.00\% & 95.5 & 0.00\% & 54.0 & 630.9 & 0.00\% & 72.83 & $+3.67$ \\
+\texttt{Stage 4 A1 ($k{=}0$) Unrest.} & 69.0 & 0.48\% & \textbf{96.0} & 0.00\% & 62.0 & \textbf{427.0} & 0.02\% & 75.67 & $+6.50$ \\
+\textbf{\texttt{Stage 4 Final (A2) Unrest.}} & \textbf{70.0} & 0.48\% & 94.5 & 0.00\% & \textbf{64.7} & 535.4 & 0.04\% & \textbf{76.39} & \textbf{+7.22} \\
+\textbf{\texttt{Stage 4 Final (A2) OPLoRA Text}} & \textbf{70.0} & 0.00\% & 94.5 & 0.00\% & \textbf{64.7} & 537.0 & 0.00\% & \textbf{76.39} & \textbf{+7.22} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:nonforgetting} reveals a sharp distinction between \emph{parameter forgetting} and \emph{mode triggering}. When \texttt{Stage~3 3C1} is evaluated with \texttt{<Z>} logits masked (\texttt{OPLoRA Text Mode}), weight preservation already beats \texttt{Base Qwen3.5-4B} by $+3.67$\,pts ($72.83\%$ vs.\ $69.17\%$). Without masking, however, it erroneously triggers \texttt{<Z>} tokens on $21.1\%$--$37.6\%$ of general prompts, pulling Macro Avg down to $54.00\%$. Adding $300$ strictly in-domain direct replay pairs cures mode leakage virtually completely ($\le 0.48\%$ stray \texttt{<Z>} on MMLU, $0.00\%$ on ARC-C, $0.04\%$ on BBH): \texttt{Stage~4 Final Unrestricted} matches \texttt{OPLoRA Text Mode} identically at \textbf{76.39\%} (\textbf{+7.22\,pts} over Base) while cutting \texttt{BBH} latency from $1{,}013.7$\,ms to \textbf{535.4\,ms} (\textbf{1.89$\times$ faster}).
+
+\subsection{Five-Domain Efficiency, Causal Faithfulness, and Vocabulary Geometry}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Stage~4 Attempt~2 Final vs.\ Strong Baselines (\texttt{Qwen3.5-4B}).} Speedup columns report wall-clock ratio relative to \texttt{Text-CoT LoRA} and uncapped \texttt{EN-1024} (for \texttt{MBPP}, \texttt{1.60$\times$} is relative to \texttt{Base EN-CoT} at $60.0\%$, $225.9$\,tok, $2{,}127.7$\,ms). Peak training VRAM: $6.89$\,GB.}
+\label{tab:stage4_main}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{@{}l|rrrrr|rr@{}}
+\toprule
+\textbf{Domain} & \textbf{Acc (\%)} & \textbf{Tok/Ex} & \textbf{Retry-Adj} & \textbf{ms} & \textbf{Bits/Ex} & \textbf{Speedup Text-CoT} & \textbf{Speedup EN-1024 / EN} \\
+\midrule
+\texttt{task1b\_solve} ($N{=}120$) & \textbf{100.0} & \textbf{41.5} & \textbf{41.5} & \textbf{432.7} & 499.5 & 1.13$\times$ ($99.2\%$) & 3.30$\times$ vs.\ EN ($87.5\%$) \\
+\texttt{gsm8k} ($N{=}100$) & 75.0 & \textbf{53.9} & \textbf{71.8} & \textbf{659.7} & 597.6 & \textbf{2.20$\times$} ($80.0\%$) & \textbf{4.68$\times$} vs.\ EN-1024 ($93.0\%$) \\
+\texttt{math500} ($N{=}100$) & 48.0 & \textbf{89.2} & \textbf{185.8} & \textbf{1,153.5} & 1,137.1 & \textbf{1.50$\times$} ($52.0\%$) & \textbf{4.23$\times$} vs.\ EN-1024 ($69.0\%$) \\
+\texttt{v1\_p3\_mix} ($N{=}60$) & \textbf{78.3} & \textbf{63.0} & \textbf{80.4} & \textbf{665.2} & 609.7 & \textbf{1.77$\times$} ($68.3\%$) & \textbf{3.70$\times$} vs.\ EN-1024 ($81.7\%$) \\
+\texttt{mbpp} ($N{=}100$) & 45.0 & \textbf{118.4} & 263.1 & \textbf{1,333.6} & 2,564.0 & -- & \textbf{1.60$\times$} vs.\ EN ($60.0\%$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{4-Way Causal Audit, Symbolic Step Validity, and Compositional Geometry (Stage~4 Final).} All four mathematical/graph domains exhibit strong causal dependence ($\Delta_{\text{swap}} = +42.0$ to $+97.5$\,pts) and near-critical Zipfian usage ($\alpha = 1.04$--$1.71$, up to $91.7\%$ atom utilization). Conversely, \texttt{MBPP} exposes weak causal dependence on \texttt{<Z>} because Python source code already functions as an explicit symbolic scratchpad. $\dagger$~\texttt{task1b\_solve} emits symbolic graph variable bindings (e.g., \texttt{Node\_1 = Node\_0 * 3 - 6 = 36}) that remain unbound for standalone closed-form SymPy evaluation ($480$ extracted expressions), whereas closed equations in \texttt{GSM8K} achieve \textbf{97.0\%} validity.}
+\label{tab:stage4_audit}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{@{}l|cccc|cc|ccc@{}}
+\toprule
+\textbf{Domain} & \textbf{$\Delta_{\text{abl}}$} & \textbf{$\Delta_{\text{swap}}$} & \textbf{$\Delta_{\text{shuf}}$} & \textbf{PaT Gap} & \textbf{SymPy / Syntax} & \textbf{Eqs} & \textbf{Atom Util (/24)} & \textbf{Zipf $\alpha$} & \textbf{eRank} \\
+\midrule
+\texttt{task1b\_solve} & $+48.3$ & \textbf{+97.5} & $+75.0$ & $+50.8$ & 0.0\%\textsuperscript{$\dagger$} / -- & 480 & 45.8\% ($11$) & 1.71 & 10.1 \\
+\texttt{gsm8k} & $+54.0$ & \textbf{+72.0} & $+63.0$ & $+54.0$ & \textbf{97.0\%} / -- & 296 & \textbf{75.0\%} ($18$) & 1.61 & 18.8 \\
+\texttt{math500} & $+43.0$ & \textbf{+42.0} & $+29.0$ & $+19.0$ & 21.1\% / -- & 270 & \textbf{87.5\%} ($21$) & 1.32 & 18.6 \\
+\texttt{v1\_p3\_mix} & $+71.7$ & \textbf{+76.7} & $+75.0$ & $+70.0$ & 53.2\% / -- & 233 & \textbf{91.7\%} ($22$) & \textbf{1.04} & \textbf{20.4} \\
+\texttt{mbpp} & $-5.0$ & $+4.0$ & $+2.0$ & -- & -- / \textbf{98.0\%} & -- & 41.7\% ($10$) & 2.35 & 13.8 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+As summarized in Tables~\ref{tab:stage4_main}--\ref{tab:stage4_audit}, AI-Lang~2.0 achieves \textbf{100.0\%} on \texttt{Task~1B Solve} ($432.7$\,ms, $41.5$\,tok) and \textbf{78.3\%} on \texttt{v1~P3~Mix} (\textbf{+10.0\,pts} above \texttt{Text-CoT LoRA} at \textbf{1.77$\times$} speedup and \textbf{3.70$\times$} faster than \texttt{EN-1024}), while activating \textbf{22/24 ($91.7\%$)} primitives including $100\%$ of Role slots at Zipf exponent $\alpha = 1.04$ ($\text{eRank}=20.4$). On \texttt{GSM8K} ($75.0\%$, $97.0\%$ SymPy validity across $296$ extracted equations) and \texttt{MATH-500} ($48.0\%$), AI-Lang~2.0 cuts retry-adjusted tokens by $2.03\times$ and $1.30\times$ relative to \texttt{Text-CoT LoRA} ($4.33\times$ and $5.11\times$ relative to \texttt{EN-1024}) with \textbf{2.20$\times$} and \textbf{1.50$\times$} wall-clock speedups (\textbf{4.68$\times$} and \textbf{4.23$\times$} over \texttt{EN-1024}), while passing all four causal interventions decisively. In contrast, \texttt{MBPP} executes $1.60\times$ faster ($1{,}333.6$\,ms, $98.0\%$ Python syntax validity) at $45.0\%$ accuracy vs.\ $60.0\%$ \texttt{Base EN-CoT}, and shows $-5.0$\,pts ablation drop—an instructive negative causal result discussed in Section~\ref{sec:limits}.
+
+\subsection{Sublinear Token Scaling Law Across \texttt{MATH-500} Difficulty}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{\texttt{MATH-500} Difficulty-Stratified Scaling (Levels 1--5, $20$ problems/level).} Goldilocks budgeting grows AI-Lang~2.0 length by only $1.46\times$ ($73.4 \to 106.8$\,tok) while \texttt{EN-1024} grows $2.17\times$ ($450.9 \to 978.5$\,tok), yielding empirical sublinear exponent $1-\kappa = 0.497$ ($\kappa = 0.503$, $R^2 = 0.823$).}
+\label{tab:scaling}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{@{}c|rrr|rrr|c@{}}
+\toprule
+\textbf{MATH Level} & \textbf{\texttt{EN-1024} Acc} & \textbf{\texttt{EN-1024} Tok} & \textbf{\texttt{EN-1024} ms} & \textbf{AI-Lang Acc} & \textbf{AI-Lang Tok} & \textbf{AI-Lang ms} & \textbf{Tok Ratio} \\
+\midrule
+1 & 85.0 & 450.9 & 4,199.9 & 55.0 & \textbf{73.4} & \textbf{920.0} & 6.15$\times$ \\
+2 & 85.0 & 558.7 & 4,215.1 & 60.0 & \textbf{89.7} & \textbf{882.7} & 6.23$\times$ \\
+3 & 80.0 & 583.5 & 4,665.5 & 75.0 & \textbf{76.0} & \textbf{1,022.0} & 7.68$\times$ \\
+4 & 55.0 & 768.7 & 4,671.8 & 35.0 & \textbf{100.1} & \textbf{1,427.2} & 7.68$\times$ \\
+5 & 35.0 & 978.5 & 5,602.7 & 15.0 & \textbf{106.8} & \textbf{1,515.7} & \textbf{9.16$\times$} \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{OLS Log-Log Fit ($L_{\text{AI}} = e^{c} L_{\text{EN}}^{1-\kappa}$):} \quad $1-\kappa = 0.497$, \quad $\kappa = 0.503$, \quad $c = 1.266$, \quad $R^2 = 0.823$} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:scaling} measures Goldilocks dynamic budgeting across \texttt{MATH-500}'s five difficulty levels. Fitting $\log L_{\text{AI}} = (1-\kappa)\log L_{\text{EN}} + c$ via ordinary least squares yields an almost exact square-root scaling exponent $1-\kappa = 0.497$ ($\kappa = 0.503$, $R^2 = 0.823$), compressing token counts from $6.15\times$ at Level~1 up to \textbf{9.16$\times$} at Level~5 while reaching $75.0\%$ accuracy ($5$\,pts shy of \texttt{EN-1024}) at Level~3.
+
+\subsection{Cross-Domain Macro-Op Evolution and Shared Math--Code Primitives}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Gen~0 $\to$ Gen~1 Promoted Cross-Domain Macro-Ops ($K{=}4$, \texttt{<REG>} $100\%$ invariant).} All four promoted macros transfer across both math and code domains, increasing unseen validation accuracy from $42.5\% \to \textbf{45.0\%}$ ($+2.5$\,pts; $105.9 \to 99.2$\,tok; $1{,}272.2 \to 1{,}156.9$\,ms; \texttt{rolled\_back=false}).}
+\label{tab:macro_ops}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{@{}rrlrrrr@{}}
+\toprule
+\textbf{Macro ID} & \textbf{Reclaimed Slot (Prior)} & \textbf{Constituent Pattern} & \textbf{Correct Freq (Math / Code)} & \textbf{$\Delta R$} & \textbf{Score} & \textbf{Cross-Domain} \\
+\midrule
+\texttt{248106} & slot 6 ($226$) & \texttt{[248100, 248120]} (\texttt{<Op\_0><Role\_4>}) & 545 (155 / 390) & $+0.548$ & 298.83 & Yes \\
+\texttt{248110} & slot 10 ($269$) & \texttt{[248112, 248119]} (\texttt{<Op\_12><Role\_3>}) & 352 (11 / 341) & $+0.531$ & 187.02 & Yes \\
+\texttt{248113} & slot 13 ($279$) & \texttt{[248115, 248123]} (\texttt{<Op\_15><Role\_7>}) & 238 (214 / 24) & $+0.623$ & 148.35 & Yes \\
+\texttt{248105} & slot 5 ($489$) & \texttt{[248112, 248123]} (\texttt{<Op\_12><Role\_7>}) & 239 (191 / 48) & $+0.512$ & 122.46 & Yes \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../assets/macro_evolution_tree.pdf}
+  \caption{\textbf{Macro-Op Evolution Lineage and Math--Code Shared-Leg Primitives.} Four dead slots reclaimed after Gen~0 become cross-domain Macro-Ops ($+2.5$\,pts validation gain), while $8/10$ active \texttt{MBPP} coding primitives reuse learned mathematical control atoms.}
+  \label{fig:macro_tree}
+\end{figure}
+
+Table~\ref{tab:macro_ops} and Figure~\ref{fig:macro_tree} detail vocabulary evolution. Across \texttt{GSM8K+MATH-500} ($22/24$ active atoms) and \texttt{MBPP} ($10/24$ active atoms), $8$ atoms ($[4,5,9,11,12,19,21,22]$) are active in both domains—yielding \textbf{80.0\% ($8/10$) coding reuse of math primitives} ($\text{Jaccard}=0.333$, cosine similarity $0.425$, JS similarity $0.496$) while slots $\{6,14\}$ specialize for Python (with Macro~\texttt{248106} immediately entering \texttt{MBPP}'s top-5 emissions at $100$ occurrences).
+
+\section{Scientific Progression, Ablations, and Negative Findings}
+\label{sec:ablations}
+
+Table~\ref{tab:progression} traces every architectural transition across Stages~1--4 (Figures~\ref{fig:stage1_causal}--\ref{fig:stage3}), surfacing five reproducible negative findings:
+
+\begin{table}[t]
+\centering
+\caption{\textbf{End-to-End Scientific Progression and Ablation Ledger (Stages~1 $\to$ 4).} Every diagnostic failure directly motivated the subsequent mathematical correction.}
+\label{tab:progression}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{@{}ll|rr|rr|rr|rr@{}}
+\toprule
+& & \multicolumn{2}{c|}{\textbf{T1B Solve}} & \multicolumn{2}{c|}{\textbf{GSM8K}} & \multicolumn{2}{c|}{\textbf{MATH-500}} & \multicolumn{2}{c}{\textbf{P3 Mix / MBPP}} \\
+\textbf{Stage} & \textbf{Configuration} & \textbf{Acc} & \textbf{Tok} & \textbf{Acc} & \textbf{Tok} & \textbf{Acc} & \textbf{Tok} & \textbf{Acc} & \textbf{Tok} \\
+\midrule
+Stage 1 A1 & \texttt{2B} Bare-Number Pivot & 82.5 & 21.8 & 14.0 & 48.9 & -- & -- & -- & -- \\
+Stage 1 A2 & \texttt{2B} Dual-Track (\texttt{<REG>} key) & 95.8 & 38.6 & 40.0 & 42.7 & -- & -- & -- & -- \\
+Stage 2 & \texttt{4B} GRPO ($T_{\text{lat}}{=}4$, global \texttt{rep=1.08}) & \textbf{99.2} & 38.7 & 65.0 & 48.5 & 29.0 & 82.4 & 70.0 & 60.6 \\
+Stage 2.5 A1 & \texttt{4B} Unfiltered Compress & 98.3 & 38.7 & 65.0 & 57.1 & 39.0 & 72.2 & 68.3 & 65.7 \\
+Stage 2.5 A2 & \texttt{4B} KL-Halt ($T_{\text{lat}}{=}4$ / $T_{\text{lat}}{=}1$) & 97.5 / \textbf{99.2} & 38.7 & 71.0 / 74.0 & 56.6 / 58.1 & 44.0 / 46.0 & 98.2 / 104.1 & 75.0 / -- & 64.8 \\
+\midrule
+Stage 3A & \texttt{OPLoRA} SFT ($k{=}16$) & -- & -- & 74.0 & 60.3 & 47.0 & 103.1 & \textbf{80.0} & 67.8 \\
+Stage 3B & + \texttt{OPSD} Self-Distillation & -- & -- & 71.0 & 56.1 & 47.0 & 96.4 & \textbf{80.0} & 64.7 \\
+Stage 3C1 & + \texttt{EP-GRPO} ($k_{\text{FPRM}}{=}4 \to 1 \to 0$) & 58.3$\to$96.7$\to$97.5 & 43.7 & 49.0$\to$73.0$\to$\textbf{77.0} & 62.5 & 20.0$\to$48.0$\to$\textbf{51.0} & 124.5 & 76.7 ($k{=}1$) & 71.1 \\
+\midrule
+Stage 4 A1 & Silent-Group Rescue + $K{=}8$ (Rolled Back) & \textbf{100.0} & 41.9 & 73.0 & 57.0 & 47.0 & 106.1 & 78.3 / 41.0 & 65.7 / 122.6 \\
+\textbf{Stage 4 A2} & \textbf{DAPO + RFT + Macro $K{=}4$ (Final)} & \textbf{100.0} & 41.5 & 75.0 & \textbf{53.9} & 48.0 & \textbf{89.2} & 78.3 / \textbf{45.0} & \textbf{63.0} / \textbf{118.4} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{../results/v2_hangul/fig_v2_2_dual_track_and_causal.pdf}
+  \caption{\textbf{Dual-Track Break-Through and Causal Audit Across Stage~1 $\to$ 2.5.} Encoding semantic bindings inside \texttt{<REG>} yields $100.0\%$ on \texttt{Task~1B Relay} ($20.3$\,tok vs.\ $108.3$\,tok \texttt{EN-CoT}) while preserving large causal drops.}
+  \label{fig:stage1_causal}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{../results/v2_hangul/fig_v2_5_stage2_5_breakthrough.pdf}
+  \caption{\textbf{Stage~2.5 Loop-Breaker, KL Halting, and KO/EN Fairness.} Replacing global repetition penalties with selective \texttt{<Jamo>} penalties and expanding \texttt{<REG>} lifted \texttt{MATH-500} from $29.0\% \to 46.0\%$ while uncapping \texttt{EN-CoT} to $1024$ tokens isolated truncation bias.}
+  \label{fig:stage25}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{../results/v2_hangul/fig_v2_6_stage3_math_breakthrough.pdf}
+  \caption{\textbf{Stage~3 OPLoRA, OPSD, and FPRM Damping Ablation.} Removing mid-layer \texttt{FPRM} recurrence monotonically improves accuracy across all tasks ($k_{\text{FPRM}}{=}4 \to 1 \to 0$: \texttt{MATH-500} $20.0\% \to 48.0\% \to 51.0\%$, \texttt{GSM8K} $49.0\% \to 73.0\% \to 77.0\%$).}
+  \label{fig:stage3}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{Bare Numbers Cannot Bind Variables ($14.0\% \to 40.0\%$):} Dropping natural-language variable keys inside \texttt{<REG>} stalled Stage~1 Attempt~1 at $14.0\%$ GSM8K ($2\text{B}$); concise symbolic keys (\texttt{days1: 25*4=100}) tripled accuracy at Stage~1 ($40.0\%$) and unlocked $99.2\%$--$100.0\%$ on \texttt{Task~1B Solve}.
+  \item \textbf{Global Repetition Penalties Break Arithmetic ($29.0\% \to 46.0\%$):} Stage~2 used global $\text{rep\_penalty}=1.08$, penalizing repeated digits and algebraic variables; isolating the penalty to \texttt{<Jamo>} atoms alone drove Stage~2.5's $+17.0$\,pts jump on \texttt{MATH-500}.
+  \item \textbf{Mid-Layer Recurrence Induces KV Drift ($k=0 > k=1 > k=2 > k=4$):} Adding $k_{\text{FPRM}}$ hidden-state refinement loops inside a causal transformer degraded performance monotonically (\texttt{MATH-500}: $51.0\% \to 48.0\% \to 42.0\% \to 20.0\%$ in Stage~3C1). Pure $k=0$ inference eliminates KV-cache distribution mismatch.
+  \item \textbf{Reverse-KL \texttt{OPSD} Tradeoff ($74.0\% \to 71.0\%$ GSM8K):} Inspired by GKD~\cite{agarwal2024gkd}, Stage~3B privileged-teacher reverse-KL self-distillation tightened length ($60.3 \to 56.1$\,tok) without gaining accuracy ($47.0\%$ \texttt{MATH-500}, $-3.0$\,pts \texttt{GSM8K}), leading Stage~4 to omit \texttt{OPSD}.
+  \item \textbf{Silent-Group Rescue Degrades RL vs.\ DAPO+RFT:} Rescuing all-wrong groups via surrogate variance scaling (\texttt{silent\_scale=0.25}, Attempt~1) caused Gen~0 Phase-2 rollout collapse ($51.4\% \to 46.9\%$) and failed the $K=8$ Macro-Op validation gate ($43.3\% \to 42.5\%$, rolled back). Replacing it with \texttt{DAPO} filtering ($101$--$112$ skipped groups) + $0.25$\,\texttt{RFT} anchoring + $K=4$ \texttt{FVT} micro-alignment improved all final benchmarks and passed Gen~1 validation ($+2.5$\,pts).
+\end{enumerate}
+
+\section{Qualitative Glass-Box Traces and Clean-Reload Verification}
+\label{sec:qualitative}
+
+To inspect what AI-Lang~2.0 actually emits, we analyze live GPU outputs from \texttt{demo\_compare.py} loading \emph{only} the self-contained folded Hugging Face bundle \texttt{sanz7/ai-lang-2.0-qwen3.5-4b} (packaged locally at \texttt{release/hf\_adapter/}, Table~\ref{tab:traces}; peak VRAM \textbf{3.40\,GB}, $2.93\times$--$4.93\times$ speedup, $4.35\times$--$7.31\times$ token reduction). Notice both the interpretability of correct machine traces (\texttt{gsm8k\_arithmetic}, \texttt{math\_algebra}, \texttt{task1b\_graph}) and the diagnostic clarity of the failure case \texttt{gsm8k\_rate}: AI-Lang~2.0 executes arithmetic accurately ($25\times 4=100$, $100/2=50$, $50/5=10$), yet misreads ``remaining half of her book'' as halving $100$ rather than equating both halves. Thus the \texttt{GSM8K} gap stems from \emph{semantic premise over-compression}, and \texttt{<REG>} exposes the error to human auditors in $49$ tokens.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Verbatim Live GPU Comparison (\texttt{sanz7/ai-lang-2.0-qwen3.5-4b}, Peak VRAM $3.40$\,GB).} Emitted \texttt{<Z>} traces pair promoted cross-domain Macro-Ops (\texttt{<Macro\_248113>}, \texttt{<Macro\_248105>}) with inspectable \texttt{<REG>} invariants.}
+\label{tab:traces}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{@{}lrrrp{9.2cm}@{}}
+\toprule
+\textbf{Sample ID (Gold)} & \textbf{Base Tok (ms)} & \textbf{AI-Lang Tok (ms)} & \textbf{Speedup} & \textbf{AI-Lang Output \& Emitted Glass-Box Trace} \\
+\midrule
+\texttt{gsm8k\_arith} (\texttt{70}) & 175 (6,437) & 34 (1,808) & \textbf{3.56$\times$} & \parbox[t]{9.2cm}{\raggedright\textbf{Answer: 70}\\\texttt{<Z\_START> <Macro\_248113:Op15+Role7> <Role\_7> <REG> total: 48+36=84 <Op\_0> <Role\_4> <REG> boxes: 84/6=14 <Z\_END>}} \\
+\addlinespace[3pt]
+\texttt{math\_alg} (\texttt{35}) & 277 (9,825) & 51 (2,675) & \textbf{3.67$\times$} & \parbox[t]{9.2cm}{\raggedright\textbf{Answer: 35}\\\texttt{<Z\_START> <Macro\_248105:Op12+Role7> <Role\_0> <REG> 3x = 21 <Op\_11> <Role\_3> <REG> x = 7 <Op\_12> <Role\_5> <REG> 7\^{}2 - 2(7) = 49 - 14 <Op\_0> <Role\_7> <REG> 35 <Z\_END>}} \\
+\addlinespace[3pt]
+\texttt{task1b\_graph} (\texttt{50}) & 239 (8,513) & 55 (2,910) & \textbf{2.93$\times$} & \parbox[t]{9.2cm}{\raggedright\textbf{Answer: 50}\\\texttt{<Z\_START> <Op\_11> <Role\_1> <REG> Node\_0 = 14 <Op\_12> <Role\_7> <REG> Node\_1 = Node\_0 * 3 - 6 = 36 <Op\_11> <Role\_0> <REG> Node\_2 = Node\_1 + Node\_0 = 50 <Z\_END>}} \\
+\addlinespace[3pt]
+\texttt{gsm8k\_rate} (\texttt{20}, \textbf{Err}) & 358 (12,664) & 49 (2,570) & \textbf{4.93$\times$} & \parbox[t]{9.2cm}{\raggedright\textbf{Answer: 10 (Err)}\\\texttt{<Z\_START> <Macro\_248113:Op15+Role7> <Role\_3> <REG> days1: 25*4=100 <Op\_12> <Role\_5> <REG> half: 100/2=50 <Op\_9> <Role\_0> <REG> daily: 50/5=10 <Z\_END>}} \\
+\addlinespace[3pt]
+\texttt{general\_qa\_auto} (\texttt{B}) & 1 (99.6) & 1 (129.8) & 0.77$\times$ & \parbox[t]{9.2cm}{\raggedright\textbf{Answer: B} \emph{(Auto-routed to \texttt{text} mode; $0$ stray \texttt{<Z>} tokens)}} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Isolated Clean-Reload Subprocess Verification.}
+In a fresh isolated Python process importing only the standalone inference engine \texttt{AILangReasoner} (zero training code or raw SVD caches), loading the pre-folded \texttt{sanz7/ai-lang-2.0-qwen3.5-4b} bundle (\texttt{release/hf\_adapter/}) runs at \textbf{3.86\,GB peak VRAM}, reproducing \textbf{8/10 ($80.0\%$)} on \texttt{gsm8k} ($50.5$\,tok, $919.2$\,ms), \textbf{10/10 ($100.0\%$)} on \texttt{task1b\_solve} ($40.1$\,tok, $610.8$\,ms), and \textbf{2/2 ($100.0\%$)} on general MC~QA routed automatically to \texttt{text} mode with \textbf{0 stray \texttt{<Z>} tokens}.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Concise Verbal CoT vs.\ Continuous Latent Reasoning.}
+Chain-of-Draft~\cite{xu2025cod} and Sketch-of-Thought~\cite{aytes2025sot} shorten human-language steps via prompting, while Pause Tokens~\cite{goyal2024pause}, COCONUT~\cite{hao2024coconut}, CODI~\cite{shen2025codi}, CALM~\cite{shao2025calm}, and Recurrent Depth~\cite{geiping2025huginn} move intermediate computation into continuous vectors. AI-Lang~2.0 borrows discrete quantization stability from FSQ~\cite{mentzer2024fsq} and anti-collapse isotropy from LeJEPA SIGReg~\cite{balestriero2025lejepa}, but shows that pairing compact discrete control tokens with an explicit \texttt{<REG>} symbolic channel avoids both verbal verbosity and continuous arithmetic corruption.
+
+\paragraph{RLVR, Distillation, and Faithfulness Auditing.}
+We build directly on GRPO~\cite{shao2024deepseekmath,deepseek2025r1}, CISPO clipped importance sampling~\cite{minimax2025cispo}, DAPO dynamic filtering~\cite{yu2025dapo}, process verification~\cite{lightman2024verify}, STaR~\cite{zelikman2022star}, RFT~\cite{yuan2023rft}, and GKD on-policy distillation~\cite{agarwal2024gkd}, contributing a chunked FP32 analytic backward formulation that keeps 248k-vocabulary RL under $5.2$\,GB VRAM. Our 4-way causal audit operationalizes CoT and latent faithfulness tests~\cite{lanham2023measuring,turpin2023unfaithful,zhang2026dolatent} alongside continual orthogonal LoRA adaptation (\texttt{OPLoRA}~\cite{xiong2025oplora}) and Fast Vocabulary Transfer (\texttt{FVT}~\cite{gee2022fvt}).
+
+\section{Limitations, Safety, and Broader Impact}
+\label{sec:limits}
+
+We highlight four concrete limitations defining open research directions:
+\begin{enumerate}
+  \item \textbf{Single-Pass Accuracy Ceiling on Hard Reasoning:} While Stage~4 leads \texttt{Text-CoT LoRA} by $+10.0$\,pts on \texttt{v1~P3~Mix} and cuts latency $1.50\times$--$4.68\times$, single-pass accuracy still trails \texttt{Text-CoT LoRA} ($80.0\%$ / $52.0\%$) and uncapped \texttt{EN-1024} ($93.0\%$ / $69.0\%$) on \texttt{GSM8K} ($75.0\%$) and \texttt{MATH-500} ($48.0\%$), particularly at Level~4--5 ($35.0\%$ / $15.0\%$) and on \texttt{MBPP} ($45.0\%$ vs.\ $60.0\%$ Base).
+  \item \textbf{Weak Causal Dependence in Code Generation (\texttt{MBPP}):} Ablating \texttt{<Z>} on \texttt{MBPP} changes pass@1 by $-5.0$\,pts ($45.0\% \to 50.0\%$; cross-swap $+4.0$\,pts), unlike $+42.0$ to $+97.5$\,pts across all four math/graph suites. Because Python syntax itself provides an executable variable-binding scratchpad, unconstrained text generation absorbs computation unless tighter planning constraints are enforced on \texttt{<Z>}.
+  \item \textbf{Backbone and Sample-Size Scope:} Stages~2--4 focus on \texttt{Qwen3.5-4B} under local single-GPU evaluation slices ($N=60$--$200$); full $1{,}319$-item GSM8K / $500$-item MATH-500 sweeps and cross-family bridges remain future work.
+  \item \textbf{Safety and Alignment via Glass-Box \texttt{<REG>}:} Allowing models to invent private reasoning tokens raises legitimate oversight concerns over neural steganography. AI-Lang~2.0 mitigates opacity by design: only $24$ inspectable \texttt{<Op>} $\times$ \texttt{<Role>} control atoms exist, all numeric/algebraic claims remain legible inside \texttt{<REG>} for automated SymPy/AST monitoring, and 4-way causal tests audit genuine trace reliance.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+AI-Lang~2.0 demonstrates that small open-weight language models can learn a compositional, human-auditable machine reasoning language on a single $16$\,GB GPU. By coupling a Dual-Track \texttt{<Op>}$\times$\texttt{<Role>} + \texttt{<REG>} grammar, foldable \texttt{OPLoRA} orthogonality ($\rho_k \le 2.20\times 10^{-15}$) with Mode-Gated Replay, and True Chunked FP32 DAPO+RFT+CISPO optimization ($4.94$\,GB RL VRAM), AI-Lang~2.0 raises zero-overlap general intelligence by \textbf{+7.22\,pts}, accelerates math and algorithmic reasoning by \textbf{1.50$\times$--4.68$\times$}, passes 4-way causal audits across all four mathematical domains, evolves reusable cross-domain Macro-Ops with $80.0\%$ math-to-code primitive reuse, and obeys a square-root sublinear token scaling law ($1-\kappa = 0.497$, up to $9.16\times$ compression).
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references_v2}
+
+\clearpage
+\appendix
+
+\section{Hyperparameter and Compute Accounting}
+\label{app:hparams}
+
+Table~\ref{tab:hparams} documents every training hyperparameter and measured compute total for Stage~4 Attempt~2 Final so results are independently reproducible without guesswork.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Stage~4 Attempt~2 Hyperparameters and Cumulative Compute Ledger.}}
+\label{tab:hparams}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{@{}ll|ll@{}}
+\toprule
+\textbf{Component} & \textbf{Setting} & \textbf{Component} & \textbf{Setting} \\
+\midrule
+Base Model & \texttt{Qwen/Qwen3.5-4B} ($4$-bit NF4) & LoRA Targets & 128 text layers (\texttt{q,k,v,o,gate,up,down}) \\
+LoRA Config & $r=32$, $\alpha=64$, dropout $=0.05$ & \texttt{OPLoRA} Rank & $k=16$ FP32 CPU Gram SVD \\
+Active Params & $42{,}966{,}022$ (folded) & Optimizer & $8$-bit AdamW (weight decay $0.01$) \\
+SFT Learning Rates & Comp $1\times 10^{-3}$, Ovly $8\times 10^{-4}$, LoRA $1.8\times 10^{-4}$ & SFT Schedule & 3 epochs, bs=4, grad\_accum=4, cosine \\
+Mode-Gated Replay & 300 in-domain pairs (every 12 steps) & RL Chunk Size & $C=16$ FP32 tokens, BF16 \texttt{base\_head} \\
+Gen 0 RL & $G=6$, $T=0.80$, $lr=7\times 10^{-6}\to 2\times 10^{-6}$ & RL Objective & $\epsilon_{\text{low}}=0.20, \epsilon_{\text{high}}=0.28, \beta_{\text{KL}}=0.025$ \\
+DAPO + RFT & Skip all-wrong; $\gamma_{\text{RFT}}=0.25$ & Macro-Op Micro-Align & $K=4$, 128 traces, Ovly $1.5\times 10^{-4}$ / LoRA $5\times 10^{-6}$ \\
+Gen 1 RL & $240 \times G=6$, $lr=6\times 10^{-6}$, $\beta_{\text{KL}}=0.03$ & Cumulative Compute & $9{,}148{,}123$ tok, $2{,}358.35$ TFLOPs, $4{,}800$ verifier \\
+Peak VRAM & $6.89$\,GB total ($4.94$--$5.13$\,GB RL) & Clean-Reload VRAM & $3.40$--$3.86$\,GB (standalone inference) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Cryptographic Zero-Contamination and Disjoint Split Audit}
+\label{app:contam}
+
+\begin{itemize}
+  \item \textbf{\texttt{MATH-500} Audit:} Normalized statement and SHA-256 verification checked all $500$ \texttt{MATH-500} test problems against $7{,}500$ training candidates; $29$ overlapping problems and $367$ unboxed/overlong problems were removed, leaving $1{,}650$ verified clean candidates and certifying \texttt{final\_overlap\_count = 0}.
+  \item \textbf{\texttt{MBPP} Code Audit:} All $474$ clean \texttt{MBPP} items were partitioned cleanly into $284$ SFT, $100$ Gen~0 RL, $50$ Gen~1 RL, $40$ validation, and $100$ held-out test items with \texttt{task\_id\_overlaps = 0} and \texttt{prompt\_sha\_overlaps = 0}.
+  \item \textbf{Track 4A General Intelligence:} \texttt{MMLU} ($N=200$), \texttt{ARC-Challenge} ($N=200$), and \texttt{BBH} ($N=150$) achieved \texttt{train\_overlap\_count = 0} across all $3{,}844$ SFT items and $300$ Mode-Gated Replay items.
+\end{itemize}
+
+\section{Stage 2.5 Budget Sweeps and Stage 3 FPRM Reference}
+\label{app:sweeps}
+
+Table~\ref{tab:app_sweeps} summarizes the latent-step sweeps from Stage~2.5 ($T_{\text{lat}} \in \{1,2,4\}$) and the Sequence-Level FPRM refinement depth sweep from Stage~3 ($k_{\text{FPRM}} \in \{0,1,2,4\}$) motivating Stage~4's pure $k=0$ backbone.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{KL Adaptive Halting Sweep (Stage 2.5) and Sequence-Level FPRM Sweep (Stage 3, \texttt{Qwen3.5-4B}).}}
+\label{tab:app_sweeps}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{@{}ll|rrr|rrr|rrr@{}}
+\toprule
+& & \multicolumn{3}{c|}{\textbf{Task 1B Solve}} & \multicolumn{3}{c|}{\textbf{GSM8K}} & \multicolumn{3}{c}{\textbf{MATH-500}} \\
+\textbf{Stage} & \textbf{Setting} & \textbf{Acc} & \textbf{Tok} & \textbf{ms} & \textbf{Acc} & \textbf{Tok} & \textbf{ms} & \textbf{Acc} & \textbf{Tok} & \textbf{ms} \\
+\midrule
+Stage 2.5 & $T_{\text{lat}}=1$ ($t_{\text{eff}}=1.00$) & \textbf{99.2} & 38.7 & 426.5 & \textbf{74.0} & 58.1 & 663.7 & \textbf{46.0} & 104.1 & 1423.0 \\
+Stage 2.5 & $T_{\text{lat}}=2$ ($t_{\text{eff}}=2.00$) & \textbf{99.2} & 38.7 & 429.1 & 73.0 & 57.2 & 647.4 & 42.0 & 96.1 & 1235.3 \\
+Stage 2.5 & $T_{\text{lat}}=4$ (KL-Halt) & 97.5 & 38.7 & 440.1 & 71.0 & 56.6 & 683.9 & 44.0 & 98.2 & 1468.7 \\
+\midrule
+Stage 3C1 & $k_{\text{FPRM}}=0$ (Pure Backbone) & \textbf{97.5} & 43.7 & 527.9 & \textbf{77.0} & 62.5 & 766.3 & \textbf{51.0} & 124.5 & 1518.9 \\
+Stage 3C1 & $k_{\text{FPRM}}=1$ & 96.7 & 43.0 & 477.1 & 73.0 & 64.0 & 806.2 & 48.0 & 120.1 & 1467.1 \\
+Stage 3C1 & $k_{\text{FPRM}}=2$ & 93.3 & 43.3 & 471.0 & 73.0 & 63.8 & 759.9 & 42.0 & 117.2 & 1475.3 \\
+Stage 3C1 & $k_{\text{FPRM}}=4$ & 58.3 & 88.3 & 1390.2 & 49.0 & 106.4 & 1613.4 & 20.0 & 147.6 & 1604.1 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\end{document}

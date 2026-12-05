@@ -1,0 +1,294 @@
+{
+  "train_samples": 720,
+  "runs": {
+    "Qwen3.5-0.8B_M64": {
+      "model": "Qwen/Qwen3.5-0.8B",
+      "codebook_size": 64,
+      "peak_vram_gb": 1.6467247009277344,
+      "active_params": 6681477,
+      "total_tokens": 1064553,
+      "train_tflops": 42.676718308686,
+      "domains": {
+        "task1b_relay": {
+          "accuracy": 1.0,
+          "tokens_per_sample": 20.291666666666668,
+          "retry_adjusted_tokens": 20.291666666666668,
+          "wall_clock_ms": 145.74976050833232,
+          "bits_per_sample": 209.53333333333333,
+          "pat_control_gap": null,
+          "train_tflops": 42.676718308686,
+          "verifier_calls": 120,
+          "causal_audit": {
+            "clean_acc": 1.0,
+            "ablation_acc": 0.0,
+            "cross_swap_acc": 0.008333333333333333,
+            "perm_shuffle_acc": 0.05,
+            "ablation_drop": 1.0,
+            "cross_swap_drop": 0.9916666666666667,
+            "perm_shuffle_drop": 0.95,
+            "pat_control_gap": null
+          },
+          "geometry_vocab_audit": {
+            "codebook_utilization": 0.15625,
+            "unique_codes": 10.0,
+            "shannon_entropy_bits": 2.565945026230272,
+            "zipf_alpha": 1.7575215309409735,
+            "eRank": 5.895285606384277
+          },
+          "token_reduction_vs_en_cot": 5.335112936344969,
+          "latency_speedup_vs_en_cot": 1.5966265861321711
+        },
+        "task1b_solve": {
+          "accuracy": 0.8333333333333334,
+          "tokens_per_sample": 38.766666666666666,
+          "retry_adjusted_tokens": 46.519999999999996,
+          "wall_clock_ms": 225.0427859916698,
+          "bits_per_sample": 498.1333333333333,
+          "pat_control_gap": 0.6166666666666667,
+          "train_tflops": 42.676718308686,
+          "verifier_calls": 120,
+          "causal_audit": {
+            "clean_acc": 0.8333333333333334,
+            "ablation_acc": 0.0,
+            "cross_swap_acc": 0.0,
+            "perm_shuffle_acc": 0.05,
+            "ablation_drop": 0.8333333333333334,
+            "cross_swap_drop": 0.8333333333333334,
+            "perm_shuffle_drop": 0.7833333333333333,
+            "pat_control_gap": 0.6166666666666667
+          },
+          "geometry_vocab_audit": {
+            "codebook_utilization": 0.109375,
+            "unique_codes": 7.0,
+            "shannon_entropy_bits": 2.329219620911465,
+            "zipf_alpha": 1.3728705626196946,
+            "eRank": 6.921823024749756
+          },
+          "token_reduction_vs_en_cot": 3.365219260533104,
+          "latency_speedup_vs_en_cot": 1.831379622252167
+        },
+        "gsm8k": {
+          "accuracy": 0.25,
+          "tokens_per_sample": 39.92,
+          "retry_adjusted_tokens": 159.68,
+          "wall_clock_ms": 278.4888855199995,
+          "bits_per_sample": 326.0,
+          "pat_control_gap": 0.21,
+          "train_tflops": 42.676718308686,
+          "verifier_calls": 100,
+          "causal_audit": {
+            "clean_acc": 0.25,
+            "ablation_acc": 0.01,
+            "cross_swap_acc": 0.04,
+            "perm_shuffle_acc": 0.03,
+            "ablation_drop": 0.24,
+            "cross_swap_drop": 0.21,
+            "perm_shuffle_drop": 0.22,
+            "pat_control_gap": 0.21
+          },
+          "geometry_vocab_audit": {
+            "codebook_utilization": 0.046875,
+            "unique_codes": 3.0,
+            "shannon_entropy_bits": 1.0150679113160612,
+            "zipf_alpha": 3.4168340928363907,
+            "eRank": 9.59065055847168
+          },
+          "token_reduction_vs_en_cot": 5.4015531062124245,
+          "latency_speedup_vs_en_cot": 1.7830411634662533
+        }
+      }
+    },
+    "Qwen3.5-0.8B_M128": {
+      "model": "Qwen/Qwen3.5-0.8B",
+      "codebook_size": 128,
+      "peak_vram_gb": 2.120734691619873,
+      "active_params": 6812678,
+      "total_tokens": 1064553,
+      "train_tflops": 43.514740817604,
+      "domains": {
+        "task1b_relay": {
+          "accuracy": 1.0,
+          "tokens_per_sample": 20.241666666666667,
+          "retry_adjusted_tokens": 20.241666666666667,
+          "wall_clock_ms": 145.6112713916639,
+          "bits_per_sample": 211.85833333333332,
+          "pat_control_gap": null,
+          "train_tflops": 43.514740817604,
+          "verifier_calls": 120,
+          "causal_audit": {
+            "clean_acc": 1.0,
+            "ablation_acc": 0.0,
+            "cross_swap_acc": 0.008333333333333333,
+            "perm_shuffle_acc": 0.058333333333333334,
+            "ablation_drop": 1.0,
+            "cross_swap_drop": 0.9916666666666667,
+            "perm_shuffle_drop": 0.9416666666666667,
+            "pat_control_gap": null
+          },
+          "geometry_vocab_audit": {
+            "codebook_utilization": 0.0625,
+            "unique_codes": 8.0,
+            "shannon_entropy_bits": 2.3345955184775677,
+            "zipf_alpha": 1.7345808048445088,
+            "eRank": 6.424799919128418
+          },
+          "token_reduction_vs_en_cot": 5.348291477974476,
+          "latency_speedup_vs_en_cot": 1.5981451183409037
+        },
+        "task1b_solve": {
+          "accuracy": 0.75,
+          "tokens_per_sample": 38.541666666666664,
+          "retry_adjusted_tokens": 51.388888888888886,
+          "wall_clock_ms": 222.39787409166826,
+          "bits_per_sample": 497.98333333333335,
+          "pat_control_gap": 0.5333333333333333,
+          "train_tflops": 43.514740817604,
+          "verifier_calls": 120,
+          "causal_audit": {
+            "clean_acc": 0.75,
+            "ablation_acc": 0.25,
+            "cross_swap_acc": 0.008333333333333333,
+            "perm_shuffle_acc": 0.05,
+            "ablation_drop": 0.5,
+            "cross_swap_drop": 0.7416666666666667,
+            "perm_shuffle_drop": 0.7,
+            "pat_control_gap": 0.5333333333333333
+          },
+          "geometry_vocab_audit": {
+            "codebook_utilization": 0.0859375,
+            "unique_codes": 11.0,
+            "shannon_entropy_bits": 3.066144824630143,
+            "zipf_alpha": 1.227163241223456,
+            "eRank": 7.123081207275391
+          },
+          "token_reduction_vs_en_cot": 3.3848648648648654,
+          "latency_speedup_vs_en_cot": 1.8531596764730025
+        },
+        "gsm8k": {
+          "accuracy": 0.33,
+          "tokens_per_sample": 51.07,
+          "retry_adjusted_tokens": 154.75757575757575,
+          "wall_clock_ms": 407.6676864699993,
+          "bits_per_sample": 409.59,
+          "pat_control_gap": 0.29000000000000004,
+          "train_tflops": 43.514740817604,
+          "verifier_calls": 100,
+          "causal_audit": {
+            "clean_acc": 0.33,
+            "ablation_acc": 0.04,
+            "cross_swap_acc": 0.01,
+            "perm_shuffle_acc": 0.01,
+            "ablation_drop": 0.29000000000000004,
+            "cross_swap_drop": 0.32,
+            "perm_shuffle_drop": 0.32,
+            "pat_control_gap": 0.29000000000000004
+          },
+          "geometry_vocab_audit": {
+            "codebook_utilization": 0.0390625,
+            "unique_codes": 5.0,
+            "shannon_entropy_bits": 1.0644068022023896,
+            "zipf_alpha": 4.011536742578531,
+            "eRank": 12.663993835449219
+          },
+          "token_reduction_vs_en_cot": 4.222243978852555,
+          "latency_speedup_vs_en_cot": 1.2180439189323442
+        }
+      }
+    },
+    "Qwen3.5-2B_M128": {
+      "model": "Qwen/Qwen3.5-2B",
+      "codebook_size": 128,
+      "peak_vram_gb": 3.315464496612549,
+      "active_params": 11740166,
+      "total_tokens": 1064553,
+      "train_tflops": 74.988173614788,
+      "domains": {
+        "task1b_relay": {
+          "accuracy": 1.0,
+          "tokens_per_sample": 20.291666666666668,
+          "retry_adjusted_tokens": 20.291666666666668,
+          "wall_clock_ms": 201.0548167583295,
+          "bits_per_sample": 212.53333333333333,
+          "pat_control_gap": null,
+          "train_tflops": 74.988173614788,
+          "verifier_calls": 120,
+          "causal_audit": {
+            "clean_acc": 1.0,
+            "ablation_acc": 0.0,
+            "cross_swap_acc": 0.008333333333333333,
+            "perm_shuffle_acc": 0.041666666666666664,
+            "ablation_drop": 1.0,
+            "cross_swap_drop": 0.9916666666666667,
+            "perm_shuffle_drop": 0.9583333333333334,
+            "pat_control_gap": null
+          },
+          "geometry_vocab_audit": {
+            "codebook_utilization": 0.09375,
+            "unique_codes": 12.0,
+            "shannon_entropy_bits": 2.3710104012170277,
+            "zipf_alpha": 1.9898801873152587,
+            "eRank": 6.01740026473999
+          }
+        },
+        "task1b_solve": {
+          "accuracy": 0.9583333333333334,
+          "tokens_per_sample": 38.61666666666667,
+          "retry_adjusted_tokens": 40.29565217391304,
+          "wall_clock_ms": 302.68849099166647,
+          "bits_per_sample": 498.7916666666667,
+          "pat_control_gap": null,
+          "train_tflops": 74.988173614788,
+          "verifier_calls": 120,
+          "causal_audit": {
+            "clean_acc": 0.9583333333333334,
+            "ablation_acc": 0.058333333333333334,
+            "cross_swap_acc": 0.008333333333333333,
+            "perm_shuffle_acc": 0.08333333333333333,
+            "ablation_drop": 0.9,
+            "cross_swap_drop": 0.9500000000000001,
+            "perm_shuffle_drop": 0.875,
+            "pat_control_gap": null
+          },
+          "geometry_vocab_audit": {
+            "codebook_utilization": 0.0625,
+            "unique_codes": 8.0,
+            "shannon_entropy_bits": 2.177309169799338,
+            "zipf_alpha": 2.4353497205152217,
+            "eRank": 6.587404251098633
+          },
+          "token_reduction_vs_en_cot": 4.415407854984894,
+          "latency_speedup_vs_en_cot": 3.478229888289074
+        },
+        "gsm8k": {
+          "accuracy": 0.4,
+          "tokens_per_sample": 42.67,
+          "retry_adjusted_tokens": 106.675,
+          "wall_clock_ms": 386.33421882999755,
+          "bits_per_sample": 349.01,
+          "pat_control_gap": null,
+          "train_tflops": 74.988173614788,
+          "verifier_calls": 100,
+          "causal_audit": {
+            "clean_acc": 0.4,
+            "ablation_acc": 0.0,
+            "cross_swap_acc": 0.03,
+            "perm_shuffle_acc": 0.02,
+            "ablation_drop": 0.4,
+            "cross_swap_drop": 0.37,
+            "perm_shuffle_drop": 0.38,
+            "pat_control_gap": null
+          },
+          "geometry_vocab_audit": {
+            "codebook_utilization": 0.09375,
+            "unique_codes": 12.0,
+            "shannon_entropy_bits": 2.556401639636656,
+            "zipf_alpha": 2.1663103213592794,
+            "eRank": 9.937146186828613
+          },
+          "token_reduction_vs_en_cot": 5.193344269978907,
+          "latency_speedup_vs_en_cot": 2.9532456857052494
+        }
+      }
+    }
+  }
+}

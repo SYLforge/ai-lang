@@ -1,0 +1,68 @@
+{
+  "eval_samples": 60,
+  "train_samples": 160,
+  "gemma_4_e4b": {
+    "model": "google/gemma-4-E4B-it",
+    "overall_accuracy": 0.6166666666666667,
+    "verifiable_reasoning_acc": 0.5666666666666667,
+    "gsm8k_acc": 0.6666666666666666,
+    "avg_tokens": 277.0833333333333,
+    "avg_utf8_bits": 5176.933333333333,
+    "avg_latency_ms": 2517.996285816654,
+    "peak_vram_gb": 8.965744972229004
+  },
+  "qwen35_4b_base": {
+    "model": "Qwen/Qwen3.5-4B",
+    "overall_accuracy": 0.5833333333333334,
+    "verifiable_reasoning_acc": 0.5,
+    "gsm8k_acc": 0.6666666666666666,
+    "avg_tokens": 275.55,
+    "avg_utf8_bits": 5498.8,
+    "avg_latency_ms": 1611.7355340833153,
+    "peak_vram_gb": 3.683699131011963
+  },
+  "qwen35_4b_text_cot": {
+    "model": "Qwen/Qwen3.5-4B + Text-CoT LoRA",
+    "overall_accuracy": 0.6333333333333333,
+    "verifiable_reasoning_acc": 0.6,
+    "gsm8k_acc": 0.6666666666666666,
+    "avg_tokens": 97.38333333333334,
+    "avg_utf8_bits": 1556.0,
+    "avg_latency_ms": 1309.9419902666798,
+    "peak_vram_gb": 6.370544910430908
+  },
+  "qwen35_4b_ailang": {
+    "model": "Qwen/Qwen3.5-4B + AI-Lang (Dual-LoRA + Flow)",
+    "overall_accuracy": 0.55,
+    "verifiable_reasoning_acc": 0.5666666666666667,
+    "gsm8k_acc": 0.5333333333333333,
+    "avg_tokens": 199.88333333333333,
+    "guided_accuracy": 0.5666666666666667,
+    "guided_latency_ms": 2124.716594703145,
+    "teacher_accuracy": 0.8,
+    "teacher_vr_acc": 0.7333333333333333,
+    "teacher_gsm8k_acc": 0.8666666666666667,
+    "causal_audit": {
+      "clean_acc": 0.55,
+      "zero_acc": 0.55,
+      "shuffle_acc": 0.45,
+      "noise_acc": 0.4666666666666667,
+      "delta_zero": 0.0,
+      "delta_shuffle": 0.10000000000000003,
+      "delta_noise": 0.08333333333333337
+    },
+    "info_metrics": {
+      "shannon_entropy_bits": 6.667979717254639,
+      "perplexity": 101.68617360368303,
+      "codebook_utilization": 0.010625,
+      "unique_codes": 136.0,
+      "bits_per_transmission": 1142.575424759099,
+      "bits_per_correct_answer": 2077.4098631983616,
+      "effective_rank": 17.82382583618164,
+      "isotropy": 0.5569945573806763,
+      "topographic_similarity": 0.0
+    },
+    "avg_latency_ms": 2090.852611578157,
+    "peak_vram_gb": 9.09934663772583
+  }
+}

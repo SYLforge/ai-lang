@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{multirow}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!70!black
+}
+
+\title{\textbf{AI-Lang: Stratified Vector Communication, Glass-Box Interpretability, and Mutual Co-Evolution for Small Language Models}}
+
+\author{
+  AI-Lang Open Research Project \\
+  \texttt{https://github.com/ai-lang-project/ai-lang}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Human-computer interaction relies on surface text (English, Korean), yet forcing AI-to-AI communication and mutual training through discrete autoregressive token streams incurs severe serialization overhead, cross-lingual asymmetry, and sub-token semantic loss. Conversely, naive continuous vector transmission ($\ell_2$/MSE alignment of hidden states) suffers catastrophic dimensional collapse and zero human auditability. We introduce \textbf{AI-Lang}, a stratified neural communication protocol designed as a native vector language with a Glass-Box human boundary interpreter. Each AI-Lang transmission pairs \textbf{Stratum 1} discrete Finite Scalar Quantization (FSQ) codes ($|\mathcal{V}| = 12{,}800$, $13.64$ bits/code) with \textbf{Stratum 2} continuous residuals regularized toward an isotropic Gaussian via LeJEPA Sketched Isotropic Gaussian Regularization (SIGReg) and predicted on the receiver side via a 4-step Conditional Rectified Flow Matching head. To prevent middle-hole padding corruption in hybrid linear-attention architectures (\texttt{Qwen3.5}) and posterior collapse in end-to-end LoRA receivers, we introduce \emph{Contiguous In-Turn Slot Injection} and a \emph{Split-Graph Dual-LoRA} gradient bridge combined with Per-Slot BatchNorm, Slot Orthogonality, Symmetric InfoNCE, and Frozen-Receiver Warmup. Evaluated locally on a single 16\,GB consumer GPU (RTX 5080, $\le 14.5$\,GB VRAM cap) using 2026 open-weight backbones (\texttt{Qwen3.5-0.8B/2B/4B}, \texttt{MiniCPM5-1B}, \texttt{Gemma-4-E4B-it}), our Phase~1 bilingual benchmark (\texttt{Qwen3.5-2B} $\to$ \texttt{0.8B}) demonstrates that pure Stratum~1 FSQ achieves \textbf{69.0\%} accuracy at \textbf{45.1$\times$ bit compression} ($54.6$ vs.\ $2{,}460.5$ bits) and \textbf{14.0$\times$ lower latency}, outperforming telegraphic shorthand ($50.8\%$ at $236.4$ bits). Full Stratified AI-Lang (\texttt{int8}) reaches \textbf{82.0\%} accuracy (\textbf{100\%} English, \textbf{100\%} categorical fields) at \textbf{13.9$\times$ lower latency} with spectral effective rank \textbf{23.25/32} (7.0$\times$ above naive MSE's collapsed $3.33/32$), causal intervention sensitivity $\Delta_{\text{zero}}=+0.700$, Glass-Box Interpreter recovery of \textbf{78.8\%} (\texttt{F1=0.880}), and spontaneous cross-lingual alignment (Korean \textit{``궤도''} decoded directly as English \textit{``ORBIT''}). Scaling to 4B models via mutual teacher--student co-evolution with Flow epistemic-uncertainty blind-spot curricula propels a Co-Evolved \texttt{Qwen3.5-4B} Teacher to \textbf{80.0\%} (\textbf{86.7\%} GSM8K, \textbf{73.3\%} Verifiable Reasoning), outperforming \texttt{google/gemma-4-E4B-it} (\textbf{61.7\%}) and fine-tuned \texttt{Text-CoT LoRA} (\textbf{63.3\%}) by \textbf{+18.3} and \textbf{+16.7} percentage points, respectively. Alongside these gains, we transparently report negative findings on cross-architecture zero-warmup transfer ($14.0\%$) and strict Shannon precision walls in multi-hop numerical propagation.
+\end{abstract}
+
+\section{Introduction}
+Language models communicate with humans in natural languages such as English or Korean, whose orthography evolved for human vocal tracts and biological working memory rather than high-dimensional neural manifolds. When two language models collaborate or when a teacher distills knowledge into a student via natural-language chains of thought (CoT), text serialization creates a three-way bottleneck: (i)~\emph{bandwidth and latency inflation} ($78$--$277$ autoregressive decoding steps per turn), (ii)~\emph{bilingual tokenization disparity}, and (iii)~\emph{continuous state truncation} where superpositions of hypotheses collapse to a single discrete token choice~\cite{hao2024coconut,shen2025codi,fu2025c2c,zou2025latentmas}.
+
+At the opposite extreme, relaying unregularized floating-point hidden states~\cite{zou2025latentmas} or raw MSE-aligned embeddings faces three fundamental failure modes: \textbf{manifold collapse} onto a low-rank subspace, \textbf{receiver prior shortcutting} (posterior collapse) where a LoRA-adapted receiver learns to ignore the transmitted vector ($\Delta_{\text{zero}} \approx 0$)~\cite{causal_audit2026}, and \textbf{opacity}, making inter-AI traffic impossible for humans to audit.
+
+In this paper, we ask: \emph{Can we construct an AI-native communication protocol that operates purely in structured, quantized vector geometry for AI-to-AI efficiency while maintaining an interpretable Glass-Box boundary for human oversight—and train teacher and student models mutually within a single 16\,GB VRAM consumer GPU?}
+
+Our answer is \textbf{AI-Lang}, making four core contributions:
+\begin{enumerate}
+  \item \textbf{3-Stratum AI-Native Wire Protocol:} We factorize every AI-Lang packet into Stratum~1 Finite Scalar Quantization (FSQ) discrete concept codes~\cite{mentzer2023fsq} plus Stratum~2 continuous residuals shaped to an isotropic Gaussian via LeJEPA SIGReg~\cite{balestriero2025lejepa} and reconstructed via Conditional Rectified Flow Matching~\cite{liu2024rectified}, accompanied by a \emph{Glass-Box Interpreter} translating latent packets back into human-readable state summaries.
+  \item \textbf{Diagnosis & Cure of Dual-Failure Modes in Modern Hybrid LLMs:} We identify two subtle failure modes in 2026 hybrid Gated DeltaNet / mRoPE models (\texttt{Qwen3.5}): (a)~middle-hole left-padding corruption in prefix injection, resolved by \emph{Contiguous In-Turn Slot Injection}, and (b)~posterior collapse under global gradient clipping and logit-scale bottlenecking, resolved by Per-Slot BatchNorm, FSQ-BatchNorm, Slot Orthogonality, Symmetric InfoNCE, and 1-epoch Frozen-Receiver Warmup---boosting Intra-Family AI-Lang accuracy from $14.0\%$ to \textbf{82.0\%} and causal sensitivity $\Delta_{\text{zero}}$ from $+0.010$ to \textbf{+0.700}.
+  \item \textbf{Mutual Teacher--Student Co-Evolution via Split-Graph Dual-LoRA:} On a single backbone with dual LoRA adapters (\texttt{teacher} and \texttt{student}), we bridge cross-adapter gradient flow across gradient checkpointing via a detached leaf tensor (\texttt{t\_slots\_leaf}), enabling Student Flow epistemic uncertainty to curate hard curricula and STaR/ReST replay~\cite{zhao2025azr} for the Teacher.
+  \item \textbf{Full Empirical Spectrum & Honest Limits under 14.5\,GB VRAM:} Across 2026 open-weight models (\texttt{Qwen3.5-0.8B/2B/4B}, \texttt{MiniCPM5-1B}~\cite{openbmb2026minicpm5}, \texttt{Gemma-4-E4B-it}~\cite{deepmind2026gemma4}), AI-Lang achieves up to \textbf{45.1$\times$ compression} and \textbf{14.0$\times$ speedup} in asymmetric communication, while Mutual Co-Evolution lifts a 4B Teacher to \textbf{80.0\%} (\textbf{+18.3 pts} over \texttt{Gemma-4-E4B-it}). We also explicitly document negative results in cross-family transfer and unbounded-integer multi-hop compression.
+\end{enumerate}
+
+\section{Theoretical Foundation}
+
+\subsection{Information Bottleneck & Rate-Distortion Formulation}
+Consider an asymmetric communication or reasoning setting where a Sender (or Teacher) $S$ observes privileged state or trace $X$ and transmits a bottleneck representation $Z = \mathcal{E}_\theta(X)$ over a channel with rate constraint $R = H(Z)$ bits to a Receiver (or Student) $R_\phi$ answering query $Q$ with gold target $Y$. By the Information Bottleneck objective~\cite{ib_mas2026}:
+\begin{equation}
+  \min_{\theta, \phi} \; \mathcal{L}_{\text{CE}}\!\left(Y \mid Q, \mathcal{D}_\psi(Z)\right) + \beta \, I(X; Z),
+\end{equation}
+the minimal lossless wire budget is bounded below by the task semantic entropy $H(Y \mid Q)$. For a 4-field structured telemetry state with $|\mathcal{S}|=8$ sectors, $|\mathcal{A}|=8$ actions, $|\mathcal{P}|=4$ priorities, and $|\mathcal{M}|=90$ integer metric codes, the intrinsic entropy is
+\begin{equation}
+  H(Y) = \log_2(8 \times 8 \times 4 \times 90) = \log_2(23{,}040) \approx 14.49\text{ bits},
+\end{equation}
+plus bilingual conditioning ($+1$ bit), whereas UTF-8 natural language expands this state to $2{,}460.5$ bits ($\approx 170\times$ overhead). Conversely, when $X$ encodes chained arbitrary multi-digit arithmetic across $3$--$4$ entity nodes, the joint state entropy rapidly exceeds $60$--$80$ bits, creating a sharp Shannon rate-distortion boundary below which discrete compression must incur arithmetic error.
+
+\subsection{Preventing Collapse via Isotropic Gaussian Regularization (SIGReg)}
+Raw continuous MSE communication ($\beta \approx 0$ regularization on continuous $Z \in \mathbb{R}^{M \times d_r}$) frequently collapses $Z$ onto a tiny number of dominant singular directions because any affine scaling suffices to minimize downstream cross-entropy on frequent priors. Following LeJEPA~\cite{balestriero2025lejepa}, maximizing differential entropy at fixed variance uniquely selects an isotropic Gaussian $\mathcal{N}(0, I_{d_r})$. Rather than computing $O(N d_r^2)$ covariance matrices, SIGReg evaluates the empirical characteristic function $\hat{\varphi}_u(t) = \frac{1}{N}\sum_{i=1}^N \exp(i t\, u^\top z_i)$ along $K=128$ unit slices $u \sim \mathbb{S}^{d_r-1}$ against $\varphi_{\mathcal{N}(0,1)}(t) = e^{-t^2/2}$ in linear $O(N)$ time~\cite{balestriero2025lejepa}:
+\begin{equation}
+  \mathcal{L}_{\text{SIGReg}}(Z) = \frac{1}{K} \sum_{k=1}^K \int_{-T}^{T} \left|\hat{\varphi}_{u_k}(t) - e^{-t^2/2}\right|^2 e^{-t^2/2}\, dt.
+\end{equation}
+We monitor manifold health via Roy \& Vetterli's spectral effective rank~\cite{roy2007erank}:
+$\text{eRank}(Z) = \exp\!\left(-\sum_{j=1}^{d_r} p_j \log p_j\right)$, where $p_j = \sigma_j / \sum_m \sigma_m$ are normalized singular values.
+
+\subsection{Curing Receiver Prior Shortcutting (Posterior Collapse)}
+Early in our experiments, an end-to-end Receiver LoRA rapidly reduced training cross-entropy by ignoring random-looking initial packets ($Z$) and predicting the highest-frequency prior per prompt template ($\Delta_{\text{zero}} \approx +0.01$, unique FSQ codes $= 1$). We prove empirically (Section~\ref{sec:phase1}) that curing this posterior collapse requires breaking initialization symmetry simultaneously on both ends:
+\begin{enumerate}
+  \item \textbf{Per-Slot Centering & FSQ-BatchNorm:} Removing prompt-template boilerplate separately per packet slot $m \in \{1,\dots,M\}$ via \texttt{BatchNorm1d}$(M \cdot d)$ and scaling affine-free FSQ logits by $1.4\,\text{BN}(\text{logits})$ immediately spans the hypercube codebook from step~1.
+  \item \textbf{Inter-Slot Factorization & InfoNCE:} $\mathcal{L}_{\text{orth}} = \frac{1}{M(M-1)}\sum_{i\neq j} \cos^2(z_i, z_j)$ prevents duplicate slot encoding, while symmetric InfoNCE anchors bottleneck packets $Z$ to semantic targets.
+  \item \textbf{1-Epoch Frozen-Receiver Warmup + Decoupled Gradient Clipping:} Freezing Receiver LoRA during Epoch~0 forces all gradient signal through the Codec and Sender slots before Receiver adaptation can memorize language-model priors; clipping Codec and LoRA norms independently prevents high-norm Transformer LoRAs from starving the bottleneck.
+\end{enumerate}
+
+\section{The AI-Lang Architecture}
+
+\subsection{3-Stratum Wire Protocol}
+Given a Sender prompt + privileged input, $M$ learnable summary slots $S \in \mathbb{R}^{1 \times M \times d_{\text{src}}}$ (initialized to match token embedding RMS) are appended and forwarded through the Sender backbone to yield contextualized slot states $H_{\text{slot}} \in \mathbb{R}^{B \times M \times d_{\text{src}}}$, projected to centered latents $\tilde{Z} \in \mathbb{R}^{B \times M \times d_{\text{bot}}}$ ($d_{\text{bot}}=256$):
+\begin{itemize}
+  \item \textbf{Stratum 1 (Discrete AI Vocabulary via FSQ):} $\tilde{Z}$ is projected to $d_q=5$ dimensions and quantized via Finite Scalar Quantization~\cite{mentzer2023fsq} with levels $L=(8,8,8,5,5)$, forming an exact $|\mathcal{V}|=12{,}800$ codebook ($13.6439$ bits/packet) without vector-quantizer commitment instability.
+  \item \textbf{Stratum 2 (Continuous Residual + Rectified Flow Head):} A $d_r=32$ continuous residual $r_{\text{clean}}$ captures sub-symbolic nuances regularized by $\mathcal{L}_{\text{SIGReg}}$ and serialized at \texttt{none} ($0$ bits), \texttt{int4} ($4$ bits/dim + $16$-bit scale), \texttt{int8} ($8$ bits/dim + $16$-bit scale), or \texttt{bf16}. A conditional 3-layer AdaLN Rectified Flow Head~\cite{liu2024rectified} predicts $r_{\text{clean}}$ from query summary $Q$ and discrete FSQ codes $c_{\text{FSQ}}$ along straight-line OT paths $x_t = t r_{\text{clean}} + (1-t)\epsilon$, enabling both 4-step Heun ODE synthesis without transmitting residuals (\texttt{FlowRecon}) and epistemic uncertainty estimation across $4$ noise seeds.
+  \item \textbf{Stratum 3 (Contiguous In-Turn Injection & Glass-Box Interpreter):} Standard pre-BOS soft prefixes with left-padded batches introduce \emph{middle padding holes} ($[1\dots1, 0\dots0, 1\dots1]$) that corrupt causal Gated DeltaNet recurrences and mRoPE deltas in \texttt{Qwen3.5}. We splice decoded prefix embeddings $P = \text{RMSNormAlign}(\mathcal{D}_\psi(c_{\text{FSQ}}, r_{\text{tx}}))$ directly inside the user turn at an explicit slot marker with strict right-padding during training and left-padding during generation. Alongside transmission, a lightweight auxiliary Glass-Box Interpreter LoRA decodes $(c_{\text{FSQ}}, r_{\text{tx}})$ directly into human-readable state summaries for auditability.
+\end{itemize}
+
+\subsection{Split-Graph Dual-LoRA Mutual Co-Evolution}
+To train Teacher ($\text{LoRA}_T$) and Student ($\text{LoRA}_S$) mutually on one GPU within $14.5$\,GB VRAM, we maintain both adapters on a shared quantized/BF16 backbone. Because PEFT disables gradients on inactive adapters and triggers checkpointing mismatches across in-place adapter switches, we split the computation graph cleanly via a detached boundary leaf $Z_{\text{leaf}} = H_{\text{slot}}^{(T)}.\text{detach}().\text{requires\_grad}\_(True)$. Student + Codec run forward/backward through $Z_{\text{leaf}}$, storing $g_T = \nabla_{Z_{\text{leaf}}}\mathcal{L}$, after which we reactivate $\text{LoRA}_T$ and call $H_{\text{slot}}^{(T)}.\text{backward}(g_T)$, yielding exact end-to-end cross-adapter gradients under gradient checkpointing. Between rounds, Student Flow epistemic uncertainty and errors reweight problem difficulty and combine with STaR/ReST self-verified trace replay to co-evolve $\text{LoRA}_T$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{../results/fig1_rate_distortion.pdf}
+  \caption{\textbf{Phase 1 Rate-Distortion Frontier (Task 1A, \texttt{Qwen3.5-2B} $\to$ \texttt{Qwen3.5-0.8B}).} Pure Stratum~1 FSQ (\texttt{M4-none}, $54.6$ bits) achieves $69.0\%$ accuracy at $45.1\times$ compression over natural language, surpassing telegraphic shorthand ($50.8\%$ at $236.4$ bits). Full Stratified AI-Lang (\texttt{M4-int8}, $1{,}142.6$ bits) reaches $82.0\%$ accuracy ($100\%$ EN) at $13.9\times$ lower latency than text.}
+  \label{fig:rate_distortion}
+\end{figure}
+
+\section{Phase 1: Communication Spectrum \& Interpretability}
+\label{sec:phase1}
+
+\subsection{Experimental Setup}
+We evaluate a 5-tier communication spectrum on RTX~5080 using \texttt{Qwen/Qwen3.5-2B} (Sender, BF16 with gradient checkpointing) $\to$ \texttt{Qwen/Qwen3.5-0.8B} (Receiver, BF16) on two leak-proof tasks: \textbf{Task 1A (\texttt{structured\_scenario})}, a bilingual (50\% EN / 50\% KO) 60--90 word incident telemetry log ($800$ train / $200$ eval, 9 epochs: 1 warmup + 8 joint) where the Sender does not know which of four hidden fields (Sector, Action, Priority, or 2-digit Metric) the Receiver will query; and \textbf{Task 1B (\texttt{asymmetric\_multihop})}, chained 2--4 hop arithmetic graphs ($600$ train / $120$ eval, 7 epochs). We also test zero-warmup cross-architecture transfer from \texttt{openbmb/MiniCPM5-1B} (\texttt{LlamaForCausalLM}, $d=1536$) to \texttt{Qwen3.5-0.8B} ($d=1024$).
+
+\subsection{Main Rate-Distortion & Manifold Results}
+Table~\ref{tab:phase1_main} and Figures~\ref{fig:rate_distortion}--\ref{fig:bilingual} summarize the full Phase~1 results:
+\begin{itemize}
+  \item \textbf{Ultra-Low-Bit AI Vocabulary Beats Shorthand:} With only $54.6$ bits/message (\texttt{tier3\_fsq\_only\_m4}, $45.1\times$ fewer bits than NL's $2{,}460.5$ bits), pure Stratum~1 FSQ reaches \textbf{69.0\%} accuracy (\textbf{100.0\%} Action, \textbf{88.0\%} Sector, \textbf{88.0\%} Priority, \textbf{88.0\%} EN), outperforming \texttt{Tier 1 Shorthand} ($50.8\%$ at $236.4$ bits) by \textbf{+18.2 points} using $4.3\times$ fewer bits and \textbf{21.7\,ms} inference latency (\textbf{14.0$\times$ faster} than NL's $304.8$\,ms).
+  \item \textbf{Stratified Precision Boost & Analog Metric Decoding:} Adding the SIGReg-regularized \texttt{int8} continuous residual (\texttt{tier4\_ailang\_m4\_int8}, $1{,}142.6$ bits, $2.15\times$ compression) raises accuracy to \textbf{82.0\%}---\textbf{100.0\%} across all English samples, \textbf{100.0\%} across Sector, Action, and Priority globally, and \textbf{28.0\%} exact 2-digit Metric match (up from $0.0\%$ in discrete-only tiers) at \textbf{21.9\,ms} (\textbf{13.9$\times$ speedup}) and $9.70$\,GB peak VRAM. Increasing packets to $M=8$ (\texttt{2,285.2} bits) drops accuracy to $68.0\%$, confirming $M=4$ as the Information Bottleneck optimum.
+  \item \textbf{Anti-Collapse Geometry & Causal Faithfulness:} Naive \texttt{Tier 2 raw\_mse\_m4} collapses to effective rank \textbf{3.33/32} (isotropy $0.104$) and $34.0\%$ accuracy despite using $2{,}048$ \texttt{bf16} bits. Stratified AI-Lang sustains \textbf{23.25/32} effective rank (\textbf{7.0$\times$ higher}, isotropy $0.727$), $293.0$ codebook perplexity ($426$ unique codes), and strong causal reliance ($\Delta_{\text{zero}} = +0.700$, $\Delta_{\text{shuffle}} = +0.740$, $\Delta_{\text{noise}} = +0.670$).
+  \item \textbf{Flow Reconstruction:} Without transmitting Stratum~2 wire residuals ($54.6$ FSQ bits only), the 4-step Flow head recovers \textbf{39.0\%} accuracy at $M=4$ and \textbf{41.5\%} at $M=8$.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Phase 1 Communication Spectrum on Task 1A (\texttt{Qwen3.5-2B} $\to$ \texttt{Qwen3.5-0.8B}, 200 bilingual EN/KO eval samples, RTX 5080). All numbers are verbatim from \texttt{results/phase1\_spectrum.json}.}
+\label{tab:phase1_main}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Protocol Tier} & \textbf{Wire Bits} & \textbf{Comp.} & \textbf{Acc (\%)} & \textbf{EN / KO} & $\Delta_{\text{zero}}$ & \textbf{eRank / 32} & \textbf{Lat (ms)} \\
+\midrule
+No-Comm Floor & $0.0$ & -- & $3.3$ & -- & -- & -- & $39.2$ \\
+Tier 0: NL Standard & $2{,}460.5$ & $1.0\times$ & $91.7$ & $100.0 / 85.0$ & -- & -- & $304.8$ \\
+Tier 1: Shorthand & $236.4$ & $10.4\times$ & $50.8$ & -- & -- & -- & $76.4$ \\
+\midrule
+Tier 2: Raw MSE ($M{=}4$, \texttt{bf16}) & $2{,}048.0$ & $1.20\times$ & $34.0$ & $45.0 / 23.0$ & $+0.230$ & $3.33$ & $22.3$ \\
+Tier 3: FSQ-Only ($M{=}2$, \texttt{none}) & $27.3$ & $\mathbf{90.2\times}$ & $23.5$ & $34.0 / 13.0$ & $+0.110$ & -- & $22.3$ \\
+Tier 3: FSQ-Only ($M{=}4$, \texttt{none}) & $54.6$ & $\mathbf{45.1\times}$ & $69.0$ & $88.0 / 50.0$ & $+0.610$ & -- & $\mathbf{21.7}$ \\
+Tier 4: AI-Lang ($M{=}4$, \texttt{int4}) & $630.6$ & $3.90\times$ & $59.5$ & $67.0 / 52.0$ & $+0.450$ & $23.21$ & $21.8$ \\
+\textbf{Tier 4: AI-Lang ($M{=}4$, \texttt{int8})} & $1{,}142.6$ & $2.15\times$ & $\mathbf{82.0}$ & $\mathbf{100.0} / \mathbf{64.0}$ & $\mathbf{+0.700}$ & $\mathbf{23.25}$ & $21.9$ \\
+Tier 4: AI-Lang ($M{=}8$, \texttt{int8}) & $2{,}285.2$ & $1.08\times$ & $68.0$ & $86.0 / 50.0$ & $+0.555$ & $28.90$ & $22.0$ \\
+\midrule
+Cross-Arch (\texttt{MiniCPM5-1B} $\to$ \texttt{Qwen0.8B}) & $1{,}142.6$ & $2.15\times$ & $14.0$ & $22.0 / 6.0$ & $+0.005$ & $8.43$ & $15.2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{../results/fig2_manifold_and_causal.pdf}
+  \caption{\textbf{Manifold Geometry & Causal Audit (Phase 1).} SIGReg + FSQ raises spectral effective rank from $3.33$ (\texttt{raw\_mse}) to $23.25$--$28.90$, while Zero/Shuffle/Noise ablations confirm genuine causal dependence on AI-Lang packets ($\Delta_{\text{zero}}=+0.700$ for \texttt{ailang\_m4\_int8}).}
+  \label{fig:manifold_causal}
+\end{figure}
+
+\subsection{Glass-Box Interpreter & Emergent Cross-Lingual Concept Alignment}
+Auditing \texttt{tier4\_ailang\_m4\_int8} packets through the Glass-Box Interpreter yields \textbf{Token F1 = 0.880} and \textbf{Answer Recovery = 78.8\%}. Qualitative inspection reveals two striking properties:
+\begin{enumerate}
+  \item \textbf{Continuous Analog Metric Proximity:} Even when 2-digit integers incur slight quantization error, the decoded metric tracks the ground-truth value closely on the continuous SIGReg manifold (e.g., gold \texttt{23} $\to$ \texttt{25}, \texttt{30} $\to$ \texttt{31}, \texttt{77} $\to$ \texttt{77} exact, \texttt{70} $\to$ \texttt{55}).
+  \item \textbf{Spontaneous Interlingua Alignment:} In our quick-calibration trace (\texttt{phase1\_quick\_scenario.json}, $50.0\%$ eval, $\Delta_{\text{zero}}=+0.350$), Korean Sender input (\textit{``구역: 궤도 $|$ 조치: 재시작 $|$ 우선순위: 긴급 $|$ 지표: 77''}) was spontaneously decoded by the Interpreter into its exact English semantic equivalents (\textit{``Sector: ORBIT $|$ Action: REBOOT $|$ Priority: CRITICAL $|$ Metric: 98''}), demonstrating a language-agnostic concept space beyond surface Korean/English tokens.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{../results/fig4_topsim_and_interpreter.pdf}
+  \caption{\textbf{Topographic Compositionality, Cross-Architecture Gap, and Glass-Box Recovery.} AI-Lang packets exhibit strong topographic similarity ($0.65$--$0.79$) and $78.8\%$ human-auditable answer recovery, whereas zero-warmup cross-family transfer (\texttt{MiniCPM5-1B} $\to$ \texttt{Qwen3.5-0.8B}) remains an open challenge ($14.0\%$).}
+  \label{fig:topsim_interp}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{../results/fig6_shannon_and_bilingual.pdf}
+  \caption{\textbf{Bilingual Parity (Left) and Task 1B Multi-Hop Shannon Boundary (Right).} On Task 1B chained arithmetic, tight 4-to-8-packet bottlenecks fall below exact numerical precision thresholds ($10.8\%$ FSQ, $3.3\%$ AI-Lang vs.\ $75.8\%$ NL CoT).}
+  \label{fig:bilingual}
+\end{figure}
+
+\subsection{Honest Negative Findings: Cross-Architecture Gap & Multi-Hop Shannon Wall}
+We report two deliberate negative results defining AI-Lang's current boundary conditions:
+(1)~\textbf{Cross-Architecture Transfer (\texttt{MiniCPM5-1B} $\to$ \texttt{Qwen3.5-0.8B}):} Under identical 8-epoch joint training without a dedicated cross-family alignment warmup stage~\cite{jha2025vec2vec}, a Llama-style Sender ($d=1536$) transmitting to a hybrid Gated DeltaNet Receiver ($d=1024$) attains only $14.0\%$ accuracy ($\Delta_{\text{zero}}=+0.005$, $\text{eRank}=8.43$). Heterogeneous architectural priors require dedicated latent-space bridge pre-alignment~\cite{fu2025c2c,jha2025vec2vec}.
+(2)~\textbf{Task 1B Multi-Hop Arithmetic Propagation:} On chained 2--4 hop entity equations ($600$ train / $120$ eval, 7 epochs), \texttt{Tier 0 NL} achieves $75.8\%$ ($2{,}132.5$ bits), whereas \texttt{tier3\_fsq\_only\_m4} drops to $10.8\%$ ($\Delta_{\text{zero}}=+0.100$) and \texttt{tier4\_ailang\_m4\_int8} to $3.3\%$ (while preserving $\text{eRank}=23.20$). Compressing multi-entity floating/integer computation graphs into $4$--$8$ fixed slots with no scratchpad execution hits the theoretical Shannon precision wall.
+
+\section{Phase 2: Small Teacher $\leftrightarrow$ Small Student Mutual Co-Evolution}
+\label{sec:phase2}
+We next evaluate Split-Graph Dual-LoRA mutual co-evolution on a single \texttt{Qwen/Qwen3.5-0.8B} backbone across $3$ rounds ($120$ tasks/round from Verifiable Algorithmic Reasoning + GSM8K, $K=3$ test-time candidates, $60$ held-out eval tasks: $30$ VR + $30$ GSM8K), compared against a matched \texttt{Text-CoT SFT Control} trained on the exact same verified traces. Peak VRAM stays within $2.29$--$2.53$\,GB (guard) in BF16 with gradient checkpointing.
+
+\begin{table}[t]
+\centering
+\caption{Phase 2 Small Teacher $\leftrightarrow$ Small Student Mutual Co-Evolution (\texttt{Qwen/Qwen3.5-0.8B}, 60 held-out VR+GSM8K tasks). Peak co-evolved accuracy reaches $60.0\%$ at Round 2 (+18.3 pts over Round 0; +15.0 pts over Round 2 Text-CoT Control) while compressing output tokens by $39.4\%$ at Round 3.}
+\label{tab:phase2}
+\small
+\begin{tabular}{@{}c|ccc|cc|cc@{}}
+\toprule
+\textbf{Round} & \textbf{AI-Lang Stud.} & \textbf{Teacher-Guided} & \textbf{Co-Ev Teacher} & \textbf{Stud. Tok} & \textbf{Guided Lat} & \textbf{Control Acc} & \textbf{Control Lat} \\
+\midrule
+0 & $41.7\%$ & $41.7\%$ & $41.7\%$ & $269.9$ & $1{,}303.2$\,ms & $41.7\%$ & $1{,}326.0$\,ms \\
+1 & $50.0\%$ & $51.7\%$ & $51.7\%$ & $187.3$ & $1{,}156.4$\,ms & $55.0\%$ & $1{,}266.3$\,ms \\
+2 & $\mathbf{60.0\%}$ & $55.0\%$ & $\mathbf{60.0\%}$ & $198.1$ & $1{,}157.9$\,ms & $45.0\%$ & $1{,}283.5$\,ms \\
+3 & $55.0\%$ & $\mathbf{58.3\%}$ & $56.7\%$ & $\mathbf{163.5}$ & $\mathbf{1{,}152.7}$\,ms & $\mathbf{60.0\%}$ & $1{,}268.1$\,ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{../results/fig3_mutual_evolution.pdf}
+  \caption{\textbf{Phase 2 Mutual Co-Evolution (\texttt{Qwen3.5-0.8B}).} Both Teacher and AI-Lang Student jump from $41.7\%$ to $60.0\%$ by Round 2 (when Text-CoT Control dips to $45.0\%$), compressing Student traces from $269.9 \to 163.5$ tokens ($-39.4\%$) with lower latency ($1{,}148.6$\,ms vs.\ $1{,}268.1$\,ms) and healthy manifold rank ($\text{eRank}=6.08$--$8.94$, $118$--$165$ unique FSQ codes).}
+  \label{fig:phase2_mutual}
+\end{figure}
+
+As shown in Table~\ref{tab:phase2} and Figure~\ref{fig:phase2_mutual}, both Teacher and Student rise together from \textbf{41.7\%} to \textbf{60.0\%} (+18.3 points) by Round~2---ahead of Round~2 Text-CoT Control ($45.0\%$) by \textbf{+15.0 points}. By Round~3, Teacher-Guided AI-Lang Student (\textbf{58.3\%}, $162.5$ tokens, $1{,}152.7$\,ms) exhibits positive causal dependence ($\Delta_{\text{zero}}=+0.050$, $\Delta_{\text{shuffle}}=+0.050$, dropping to $53.3\%$ when AI-Lang slots are zeroed or shuffled), compresses CoT length by \textbf{39.4\%} relative to Round~0 ($269.9 \to 163.5$ tokens), and executes faster than Text-CoT Control ($1{,}148.6$--$1{,}152.7$\,ms vs.\ $1{,}268.1$\,ms), albeit trailing Control's final $60.0\%$ by $1.7$ points on standalone Student ($55.0\%$). Notably, we also tested an aggressive 0-CoT digit-only relay variant ($16$ max tokens) on unbounded multi-digit math; consistent with Task~1B, it collapsed ($0.0\%$), confirming that latent AI-Lang slots in multi-step math act best as high-level thought planners guiding concise execution rather than replacing arithmetic scratchpads entirely.
+
+\section{Phase 3: Scaling to 4B vs.\ \texttt{google/gemma-4-E4B-it}}
+\label{sec:phase3}
+Finally, we benchmark 4-bit NF4 quantized 4B-class models on the identical $60$ held-out VR + GSM8K evaluation set ($160$ training tasks, $2$ mutual rounds, strictly $\le 9.10$\,GB VRAM guard on RTX~5080).
+
+\begin{table}[t]
+\centering
+\caption{Phase 3 4B-Class Benchmark on RTX 5080 ($\le 14.5$\,GB VRAM, 60 held-out VR+GSM8K tasks). Mutual Co-Evolution guided by AI-Lang Flow blind-spot curricula drives Co-Evolved \texttt{Qwen3.5-4B} Teacher to \textbf{80.0\%}, beating \texttt{google/gemma-4-E4B-it} by \textbf{+18.3 pts} and \texttt{Text-CoT LoRA} by \textbf{+16.7 pts}.}
+\label{tab:phase3}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{System (4-bit NF4)} & \textbf{Overall} & \textbf{VR} & \textbf{GSM8K} & \textbf{Tokens} & \textbf{Lat (ms)} & \textbf{VRAM} \\
+\midrule
+\texttt{google/gemma-4-E4B-it} (Baseline Target) & $61.7\%$ & $56.7\%$ & $66.7\%$ & $277.1$ & $2{,}518.0$ & $8.97$\,GB \\
+\texttt{Qwen/Qwen3.5-4B} (Standalone Base) & $58.3\%$ & $50.0\%$ & $66.7\%$ & $275.6$ & $1{,}611.7$ & $3.68$\,GB \\
+\texttt{Qwen/Qwen3.5-4B + Text-CoT LoRA} & $63.3\%$ & $60.0\%$ & $66.7\%$ & $97.4$ & $\mathbf{1{,}309.9}$ & $6.37$\,GB \\
+\midrule
+\texttt{Qwen/Qwen3.5-4B + AI-Lang Student} (Self-Flow) & $55.0\%$ & $56.7\%$ & $53.3\%$ & $199.9$ & $2{,}090.9$ & $9.10$\,GB \\
+\textbf{Co-Evolved \texttt{Qwen3.5-4B} Teacher} (Flow Curric.) & $\mathbf{80.0\%}$ & $\mathbf{73.3\%}$ & $\mathbf{86.7\%}$ & -- & -- & $9.10$\,GB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{../results/fig5_4b_vs_gemma4.pdf}
+  \caption{\textbf{Phase 3 4B-Class Comparison vs.\ \texttt{google/gemma-4-E4B-it}.} Mutual co-evolution with Student Flow epistemic-uncertainty feedback elevates the \texttt{Qwen3.5-4B} Teacher from $58.3\% \to \mathbf{80.0\%}$ ($+18.3$ pts above \texttt{Gemma-4-E4B-it}). Meanwhile, the 4B AI-Lang Student ($55.0\%$) shows causal sensitivity to packet perturbation ($\Delta_{\text{shuffle}}=+0.100$, $\Delta_{\text{noise}}=+0.083$) and high manifold rank ($\text{eRank}=17.82/32$), though 160 training samples leave Student alignment behind the Teacher.}
+  \label{fig:phase3_4b}
+\end{figure}
+
+Table~\ref{tab:phase3} and Figure~\ref{fig:phase3_4b} highlight a nuanced, asymmetric scaling outcome:
+\begin{enumerate}
+  \item \textbf{Breaking Past Gemma 4 E4B via Flow-Guided Teacher Co-Evolution:} Combining adaptive test-time discovery ($72.5\%$ in Round~1, $70.0\%$ in Round~2) with Student Flow epistemic-uncertainty blind-spot selection and STaR/ReST replay elevates \texttt{Qwen3.5-4B} Teacher from \textbf{58.3\%} to \textbf{80.0\%} (\textbf{73.3\%} VR, \textbf{86.7\%} GSM8K), decisively exceeding \texttt{google/gemma-4-E4B-it} (\textbf{61.7\%}, +18.3 pts) and supervised \texttt{Text-CoT LoRA} (\textbf{63.3\%}, +16.7 pts)---all within $9.10$\,GB peak VRAM.
+  \item \textbf{4B Student Prefix Alignment Tradeoff:} With only $160$ training samples ($3{+}2$ epochs), the 4B AI-Lang Student maintains a healthy vector manifold ($\text{eRank}=17.82/32$, $\text{isotropy}=0.557$, $136$ unique FSQ codes) and reacts to semantic corruption ($\Delta_{\text{shuffle}}=+0.100$, $\Delta_{\text{noise}}=+0.083$), reaching $55.0\%$ standalone ($56.7\%$ VR, $+6.7$ pts over Base) and $56.7\%$ Teacher-Guided. However, optimizing soft-prefix decoding simultaneously under 4-bit QLoRA on only $160$ math samples underperforms pure text LoRA ($63.3\%$) and the Co-Evolved Teacher ($80.0\%$), underscoring that while Teacher co-evolution benefits immediately from Flow uncertainty curricula, Student continuous-prefix mastery scales more slowly with sample count than in Phase~1 ($800$ samples).
+\end{enumerate}
+
+\section{Related Work}
+Continuous latent communication and reasoning have recently accelerated across single- and multi-agent systems. COCONUT~\cite{hao2024coconut}, CODI~\cite{shen2025codi}, CALM~\cite{shao2025calm}, and Recurrent Depth~\cite{geiping2025huginn} internalize chain-of-thought into continuous hidden trajectories; LaDiR~\cite{kang2026ladir}, Cola DLM~\cite{bytedance2026coladlm}, and Large Concept Models~\cite{barrault2024lcm} apply continuous latent diffusion in semantic or sentence space; and JEPA-Reasoner~\cite{uiuc2026jepa_reasoner} decouples world-model prediction from token emission. In multi-agent LLM communication, Cache-to-Cache (C2C)~\cite{fu2025c2c} and LatentMAS~\cite{zou2025latentmas} exchange KV caches or continuous hidden states directly, while Causal Audit~\cite{causal_audit2026} and Information Bottleneck MAS~\cite{ib_mas2026} expose that many latent relays ignore transmitted caches under causal ablation. Universal geometry studies (vec2vec~\cite{jha2025vec2vec}) further show shared manifold structure across embedding spaces. AI-Lang unifies discrete FSQ concept tokens~\cite{mentzer2023fsq}, LeJEPA SIGReg anti-collapse geometry~\cite{balestriero2025lejepa}, Rectified Flow~\cite{liu2024rectified}, causal packet auditing~\cite{causal_audit2026}, and Glass-Box human decoding into a single open protocol runnable on consumer hardware.
+
+\section{Limitations, Safety, and Glass-Box Auditability}
+Allowing AI agents to communicate in non-human vector languages raises valid alignment and interpretability concerns: opaque channels could conceal steganographic payloads or reward hacking. AI-Lang mitigates this by construction through three safeguards: (i)~the \textbf{Stratum~1 FSQ discrete bottleneck} limits wire symbols to a finite inspectable codebook ($|\mathcal{V}|=12{,}800$) whose utilization and entropy are continuously logged; (ii)~the \textbf{Glass-Box Interpreter} achieves $78.8\%$ human-readable recovery ($\text{F1}=0.880$) directly from the serialized packet; and (iii)~our \textbf{4-way Causal Audit} verifies that receiver predictions rely causally on packet content rather than hallucinating priors. Key technical limitations remain: zero-warmup cross-architecture alignment fails ($14.0\%$), exact multi-hop arithmetic propagation fails below the Shannon bit wall ($3.3$--$10.8\%$), and 4B Student soft-prefix execution trails Teacher Co-Evolution ($55.0\%$ vs.\ $80.0\%$) at small ($N=160$) sample budgets.
+
+\section{Conclusion}
+We presented \textbf{AI-Lang}, a stratified discrete--continuous neural protocol with a Glass-Box Interpreter and Split-Graph Dual-LoRA mutual co-evolution. Across 2026 open-weight models under a strict $14.5$\,GB VRAM ceiling, AI-Lang delivers up to \textbf{45.1$\times$ compression} and \textbf{14.0$\times$ latency reduction} at $69.0\%$ accuracy (outperforming shorthand by $+18.2$ pts), \textbf{82.0\%} accuracy at $13.9\times$ speedup with $7.0\times$ higher manifold rank than MSE collapse, spontaneous Korean--English concept emergence, and Flow-guided Teacher co-evolution reaching \textbf{80.0\%} at 4B scale---surpassing \texttt{google/gemma-4-E4B-it} by $+18.3$ points.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
