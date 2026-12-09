@@ -1,0 +1,36 @@
+{
+  "zero_contamination": true,
+  "test_overlaps": 0,
+  "val_test_overlaps": 0,
+  "svamp_vs_val_overlaps": 0,
+  "zebralogic_overlaps": 0,
+  "pool_a_vs_pool_b_overlaps": 0,
+  "strict_isolation_cross_model_outputs": 0,
+  "files": {
+    "pool_b_hsrm.jsonl": {
+      "rows": 600,
+      "eval_overlaps": 0,
+      "zebralogic_overlaps": 0
+    },
+    "pool_a_plus_prompts.jsonl": {
+      "rows": 4080,
+      "eval_overlaps": 0,
+      "zebralogic_overlaps": 0
+    },
+    "pool_hard_reserve.jsonl": {
+      "rows": 1800,
+      "eval_overlaps": 0,
+      "zebralogic_overlaps": 0
+    },
+    "val_task1b_relay_30.jsonl": {
+      "rows": 30,
+      "eval_overlaps": 0,
+      "zebralogic_overlaps": 0
+    },
+    "qwen_release_train.jsonl": {
+      "rows": 3738,
+      "eval_overlaps": 0,
+      "zebralogic_overlaps": 0
+    }
+  }
+}

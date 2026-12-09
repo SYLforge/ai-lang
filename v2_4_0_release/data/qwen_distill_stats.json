@@ -1,0 +1,30 @@
+{
+  "pool_a_plus_solve_total": 3840,
+  "pass1_counts": {
+    "gsm8k": 1376,
+    "math_train": 926,
+    "verifiable_reasoning": 181,
+    "task1b_solve": 235
+  },
+  "pass1_totals": {
+    "gsm8k": 1600,
+    "math_train": 1600,
+    "verifiable_reasoning": 400,
+    "task1b_solve": 240
+  },
+  "pass2_hard_targets": 900,
+  "pass2_newly_recovered": 331,
+  "pass2_shortened": 104,
+  "final_verified_by_domain": {
+    "gsm8k": 1514,
+    "math_train": 1119,
+    "verifiable_reasoning": 181,
+    "task1b_solve": 235,
+    "task1b_relay": 239
+  },
+  "replay_rows": 450,
+  "total_sft_rows": 3738,
+  "peak_vram_gb": 7.8418,
+  "zero_contamination": true,
+  "strict_isolation_cross_model_outputs": 0
+}

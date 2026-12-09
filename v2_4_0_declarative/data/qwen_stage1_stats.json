@@ -1,0 +1,30 @@
+{
+  "pass_rates": {
+    "gsm8k": 0.876,
+    "math_train": 0.584,
+    "verifiable_reasoning": 0.565,
+    "task1b_solve": 0.9786,
+    "task1b_relay": 1.0
+  },
+  "pass_counts": {
+    "gsm8k": 438,
+    "math_train": 292,
+    "verifiable_reasoning": 113,
+    "task1b_solve": 137,
+    "task1b_relay": 160
+  },
+  "total_counts": {
+    "gsm8k": 500,
+    "math_train": 500,
+    "verifiable_reasoning": 200,
+    "task1b_solve": 140,
+    "task1b_relay": 160
+  },
+  "sympy_rejected": 37,
+  "avg_raw_tokens": 146.09,
+  "avg_comp_tokens": 115.32,
+  "compression_ratio": 1.267,
+  "peak_vram_gb": 3.0833,
+  "total_sft_rows": 1590,
+  "strict_isolation_gemma_outputs_used": 0
+}

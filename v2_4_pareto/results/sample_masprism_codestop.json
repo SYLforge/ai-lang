@@ -1,0 +1,58 @@
+{
+  "samples": [
+    {
+      "example_id": "gsm8k_test_0616",
+      "domain": "gsm8k",
+      "route": "prefill_fast_accept",
+      "gold": "10",
+      "qwen_ans": "10",
+      "qwen_correct": true,
+      "final_ans": "10",
+      "fixed": false,
+      "min_step_geom_margin": 0.0195,
+      "worst_step_mean_nll": 5.3511,
+      "symptom_step": 0,
+      "root_cause_step": 0,
+      "backtraced": false,
+      "prefix_keep_len": 0,
+      "repair_tokens_codestop_on": 20,
+      "repair_tokens_codestop_off": 20
+    },
+    {
+      "example_id": "gsm8k_test_0945",
+      "domain": "gsm8k",
+      "route": "repair_agree",
+      "gold": "17",
+      "qwen_ans": "17",
+      "qwen_correct": true,
+      "final_ans": "17",
+      "fixed": false,
+      "min_step_geom_margin": 0.0481,
+      "worst_step_mean_nll": 3.1255,
+      "symptom_step": 6,
+      "root_cause_step": 0,
+      "backtraced": true,
+      "prefix_keep_len": 0,
+      "repair_tokens_codestop_on": 230,
+      "repair_tokens_codestop_off": 230
+    },
+    {
+      "example_id": "svamp_ood_046_chal-641",
+      "domain": "svamp_ood",
+      "route": "repair_accept",
+      "gold": "2",
+      "qwen_ans": "0",
+      "qwen_correct": false,
+      "final_ans": "2",
+      "fixed": true,
+      "min_step_geom_margin": 0.4169,
+      "worst_step_mean_nll": 0.9569,
+      "symptom_step": 2,
+      "root_cause_step": 0,
+      "backtraced": true,
+      "prefix_keep_len": 0,
+      "repair_tokens_codestop_on": 41,
+      "repair_tokens_codestop_off": 41
+    }
+  ]
+}

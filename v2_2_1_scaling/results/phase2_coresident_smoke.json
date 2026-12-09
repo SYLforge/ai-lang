@@ -1,0 +1,101 @@
+{
+  "gguf_bonsai_25": "/root/.cache/huggingface/hub/models--prism-ml--Ternary-Bonsai-2.5-27B-GGUF/snapshots/28a7093cc25bc151cc2b284c5570f12ce343fdcf/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+  "vram_limit_gb": 13.5,
+  "bonsai_only_vram": {
+    "used_gb": 7.8955078125,
+    "total_gb": 15.9208984375,
+    "free_gb": 7.7080078125,
+    "processes": [
+      {
+        "pid": 988,
+        "name": "/root/prism_llama_cpp/llama-prism-b12303-ba8becb//llama-server",
+        "vram_gb": null
+      }
+    ]
+  },
+  "gbnf_tests": {
+    "none_strict_gbnf": {
+      "ok": true,
+      "valid_spec_v3": true,
+      "errors": [],
+      "tok_s": 174.01738615496896,
+      "tokens": 135,
+      "wall_ms": 1377.2437360000822,
+      "answer": "22",
+      "sample": "@PROPOSE|MAX=8\n<Z>Calculate total cost by multiplying pen count by unit price, then adding shipping fee.</Z>\n<REG>\nr0|G|SET|pen_count=6|6\nr1|G|SET|unit_price=3|3\nr2|G|SET|shipping=4|4\nr3|G|MUL|pen_cost=pen_count*unit_price|18\nr4|G|ADD|total=pen_cost+shipping|22\n</REG>\n<CHK>PASS|total</CHK>\n<ANS>22</"
+    },
+    "medium_think_gbnf": {
+      "ok": true,
+      "valid_spec_v3": true,
+      "errors": [],
+      "tok_s": 172.88202605707963,
+      "tokens": 231,
+      "wall_ms": 1663.344244999962,
+      "answer": "22",
+      "sample": "@PROPOSE|MAX=8\n<Z>plan</Z>\n<REG>\nr0|G|SET|x=6|6\nr1|G|SET|y=3|3\nr2|G|SET|z=4|4\nr3|G|SET|w=x*y|18\nr4|G|SET|total=w+z|22\n</REG>\n<CHK>PASS|total</CHK>\n<ANS>22</ANS>"
+    },
+    "medium_strict_gbnf": {
+      "ok": true,
+      "valid_spec_v3": false,
+      "errors": [
+        "empty_packet"
+      ],
+      "tok_s": 200.3785723742356,
+      "tokens": 113,
+      "wall_ms": 906.6192029999911,
+      "answer": null,
+      "sample": ""
+    }
+  },
+  "coresident": {
+    "compat_info": {
+      "rope_repaired": 22,
+      "physical_layers": 22,
+      "hidden_size": 3072,
+      "num_loops": 2
+    },
+    "nanbeige_load_ms": 6559.871914999803,
+    "idle_vram_gb": 12.029296875,
+    "peak_coresident_vram_gb": 13.4375,
+    "vram_budget_ok": true,
+    "nanbeige_10_acc": 0.8,
+    "nanbeige_10_avg_toks": 460.8,
+    "nanbeige_10_wall_ms": 121853.17302399995,
+    "bonsai_coresident_ping_tok_s": 188.6208158554095,
+    "oplora_smoke_layers": 6,
+    "oplora_backward_grad_ok": true,
+    "oplora_ortho_audit": {
+      "layers_checked": 6.0,
+      "max_rho_k": 0.0,
+      "mean_rho_k": 0.0,
+      "unprojected_mean_rho_k": 0.0
+    }
+  },
+  "bonsai_val50_comparison": {
+    "bonsai_2_5": {
+      "n": 50,
+      "accuracy": 0.88,
+      "per_domain": {
+        "gsm8k": 1.0,
+        "math500": 0.76
+      },
+      "avg_completion_tokens": 586.4,
+      "avg_decode_tok_s": 203.7772021963189,
+      "avg_wall_ms": 3518.2062379400077,
+      "peak_vram_gb": 13.591796875
+    },
+    "bonsai_2_0": {
+      "n": 50,
+      "accuracy": 0.88,
+      "per_domain": {
+        "gsm8k": 1.0,
+        "math500": 0.76
+      },
+      "avg_completion_tokens": 514.6,
+      "avg_decode_tok_s": 109.96224924195107,
+      "avg_wall_ms": 5196.78277907999,
+      "peak_vram_gb": 12.736328125
+    },
+    "winner": "Ternary-Bonsai-2.5-27B"
+  }
+}

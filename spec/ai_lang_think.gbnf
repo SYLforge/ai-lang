@@ -1,0 +1,30 @@
+# AI-Lang Spec v3 GBNF Grammar with optional <think>...</think> reasoning prefix
+# For reasoning models in llama.cpp when thinking text precedes the Spec v3 packet
+
+root ::= think-prefix? header "\n" z-block "\n" reg-block "\n" chk-block "\n" ans-block "\n"?
+think-prefix ::= "<think>" ([^<] | "<" [^/])* "</think>" "\n"*
+
+header ::= speech-act "|MAX=" budget
+speech-act ::= "@PROPOSE" | "@AUDIT" | "@COMMIT" | ("@REPAIR@" reg-id)
+budget ::= [1-9] [0-9]?
+
+z-block ::= "<Z>" z-text "</Z>"
+z-text ::= [^\n\r<>]{0,256}
+
+reg-block ::= "<REG>\n" reg-line+ "</REG>"
+reg-line ::= reg-id "|" evid-tag "|" op-code "|" arg-list "|" val-atom "\n"
+
+reg-id ::= "r" [0-9] [0-9]?
+evid-tag ::= "G" | "D" | "H"
+op-code ::= "SET" | "ADD" | "SUB" | "MUL" | "DIV" | "POW" | "MOD" | "EQ" | "SOLVE" | "SUM" | "PROD" | "MIN" | "MAX" | "PCT" | "RATIO" | "EXPR" | "STATE"
+
+arg-list ::= arg-tok ("," arg-tok)*
+arg-tok ::= [A-Za-z0-9_.\-+*/^=()\[\]:]{1,64}
+val-atom ::= [A-Za-z0-9_.\-+*/^=()\[\]:]{1,64}
+
+chk-block ::= "<CHK>" chk-status "|" chk-expr "</CHK>"
+chk-status ::= "PASS" | ("FAIL@" reg-id)
+chk-expr ::= [A-Za-z0-9_.\-+*/^=()\[\]:=!<> ]{1,96}
+
+ans-block ::= "<ANS>" ans-text "</ANS>"
+ans-text ::= [A-Za-z0-9_.\-+*/^=()\[\]:, ]{1,64}

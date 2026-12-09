@@ -1,0 +1,161 @@
+{
+  "qwen": {
+    "merge_meta": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "dtype": "bfloat16",
+      "shards": [
+        "model.safetensors-00001-of-00002.safetensors",
+        "model.safetensors-00002-of-00002.safetensors"
+      ],
+      "layers_merged": 128,
+      "ple_modified_count": 0,
+      "max_rho_k": 2.666993040230256e-15,
+      "mean_rho_k": 8.95349321728947e-16,
+      "max_one_sided_orth_leak": 7.823232259161233e-08,
+      "lora_r": 16,
+      "lora_alpha": 32.0
+    },
+    "dtype_mode": "bfloat16",
+    "preflight6": {
+      "correct": 5,
+      "total": 6,
+      "corrupt": 0,
+      "peak_vram_gb": 8.2845
+    },
+    "unmerged_bf16_val": {
+      "per_domain": {
+        "gsm8k": 0.8667,
+        "math500": 0.7,
+        "vr": 0.825,
+        "task1b_solve": 1.0
+      },
+      "val_3dom_acc": 0.79375,
+      "val_4solve_acc": 0.826316,
+      "peak_vram_gb": 8.0079
+    },
+    "merged_bf16_val": {
+      "per_domain": {
+        "gsm8k": 0.8667,
+        "math500": 0.6833,
+        "vr": 0.85,
+        "task1b_solve": 1.0
+      },
+      "val_3dom_acc": 0.79375,
+      "val_4solve_acc": 0.826316,
+      "peak_vram_gb": 7.8497
+    },
+    "val_3dom_drop_pp": 0.0,
+    "parity_ok": true,
+    "general_eval": {
+      "mmlu": {
+        "accuracy": 0.71,
+        "correct": 142,
+        "total": 200,
+        "avg_tokens": 1.05,
+        "wall_clock_ms": 41.73234029502055,
+        "stray_z_token_count": 0,
+        "stray_z_token_rate": 0.0
+      },
+      "arc_challenge": {
+        "accuracy": 0.945,
+        "correct": 189,
+        "total": 200,
+        "avg_tokens": 1.0,
+        "wall_clock_ms": 20.131588335016204,
+        "stray_z_token_count": 0,
+        "stray_z_token_rate": 0.0
+      },
+      "bbh": {
+        "accuracy": 0.6533333333333333,
+        "correct": 98,
+        "total": 150,
+        "avg_tokens": 56.0,
+        "wall_clock_ms": 574.8547105066245,
+        "stray_z_token_count": 0,
+        "stray_z_token_rate": 0.0
+      },
+      "macro_avg_acc": 0.7694444444444444
+    },
+    "base_general_macro": 0.6916666666666668,
+    "general_macro_drop_pp": -7.778,
+    "nonforgetting_ok": true,
+    "vram_ok": true
+  },
+  "gemma_reused_from_v240_final": {
+    "merge_meta": {
+      "model_id": "google/gemma-4-E4B-it",
+      "shards": [
+        "model-00001-of-00009.safetensors",
+        "model-00002-of-00009.safetensors",
+        "model-00003-of-00009.safetensors",
+        "model-00004-of-00009.safetensors",
+        "model-00005-of-00009.safetensors",
+        "model-00006-of-00009.safetensors",
+        "model-00007-of-00009.safetensors",
+        "model-00008-of-00009.safetensors",
+        "model-00009-of-00009.safetensors"
+      ],
+      "total_bytes": 15992314836,
+      "layers_merged": 258,
+      "ple_modified_count": 0,
+      "max_rho_k": 5.9347050176223155e-15,
+      "mean_rho_k": 1.0791707773614492e-15,
+      "max_one_sided_orth_leak": 1.5251488491782512e-07,
+      "lora_r": 16,
+      "lora_alpha": 32.0
+    },
+    "preflight6": {
+      "correct": 4,
+      "total": 6,
+      "corrupt": 0,
+      "peak_vram_gb": 8.6736
+    },
+    "unmerged_val_3dom_acc": 0.79375,
+    "merged_val": {
+      "per_domain": {
+        "gsm8k": 0.85,
+        "math500": 0.7167,
+        "vr": 0.825,
+        "task1b_solve": 1.0
+      },
+      "val_3dom_acc": 0.79375,
+      "val_4solve_acc": 0.826316,
+      "peak_vram_gb": 8.42
+    },
+    "val_3dom_drop_pp": 0.0,
+    "general_eval": {
+      "contamination": {
+        "mmlu_count": 200,
+        "arc_count": 200,
+        "bbh_count": 150,
+        "zero_contamination": true
+      },
+      "mmlu": {
+        "accuracy": 0.705,
+        "correct": 141,
+        "total": 200,
+        "avg_tokens": 1.0,
+        "wall_clock_ms": 29.18665055500469
+      },
+      "arc_challenge": {
+        "accuracy": 0.89,
+        "correct": 178,
+        "total": 200,
+        "avg_tokens": 1.0,
+        "wall_clock_ms": 21.432344119996287
+      },
+      "bbh": {
+        "accuracy": 0.5866666666666667,
+        "correct": 88,
+        "total": 150,
+        "avg_tokens": 47.78,
+        "wall_clock_ms": 963.8455249066676
+      },
+      "macro_avg_acc": 0.7272222222222222
+    },
+    "base_general_macro": 0.7016666666666667,
+    "general_macro_drop_pp": -2.556,
+    "nonforgetting_ok": true,
+    "vram_ok": true
+  }
+}

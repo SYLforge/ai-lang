@@ -1,0 +1,30 @@
+{
+  "example_id": "gsm8k_test_0608",
+  "domain": "gsm8k",
+  "query": "Question: Joe has $50 to buy an outfit for his new field trip. There is a 30% off sale at the clothing store. The shirt he picks out has a price of $25. He also picks out a pair of shorts for $35. Assuming that sales tax is included, how much money will Joe have left after the purchase?\nGive the final numerical answer after '#### '.",
+  "gold": "8",
+  "initial_grid_text": "@GRID2D|R=1|C=3\n<Z>Joe's shirt is 30% off, so it is 25*.3=$7.50 off. The total price of the shirt is 25-7.5=$17.50. T</Z>\nv0(0,0)|D|EXPR|25*.3|7.5\nv1(0,1)|D|EXPR|25-v0|17.5\nv2(0,2)|H|EXPR|50-v1-35|4.5\n<ANS>4.5</ANS>",
+  "initial_syndrome_nonzero": 1,
+  "violated_checks": [
+    {
+      "check_id": 2,
+      "kind": "ALG",
+      "var_indices": [
+        1,
+        2
+      ],
+      "expr": "EXPR:50-v1-35==4.5",
+      "reason": "EXPR_mismatch:-2.50000000000000!=4.50000000000000"
+    }
+  ],
+  "localized_exception_ids": [
+    2
+  ],
+  "masked_prompt_to_gemma": "Problem:\nQuestion: Joe has $50 to buy an outfit for his new field trip. There is a 30% off sale at the clothing store. The shirt he picks out has a price of $25. He also picks out a pair of shorts for $35. Assuming that sales tax is included, how much money will Joe have left after the purchase?\nGive the final numerical answer after '#### '.\n\nMasked Grid:\n@GRID2D|R=1|C=3|REPAIR_MASK=v2\n<Z>Joe's shirt is 30% off, so it is 25*.3=$7.50 off. The total price of the shirt is 25-7.5=$17.50. T</Z>\nv0(0,0)|D|EXPR|25*.3|7.5\nv1(0,1)|D|EXPR|25-v0|17.5\nv2(0,2)|H|EXPR|50-v1-35|[MASK@v2]\nSYNDROME: EXPR:50-v1-35==4.5 (EXPR_mismatch:-2.50000000000000!=4.5000000000000)",
+  "gemma_patch_response": "[PATCH@v2]=4.5\n<ANS>4.5</ANS>",
+  "repaired_grid_text": "@GRID2D|R=1|C=3\n<Z>Joe's shirt is 30% off, so it is 25*.3=$7.50 off. The total price of the shirt is 25-7.5=$17.50. T</Z>\nv0(0,0)|D|EXPR|25*.3|7.5\nv1(0,1)|D|EXPR|25-v0|17.5\nv2(0,2)|D|EXPR|50-v1-35|4.5\n<ANS>4.5</ANS>",
+  "final_ans": "8",
+  "frame_bytes": 137,
+  "xor_delta_bytes": 40,
+  "route": "r2_guided_repair"
+}

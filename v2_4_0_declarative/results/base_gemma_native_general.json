@@ -1,0 +1,30 @@
+{
+  "contamination": {
+    "mmlu_count": 200,
+    "arc_count": 200,
+    "bbh_count": 150,
+    "zero_contamination": true
+  },
+  "mmlu": {
+    "accuracy": 0.68,
+    "correct": 136,
+    "total": 200,
+    "avg_tokens": 1.15,
+    "wall_clock_ms": 43.6370303250078
+  },
+  "arc_challenge": {
+    "accuracy": 0.905,
+    "correct": 181,
+    "total": 200,
+    "avg_tokens": 1.0,
+    "wall_clock_ms": 22.047442494981624
+  },
+  "bbh": {
+    "accuracy": 0.52,
+    "correct": 78,
+    "total": 150,
+    "avg_tokens": 140.22,
+    "wall_clock_ms": 2108.048984679996
+  },
+  "macro_avg_acc": 0.7016666666666667
+}

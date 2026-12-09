@@ -1,0 +1,51 @@
+"""AI-Lang 2.4.0 / 2.3.1 Candidate: PARSE Prefill Verification + MASPrism Backtracing + CoDE-Stop."""
+
+from v2_4_pareto.prefill_verifier import (
+    FULL_ATTN_LAYERS,
+    SYS_PARSE_PREFILL,
+    Gemma4FullAttentionCapture,
+    benchmark_prefill_b1,
+    compute_parse_and_masprism_from_arrays,
+    format_packet_for_prefill,
+    run_gemma_parse_prefill_batch,
+)
+from v2_4_pareto.code_stop import (
+    CoDEStopProcessor,
+    UniversalPolicyParams,
+    benchmark_fused_hsrm_anchor_cublas,
+    build_masprism_repair_prompt,
+    calibrate_v24_pareto_on_val,
+    compute_iso_metrics,
+    compute_v22_sweep_curve,
+    compute_v23_sweep_curve,
+    decode_ar_cublas,
+    determine_version_verdict,
+    encode_ar_cublas,
+    evaluate_v24_policy,
+    hadamard_64_matrix,
+    verify_zero_numeric_examples_v24,
+)
+
+__all__ = [
+    "FULL_ATTN_LAYERS",
+    "SYS_PARSE_PREFILL",
+    "Gemma4FullAttentionCapture",
+    "format_packet_for_prefill",
+    "compute_parse_and_masprism_from_arrays",
+    "run_gemma_parse_prefill_batch",
+    "benchmark_prefill_b1",
+    "hadamard_64_matrix",
+    "encode_ar_cublas",
+    "decode_ar_cublas",
+    "benchmark_fused_hsrm_anchor_cublas",
+    "CoDEStopProcessor",
+    "build_masprism_repair_prompt",
+    "verify_zero_numeric_examples_v24",
+    "UniversalPolicyParams",
+    "evaluate_v24_policy",
+    "calibrate_v24_pareto_on_val",
+    "compute_v22_sweep_curve",
+    "compute_v23_sweep_curve",
+    "compute_iso_metrics",
+    "determine_version_verdict",
+]

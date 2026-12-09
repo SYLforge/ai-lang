@@ -1,0 +1,40 @@
+{
+  "solo_recovery_gate_passed": false,
+  "gate_checks": {
+    "qwen_val_gsm8k_ge_88": false,
+    "qwen_val_math500_ge_62": true,
+    "qwen_zero_forgetting_le_1_5pp": true,
+    "qwen_max_rho_k_le_1e12": true,
+    "gemma_zero_forgetting_le_1_5pp": true,
+    "gemma_max_rho_k_le_1e12": true,
+    "gemma_math500_cutoff_reduced_vs_26pct": true
+  },
+  "qwen_val_solo_acc": {
+    "gsm8k": 0.85,
+    "math500": 0.7333,
+    "vr": 1.0,
+    "task1b_solve": 1.0
+  },
+  "gemma_val_solo_acc": {
+    "gsm8k": 0.8333,
+    "math500": 0.7167,
+    "vr": 0.85,
+    "task1b_solve": 1.0
+  },
+  "gemma_val_math500_cutoffs": "13/60 (21.7%)",
+  "hsrm_metrics": {
+    "pool_b_count": 600,
+    "pool_b_acc": 0.7533,
+    "cv_oof_auroc": 0.907,
+    "val_auroc_overall": 0.8761,
+    "val_auroc_gsm8k": 0.7887,
+    "val_auroc_math500": 0.8324,
+    "val_auroc_vr": 0.5,
+    "val_ece": 0.1329,
+    "cuda_graph_b1_ms": 0.13567434500146192
+  },
+  "peak_vram_gb": {
+    "qwen_rollout": 3.3002,
+    "gemma_val_solo": 8.704748153686523
+  }
+}

@@ -1,0 +1,34 @@
+# AI-Lang Spec v3 GBNF Grammar (+FC/+VC for llama.cpp constrained decoding)
+# Strictly separates free-form <Z> planning from constrained <REG>/<CHK>/<ANS>
+
+root ::= header "\n" z-block "\n" reg-block "\n" chk-block "\n" ans-block "\n"?
+
+header ::= speech-act "|MAX=" budget
+speech-act ::= "@PROPOSE" | "@AUDIT" | "@COMMIT" | ("@REPAIR@" reg-id)
+budget ::= [1-9] [0-9]?
+
+# <Z> planning block is unconstrained printable single-line ASCII (no '<' to avoid premature closing tag)
+z-block ::= "<Z>" z-text "</Z>"
+z-text ::= [^\n\r<>]{0,256}
+
+# <REG> SSA DAG block (+FC/+VC: zero spaces next to '|' or ',')
+reg-block ::= "<REG>\n" reg-line+ "</REG>"
+reg-line ::= reg-id "|" evid-tag "|" op-code "|" arg-list "|" val-atom "\n"
+
+reg-id ::= "r" [0-9] [0-9]?
+evid-tag ::= "G" | "D" | "H"
+op-code ::= "SET" | "ADD" | "SUB" | "MUL" | "DIV" | "POW" | "MOD" | "EQ" | "SOLVE" | "SUM" | "PROD" | "MIN" | "MAX" | "PCT" | "RATIO" | "EXPR" | "STATE"
+
+# Strict argument & value tokens (1-byte ASCII, no '|' or spaces around delimiters)
+arg-list ::= arg-tok ("," arg-tok)*
+arg-tok ::= [A-Za-z0-9_.\-+*/^=()\[\]:]{1,64}
+val-atom ::= [A-Za-z0-9_.\-+*/^=()\[\]:]{1,64}
+
+# <CHK> backward verification parity
+chk-block ::= "<CHK>" chk-status "|" chk-expr "</CHK>"
+chk-status ::= "PASS" | ("FAIL@" reg-id)
+chk-expr ::= [A-Za-z0-9_.\-+*/^=()\[\]:=!<> ]{1,96}
+
+# <ANS> canonical answer
+ans-block ::= "<ANS>" ans-text "</ANS>"
+ans-text ::= [A-Za-z0-9_.\-+*/^=()\[\]:, ]{1,64}

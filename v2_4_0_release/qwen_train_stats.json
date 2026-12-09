@@ -1,0 +1,39 @@
+{
+  "preflight6_base_bf16": {
+    "correct": 5,
+    "total": 6,
+    "corrupt": 0,
+    "peak_vram_gb": 8.2759
+  },
+  "oplora_layers": 128,
+  "oplora_final_audit": {
+    "layers_checked": 128.0,
+    "max_rho_k": 3.1729050184918772e-15,
+    "mean_rho_k": 1.0747854402777136e-15,
+    "unprojected_mean_rho_k": 0.002776150226281206
+  },
+  "drop_len": 6,
+  "replay_kept": 450,
+  "train_stats": {
+    "epochs": 2,
+    "opt_steps": 467,
+    "encoded_samples": 3732,
+    "total_tokens": 1873574,
+    "final_loss_avg48": 0.0794,
+    "train_wall_s": 2977.12,
+    "peak_alloc_gib": 8.6498,
+    "peak_reserved_gb": 10.3641,
+    "peak_vram_gb": 10.3641
+  },
+  "unmerged_bf16_val": {
+    "per_domain": {
+      "gsm8k": 0.8667,
+      "math500": 0.7,
+      "vr": 0.825,
+      "task1b_solve": 1.0
+    },
+    "val_3dom_acc": 0.79375,
+    "val_4solve_acc": 0.826316,
+    "peak_vram_gb": 8.0079
+  }
+}

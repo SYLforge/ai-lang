@@ -1,0 +1,36 @@
+(* AI-Lang Spec v3 Formal EBNF Grammar *)
+(* Separates free-form <Z> planning from +FC/+VC constrained <REG>/<CHK>/<ANS> *)
+
+packet       = header , "\n" , z_block , "\n" , reg_block , "\n" , chk_block , "\n" , ans_block ;
+
+header       = speech_act , "|MAX=" , pos_int ;
+speech_act   = "@PROPOSE" | "@AUDIT" | "@COMMIT" | ( "@REPAIR@" , reg_id ) ;
+
+(* Unconstrained compact single-line latent/planning block *)
+z_block      = "<Z>" , z_chars , "</Z>" ;
+z_chars      = { ? printable ASCII 0x20..0x7E excluding newline and "</Z>" ? } ;
+
+(* +FC/+VC Strictly Constrained SSA Register Block *)
+reg_block    = "<REG>\n" , reg_line , { reg_line } , "</REG>" ;
+reg_line     = reg_id , "|" , evid_tag , "|" , op_code , "|" , arg_list , "|" , val_atom , "\n" ;
+
+reg_id       = "r" , digits ;
+evid_tag     = "G" | "D" | "H" ;
+op_code      = "SET" | "ADD" | "SUB" | "MUL" | "DIV" | "POW" | "MOD"
+             | "EQ" | "SOLVE" | "SUM" | "PROD" | "MIN" | "MAX"
+             | "PCT" | "RATIO" | "EXPR" | "STATE" ;
+
+arg_list     = arg_item , { "," , arg_item } ;
+arg_item     = ? 1-byte printable ASCII token excluding '|', ',', '\n', leading/trailing space ? ;
+val_atom     = ? 1-byte printable ASCII value token excluding '|', '\n', leading/trailing space ? ;
+
+(* +FC/+VC Verification & Answer Blocks *)
+chk_block    = "<CHK>" , chk_status , "|" , chk_expr , "</CHK>" ;
+chk_status   = "PASS" | ( "FAIL@" , reg_id ) ;
+chk_expr     = ? 1-byte printable ASCII expression excluding '|', '\n', "</CHK>" ? ;
+
+ans_block    = "<ANS>" , ans_chars , "</ANS>" ;
+ans_chars    = ? 1-byte printable ASCII answer excluding '\n', "</ANS>" ? ;
+
+pos_int      = [1-9] , [0-9]? ;
+digits       = [0-9]+ ;

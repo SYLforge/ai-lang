@@ -1,0 +1,153 @@
+{
+  "nanbeige_solo_nl": {
+    "gsm8k": {
+      "n": 100,
+      "accuracy": 0.87,
+      "avg_tokens": 798.38,
+      "avg_wall_ms": 11993.583893059986
+    },
+    "math500": {
+      "n": 100,
+      "accuracy": 0.74,
+      "avg_tokens": 1116.48,
+      "avg_wall_ms": 39995.98327484002,
+      "by_level": {
+        "1": {
+          "n": 20,
+          "accuracy": 0.85,
+          "avg_tokens": 622.75,
+          "avg_wall_ms": 10555.242396549966
+        },
+        "2": {
+          "n": 20,
+          "accuracy": 1.0,
+          "avg_tokens": 848.05,
+          "avg_wall_ms": 20162.57689050003
+        },
+        "3": {
+          "n": 20,
+          "accuracy": 0.8,
+          "avg_tokens": 884.65,
+          "avg_wall_ms": 73642.55016454999
+        },
+        "4": {
+          "n": 20,
+          "accuracy": 0.6,
+          "avg_tokens": 1358.65,
+          "avg_wall_ms": 21732.407487850105
+        },
+        "5": {
+          "n": 20,
+          "accuracy": 0.45,
+          "avg_tokens": 1868.3,
+          "avg_wall_ms": 73887.13943474999
+        }
+      }
+    },
+    "v1_p3_mix": {
+      "n": 60,
+      "accuracy": 0.9,
+      "avg_tokens": 915.2833333333333,
+      "avg_wall_ms": 143035.28529405218
+    },
+    "task1b_solve": {
+      "n": 120,
+      "accuracy": 0.775,
+      "avg_tokens": 996.475,
+      "avg_wall_ms": 67767.03706283335
+    },
+    "svamp_ood": {
+      "n": 100,
+      "accuracy": 0.8,
+      "avg_tokens": 524.26,
+      "avg_wall_ms": 8959.894066760135
+    },
+    "macro_math_3dom": 0.8269230769230769
+  },
+  "bonsai_solo_nl_medium": {
+    "model_repo": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+    "gguf_file": "Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf",
+    "use_mtp": true,
+    "gsm8k": {
+      "n": 100,
+      "accuracy": 0.98,
+      "avg_tokens": 332.63,
+      "avg_wall_ms": 2036.1374771500778
+    },
+    "math500": {
+      "n": 100,
+      "accuracy": 0.85,
+      "avg_tokens": 1003.47,
+      "avg_wall_ms": 5629.22809008007,
+      "by_level": {
+        "1": {
+          "n": 20,
+          "accuracy": 0.9,
+          "avg_tokens": 393.8,
+          "avg_wall_ms": 2399.3577774503137
+        },
+        "2": {
+          "n": 20,
+          "accuracy": 1.0,
+          "avg_tokens": 439.4,
+          "avg_wall_ms": 2587.4449016000654
+        },
+        "3": {
+          "n": 20,
+          "accuracy": 0.9,
+          "avg_tokens": 554.35,
+          "avg_wall_ms": 3200.245132549753
+        },
+        "4": {
+          "n": 20,
+          "accuracy": 0.7,
+          "avg_tokens": 1466.65,
+          "avg_wall_ms": 7953.206331649744
+        },
+        "5": {
+          "n": 20,
+          "accuracy": 0.75,
+          "avg_tokens": 2163.15,
+          "avg_wall_ms": 12005.886307150467
+        }
+      }
+    },
+    "v1_p3_mix": {
+      "n": 60,
+      "accuracy": 0.9833333333333333,
+      "avg_tokens": 405.46666666666664,
+      "avg_wall_ms": 2475.3529392665464
+    },
+    "task1b_solve": {
+      "n": 120,
+      "accuracy": 1.0,
+      "avg_tokens": 271.15,
+      "avg_wall_ms": 1729.3723857997975
+    },
+    "svamp_ood": {
+      "n": 100,
+      "accuracy": 0.96,
+      "avg_tokens": 273.56,
+      "avg_wall_ms": 1796.609228419984
+    },
+    "macro_math_3dom": 0.9307692307692308
+  },
+  "bonsai_medium_vs_xhigh_val40": {
+    "medium": {
+      "n": 40,
+      "accuracy": 0.95,
+      "avg_tokens": 667.5,
+      "avg_wall_ms": 4054.339065250042,
+      "length_truncations": 1
+    },
+    "xhigh": {
+      "n": 40,
+      "accuracy": 0.925,
+      "avg_tokens": 520.625,
+      "avg_wall_ms": 3538.724733350409,
+      "length_truncations": 2
+    }
+  },
+  "peak_vram_nanbeige_gb": 7.8037109375,
+  "peak_vram_bonsai_gb": 10.14453125
+}

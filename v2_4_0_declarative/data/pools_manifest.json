@@ -1,0 +1,39 @@
+{
+  "pool_a_count": 1500,
+  "pool_b_hsrm_count": 600,
+  "pool_c_count": 1290,
+  "replay_counts": {
+    "gsm_mc": 150,
+    "arc_train": 150,
+    "vr_qa": 150
+  },
+  "overlap_audit": {
+    "per_file_eval_overlaps": {
+      "pool_a_qwen_prompts.jsonl": 0,
+      "hsrm_holdout_pool.jsonl": 0,
+      "pool_c_gemma_prompts.jsonl": 0,
+      "replay_shared_450.jsonl": 0
+    },
+    "test_overlaps": 0,
+    "val_test_overlaps": 0,
+    "svamp_vs_val_overlaps": 0,
+    "pool_a_vs_hsrm_pool_b_overlaps": 0,
+    "pool_a_vs_gemma_pool_c_overlaps": 0,
+    "pool_b_vs_gemma_pool_c_overlaps": 0,
+    "forbidden_counts": {
+      "frozen_eval_items": 600,
+      "math500_full": 500,
+      "gsm8k_test_full": 1319,
+      "svamp_eval": 100,
+      "general_eval": 550,
+      "disjoint_val": 190,
+      "val_test_overlaps": 0,
+      "svamp_vs_val_overlaps": 0
+    }
+  },
+  "zero_digit_prompts": {
+    "clean": true,
+    "checked_prompts": 5,
+    "violations": []
+  }
+}

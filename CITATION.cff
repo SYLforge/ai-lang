@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "AI-Lang v2.4.0: Machine-Native Declarative Reasoning with BF16 OPLoRA, 0-ms HSRM, and 1-DOF VoI Routing"
+message: "If you use AI-Lang v2.4.0, its BF16 OPLoRA checkpoints, or its verified declarative corpus in your research, please cite it using this metadata."
+type: software
+version: "2.4.0"
+date-released: "2026-12-09"
+license: Apache-2.0
+repository-code: "https://github.com/SYLforge/ai-lang"
+url: "https://github.com/SYLforge/ai-lang"
+authors:
+  - name: "Sang Yun Lee (SYLforge)"
+keywords:
+  - ai-lang
+  - multi-agent-systems
+  - oplora
+  - zero-forgetting
+  - declarative-reasoning
+  - hidden-state-reward-model
+  - qwen3.5
+  - gemma-4

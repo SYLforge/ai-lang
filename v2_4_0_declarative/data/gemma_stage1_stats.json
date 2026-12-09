@@ -1,0 +1,39 @@
+{
+  "pass_rates": {
+    "gsm8k": 0.8548,
+    "math_train": 0.5119,
+    "verifiable_reasoning": 0.7611,
+    "task1b_solve": 0.9417,
+    "task1b_relay": 1.0
+  },
+  "pass_counts": {
+    "gsm8k": 359,
+    "math_train": 215,
+    "verifiable_reasoning": 137,
+    "task1b_solve": 113,
+    "task1b_relay": 150
+  },
+  "total_counts": {
+    "gsm8k": 420,
+    "math_train": 420,
+    "verifiable_reasoning": 180,
+    "task1b_solve": 120,
+    "task1b_relay": 150
+  },
+  "sympy_rejected": 14,
+  "avg_raw_tokens": 163.23,
+  "avg_comp_tokens": 146.83,
+  "compression_ratio": 1.112,
+  "peak_vram_gb": 8.4195,
+  "total_sft_rows": 1618,
+  "skipped_verbose_gemma": 6,
+  "kind_counts": {
+    "decl_solve": 424,
+    "decl_repair_prefix": 394,
+    "decl_relay_recv": 150,
+    "decl_parse_valid": 100,
+    "decl_parse_invalid": 100,
+    "replay": 450
+  },
+  "strict_isolation_qwen_outputs_used": 0
+}

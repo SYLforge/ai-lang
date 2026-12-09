@@ -1,0 +1,17 @@
+{
+  "zero_digit_prompt_audit": {
+    "clean": true,
+    "violations": []
+  },
+  "zero_domain_rules_ast": {
+    "clean": true,
+    "violations": []
+  },
+  "n_preflight": 6,
+  "ai_kernel_exec_ok": 6,
+  "ai_kernel_acc_hits": 5,
+  "gemma_gpu_ple_repairs": 6,
+  "gemma_cutoff_rate": 0.0,
+  "peak_vram_gb": 8.6739,
+  "passed": true
+}

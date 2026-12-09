@@ -1,0 +1,180 @@
+{
+  "model": "google/gemma-4-E4B-it",
+  "stage": "phase2b_gemma_denoiser_oplora",
+  "checkpoint_dir": "/mnt/c/Users/cuchu/Downloads/ai_lang/v2_3_0_alpha/checkpoints/gemma_denoiser_oplora",
+  "oplora_layers": 258,
+  "oplora_final_audit": {
+    "layers_checked": 258.0,
+    "max_rho_k": 6.251029946128903e-15,
+    "mean_rho_k": 1.242430260848614e-15,
+    "unprojected_mean_rho_k": 0.004899016381234446
+  },
+  "train_stats": {
+    "epochs": 2,
+    "opt_steps": 229,
+    "encoded_samples": 1828,
+    "dropped_len": 0,
+    "final_loss_avg40_logged": 0.0329,
+    "train_peak_vram_gb_logged": 8.67
+  },
+  "corpus_audit": {
+    "seed": 20263,
+    "train_eval_overlaps": 0,
+    "val_test_overlaps": 0,
+    "svamp_vs_val_overlaps": 0,
+    "strict_isolation_qwen_outputs_used": 0,
+    "strict_isolation_gemma_outputs_used": 0,
+    "qwen_grid_counts": {
+      "gsm8k": 500,
+      "math": 158,
+      "sym_math": 160,
+      "vr": 240,
+      "task1b_solve": 140,
+      "task1b_relay": 200
+    },
+    "qwen_total": 1398,
+    "gemma_denoise_counts": {
+      "clean_confirm": 180,
+      "corrupt_2node": 165,
+      "corrupt_1node": 853,
+      "relay_recv": 180
+    },
+    "gemma_domain_counts": {
+      "gsm8k": 500,
+      "math": 158,
+      "sym_math": 160,
+      "vr": 240,
+      "task1b_solve": 140,
+      "task1b_relay": 180
+    },
+    "gemma_total": 1378,
+    "replay_counts": {
+      "gsm_mc": 150,
+      "arc_train": 150,
+      "vr_qa": 150
+    },
+    "replay_total": 450,
+    "forbidden_counts": {
+      "frozen_eval_items": 600,
+      "math500_full": 500,
+      "gsm8k_test_full": 1319,
+      "svamp_eval": 100,
+      "general_eval": 550,
+      "disjoint_val": 190,
+      "val_test_overlaps": 0,
+      "svamp_vs_val_overlaps": 0
+    }
+  },
+  "general_eval": {
+    "mmlu": {
+      "accuracy": 0.68,
+      "correct": 136,
+      "total": 200,
+      "avg_tokens": 1.13,
+      "wall_clock_ms": 61.3947863400017,
+      "stray_z_token_count": 0,
+      "stray_z_token_rate": 0.0
+    },
+    "arc_challenge": {
+      "accuracy": 0.89,
+      "correct": 178,
+      "total": 200,
+      "avg_tokens": 1.0,
+      "wall_clock_ms": 32.23822152000139,
+      "stray_z_token_count": 0,
+      "stray_z_token_rate": 0.0
+    },
+    "bbh": {
+      "accuracy": 0.58,
+      "correct": 87,
+      "total": 150,
+      "avg_tokens": 8.7,
+      "wall_clock_ms": 296.2724457800111,
+      "stray_z_token_count": 0,
+      "stray_z_token_rate": 0.0
+    },
+    "macro_avg_acc": 0.7166666666666667
+  },
+  "base_general_eval": {
+    "mmlu": {
+      "accuracy": 0.32,
+      "correct": 64,
+      "total": 200,
+      "avg_tokens": 11.885,
+      "wall_clock_ms": 141.71063769500051,
+      "stray_z_token_count": 0,
+      "stray_z_token_rate": 0.0
+    },
+    "arc_challenge": {
+      "accuracy": 0.525,
+      "correct": 105,
+      "total": 200,
+      "avg_tokens": 9.475,
+      "wall_clock_ms": 133.87972800498574,
+      "stray_z_token_count": 0,
+      "stray_z_token_rate": 0.0
+    },
+    "bbh": {
+      "accuracy": 0.3333333333333333,
+      "correct": 50,
+      "total": 150,
+      "avg_tokens": 201.86,
+      "wall_clock_ms": 2049.297790033331,
+      "stray_z_token_count": 0,
+      "stray_z_token_rate": 0.0
+    },
+    "macro_avg_acc": 0.3927777777777777
+  },
+  "base_ref": {
+    "mmlu": 0.32,
+    "arc_challenge": 0.525,
+    "bbh": 0.3333333333333333
+  },
+  "deltas_vs_base": {
+    "mmlu": 0.36000000000000004,
+    "arc_challenge": 0.365,
+    "bbh": 0.24666666666666665
+  },
+  "suite_contam": {
+    "mmlu_count": 200,
+    "arc_count": 200,
+    "bbh_count": 150,
+    "train_overlap_count": 0,
+    "zero_contamination": true
+  },
+  "peak_vram_gb": 8.67,
+  "native_template_nonforgetting": {
+    "base": {
+      "mmlu": {
+        "correct": 132,
+        "total": 200,
+        "accuracy": 0.66,
+        "stray_z": 0
+      },
+      "arc_challenge": {
+        "correct": 177,
+        "total": 200,
+        "accuracy": 0.885,
+        "stray_z": 0
+      }
+    },
+    "oplora": {
+      "mmlu": {
+        "correct": 142,
+        "total": 200,
+        "accuracy": 0.71,
+        "stray_z": 0
+      },
+      "arc_challenge": {
+        "correct": 179,
+        "total": 200,
+        "accuracy": 0.895,
+        "stray_z": 0
+      }
+    },
+    "deltas": {
+      "mmlu": 0.04999999999999993,
+      "arc_challenge": 0.010000000000000009
+    }
+  }
+}

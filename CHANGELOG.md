@@ -4,6 +4,25 @@ All notable releases and verified milestones of **AI-Lang** are documented in th
 
 ---
 
+## [2.4.0] - 2026-12-09
+
+### Added & Achieved (6/6 Strict Promotion Gates PASS)
+- **Zero-Loss Vision-Pruned `BF16` Qwen OPLoRA (`v2_4_0_release/train_and_merge_qwen_bf16.py`):** Prunes unused vision/audio towers so `Qwen/Qwen3.5-4B` trains (`10.3641 GB <= 13.5 GB`) and merges (`7.8497 GB <= 10.0 GB`) in native `bfloat16`, removing QLoRA-to-NF4 re-quantization drift (`val_3dom_drop_pp = 0.0%p`, `128` layers, `max_rho_k = 2.667e-15 <= 1e-12`, `MMLU/ARC-C/BBH` macro `+7.78%p` vs Base). Reuses strictly isolated `google/gemma-4-E4B-it` GPU-PLE merge (`258` layers, `ple_modified_count = 0`, `max_rho_k = 5.935e-15`, `0.000%p` Val merge drop, `+2.56%p` general macro).
+- **`Pool A+` Hard-Example `K=3` Verified Self-Distillation (`v2_4_0_release/build_corpus_release.py`):** Generated `3,738` clean SFT rows (`+331` newly recovered + `104` shortened via `K=3` sampling; `0` eval/Val/SVAMP/ZebraLogic overlaps; `0` cross-model outputs).
+- **1-DOF 2-Stage `VoI-per-ms` Router + Certified-Kernel Priority (`v2_4_0_release/voi_router.py`):** Single calibrated parameter `lambda_cost = 0.07452` locked via 5-Fold OOF on `Disjoint Val (N=190)` (`sha256: d61cc86b...`, `Val OOF 87.50% @ 2.37x`), paired with `0-ms HSRM` (`cv_oof_auroc = 0.9006`, CUDA Graph `0.1339 ms`), `PARSE` prefill (`89.84 ms` `B=1`), and deterministic `BF16 AI-Kernel`.
+- **30-Second Quickstart & Packaging (`pyproject.toml`, `quickstart.py`, `ai-lang-demo`):** Added `pip install -e .` packaging with CLI `ai-lang-demo --mode pure|kernel --compare-nl`, `CITATION.cff`, `RELEASE_NOTES_v2.4.0.md`, `docs/V2_4_0_TECHNICAL_REPORT.md`, and `scripts/publish_hf.py`.
+
+### Verified Benchmarks (`v2_4_0_release/v2_4_0_release_eval.json`)
+- **`AI-Lang 2.4.0 +Kernel` (Promoted `v2.4.0`):** Beats `TextMAS NL` (`83.85%` 3-Dom / `84.40%` 5-Dom) in **both** accuracy and speed: **`85.77%`** 3-Dom Math (`+1.92%p`, `MATH-500 78.0%`) at **`2.51x`** (`1.95x` Wall), **`92.40%`** 5-Dom Overall (**`+8.00%p`**, McNemar **`p = 1e-6`**, `Task1B-Relay 100.0%` @ `44.3 B`) at **`3.60x`** (`2.42x` Wall), **`90.00%`** `SVAMP OOD (N=100)` (`3.27x`), `Val->Test` gap **`1.73%p <= 3.0%p`**, Peak VRAM **`8.4432 GB`**.
+- **`AI-Lang 2.4.0 Pure` (Language-Only Track):** **`84.62%`** 3-Dom Math (`3.38x` / Wall `2.71x`), **`91.80%`** 5-Dom (`4.23x` / Wall `3.22x`, `+7.40%p`, `p = 9e-6`), **`90.00%`** `SVAMP OOD` (`4.56x`), and **`38.75%`** (`+6.25%p` vs `TextMAS NL 32.50%`) on virgin `WildEval/ZebraLogic (N=80)`.
+- **Bidirectional `Task1B-Relay` Role-Swap (`N=120`):** Zero-shot `Gemma -> Qwen BF16` reaches **`91.67%` (110/120)** at `491.85 ms` (`2.18x` vs TextMAS, `44.1 B` wire).
+
+### Known Limitations
+- On non-algebraic `WildEval/ZebraLogic (N=80)`, invoking Python synthesis in `+Kernel` dropped accuracy to **`26.25%`** (`0.46x` wall) vs **`38.75%`** in `Pure` mode (`0.85x` wall).
+- `TextMAS NL` still leads single-domain `GSM8K` (`93.0%` vs `89.0% +Kernel` / `90.0% Pure`) and `SVAMP OOD` (`93.0%` vs `90.0%`), though at `3.27x–5.15x` slower execution.
+
+---
+
 ## [2.2.0] - 2026-12-06
 
 ### Added

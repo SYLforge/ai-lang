@@ -29,3 +29,22 @@ v2_2_ecc_hsrm/checkpoints/
 v2_2_ecc_hsrm/cache/
 release/hf_v2_2_*/
 results/v2_1_interagent/EXPERIMENT_LOG.md
+
+# Secrets & local environment
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+
+# Large weights, checkpoints, merged models, caches & HF staging
+*.pth
+*.ckpt
+*.onnx
+release_hf/
+**/checkpoints/
+**/merged_models/
+**/cache/
+v2_4_0_declarative/data/*.jsonl
+v2_4_0_final/data/*.jsonl
+v2_4_0_release/data/*.jsonl

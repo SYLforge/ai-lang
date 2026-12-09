@@ -1,0 +1,79 @@
+{
+  "audit": {
+    "seed": 314159,
+    "val_seed": 20261,
+    "svamp_seed": 42,
+    "counts": {
+      "gsm8k_train": 500,
+      "math_train": 500,
+      "vr_train": 200,
+      "total_train": 1200
+    },
+    "forbidden_counts": {
+      "frozen_eval_items": 600,
+      "math500_full": 500,
+      "gsm8k_test_full": 1319,
+      "svamp_eval": 100,
+      "general_eval": 550,
+      "disjoint_val": 190,
+      "val_test_overlaps": 0,
+      "svamp_vs_val_overlaps": 0
+    },
+    "train_eval_overlaps": 0,
+    "val_test_overlaps": 0,
+    "svamp_vs_val_overlaps": 0,
+    "zero_leakage_verified": true
+  },
+  "val_spec_v3_accuracy": {
+    "gsm8k": 0.5666666666666667,
+    "math500": 0.4,
+    "vr": 0.375,
+    "task1b_solve": 0.9333333333333333
+  },
+  "ablation_modes": {
+    "scalar_only": {
+      "param_count": 177866,
+      "proj_dim": 16,
+      "cv_oof_auroc": 0.8924345694008615,
+      "cv_gsm_oof_auroc": 0.8439943327911004,
+      "val_auroc_overall": 0.9192346200912226,
+      "val_auroc_gsm8k": 0.9264705882352942,
+      "val_auroc_math500": 0.7974537037037037,
+      "val_auroc_vr": 0.9706666666666667,
+      "val_ece": 0.05381036413735466
+    },
+    "hidden_only": {
+      "param_count": 212785,
+      "proj_dim": 16,
+      "cv_oof_auroc": 0.8723330071644678,
+      "cv_gsm_oof_auroc": 0.8028021199559217,
+      "val_auroc_overall": 0.8780732005784848,
+      "val_auroc_gsm8k": 0.918552036199095,
+      "val_auroc_math500": 0.8564814814814815,
+      "val_auroc_vr": 0.9386666666666666,
+      "val_ece": 0.09492115586211808
+    },
+    "full": {
+      "param_count": 215882,
+      "proj_dim": 16,
+      "cv_oof_auroc": 0.884437808595112,
+      "cv_gsm_oof_auroc": 0.8235294117647058,
+      "val_auroc_overall": 0.9086661475136277,
+      "val_auroc_gsm8k": 0.9400452488687783,
+      "val_auroc_math500": 0.8483796296296297,
+      "val_auroc_vr": 0.984,
+      "val_ece": 0.07906095033388974
+    }
+  },
+  "raw_mean_ans_logprob_val_gsm8k_auroc": 0.8269230769230769,
+  "deployed_probe": {
+    "checkpoint": "v2_2_1_scaling/checkpoints/nanbeige_hsrm_probe.pt",
+    "param_count": 215882,
+    "ensemble_total_params": 1079410,
+    "infer_ms_per_sample": 0.1356083149994447,
+    "infer_ms_batch8_per_sample": 0.032983658749685674,
+    "val_gsm8k_auroc": 0.9400452488687783,
+    "val_overall_auroc": 0.9086661475136277
+  },
+  "peak_vram_gb": 15.384765625
+}

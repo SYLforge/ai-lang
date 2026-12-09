@@ -1,0 +1,19 @@
+{
+  "stage": "phase2c_grid2d_hsrm",
+  "checkpoint_path": "/mnt/c/Users/cuchu/Downloads/ai_lang/v2_3_0_alpha/checkpoints/hsrm_grid2d_v23.pt",
+  "param_count": 348026,
+  "train_n": 450,
+  "val_n": 190,
+  "train_eval_overlaps": 0,
+  "val_parse_rate": 1.0,
+  "val_zero_syndrome_rate": 0.7210526315789474,
+  "val_qwen_acc": 0.5473684210526316,
+  "cv_oof_auroc": 0.882805014372405,
+  "val_auroc_overall": 0.8875223613595706,
+  "val_auroc_gsm8k": 0.8365714285714285,
+  "val_auroc_math500": 0.8145933014354066,
+  "val_auroc_vr": 0.9318181818181818,
+  "val_ece": 0.08562312984152845,
+  "latency_ms": 0.12826820999976007,
+  "peak_vram_gb": 4.219861030578613
+}

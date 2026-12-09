@@ -1,0 +1,71 @@
+{
+  "samples": [
+    {
+      "example_id": "gsm8k_test_1214",
+      "domain": "gsm8k",
+      "route": "fast_chisel1",
+      "gold": "5",
+      "qwen_chisel1_ans": "5",
+      "chisel2_ortho_ans": "",
+      "chisel3_ortho_ans": "",
+      "final_ans": "5",
+      "correct": true,
+      "fixed": false,
+      "mean_d_perp": 0.0,
+      "winning_cluster": [
+        1
+      ]
+    },
+    {
+      "example_id": "gsm8k_test_0772",
+      "domain": "gsm8k",
+      "route": "agree_c1_c2",
+      "gold": "50",
+      "qwen_chisel1_ans": "50",
+      "chisel2_ortho_ans": "50",
+      "chisel3_ortho_ans": "",
+      "final_ans": "50",
+      "correct": true,
+      "fixed": false,
+      "mean_d_perp": 0.8684,
+      "winning_cluster": [
+        1,
+        2
+      ]
+    },
+    {
+      "example_id": "math500_0002_L1",
+      "domain": "math500",
+      "route": "poe_3chisel",
+      "gold": "\\text{east}",
+      "qwen_chisel1_ans": "\\text{south}",
+      "chisel2_ortho_ans": "East",
+      "chisel3_ortho_ans": "east",
+      "final_ans": "east",
+      "correct": true,
+      "fixed": true,
+      "mean_d_perp": 0.7904,
+      "winning_cluster": [
+        2,
+        3
+      ]
+    },
+    {
+      "example_id": "p3_ev_vr_0005",
+      "domain": "v1_p3_mix",
+      "route": "poe_3chisel",
+      "gold": "11",
+      "qwen_chisel1_ans": "11",
+      "chisel2_ortho_ans": "223",
+      "chisel3_ortho_ans": "11",
+      "final_ans": "11",
+      "correct": true,
+      "fixed": false,
+      "mean_d_perp": 0.9064,
+      "winning_cluster": [
+        1,
+        3
+      ]
+    }
+  ]
+}

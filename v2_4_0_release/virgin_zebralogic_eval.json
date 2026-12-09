@@ -1,0 +1,53 @@
+{
+  "benchmark": "WildEval/ZebraLogic (mc_mode, N=80 virgin 1-shot, seed=20264)",
+  "zero_tuning_on_zebralogic": true,
+  "peak_vram_gb": 8.4432,
+  "textmas_nl": {
+    "n": 80,
+    "acc": 0.325,
+    "avg_e2e_ms": 5268.26,
+    "total_wall_ms": 421461.1,
+    "avg_wire_bytes": 1554.0,
+    "peak_vram_gb": 8.4352
+  },
+  "ai_lang_pure": {
+    "acc": 0.3875,
+    "correct": 31,
+    "n": 80,
+    "avg_e2e_ms": 6206.6,
+    "total_wall_ms": 496528.11,
+    "total_wall_ratio_vs_textmas": 0.8488,
+    "vs_textmas_stats": {
+      "diff_pp": 6.25,
+      "ci95_pp": [
+        0.0,
+        13.75
+      ],
+      "mcnemar": {
+        "n01": 7,
+        "n10": 2,
+        "p_value": 0.179688
+      }
+    }
+  },
+  "ai_lang_kernel": {
+    "acc": 0.2625,
+    "correct": 21,
+    "n": 80,
+    "avg_e2e_ms": 11513.28,
+    "total_wall_ms": 921062.36,
+    "total_wall_ratio_vs_textmas": 0.4576,
+    "vs_textmas_stats": {
+      "diff_pp": -6.25,
+      "ci95_pp": [
+        -15.0,
+        1.25
+      ],
+      "mcnemar": {
+        "n01": 3,
+        "n10": 8,
+        "p_value": 0.226562
+      }
+    }
+  }
+}

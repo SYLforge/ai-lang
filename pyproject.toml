@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-lang"
-version = "0.1.0"
-description = "Stratified Quantized-Continuous Native Protocol for Inter-AI Communication & Mutual Evolution"
+version = "2.4.0"
+description = "AI-Lang v2.4.0: Machine-native declarative reasoning protocol with BF16 OPLoRA, 0-ms HSRM, and 1-DOF VoI routing"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "Apache-2.0"}
@@ -16,6 +16,8 @@ dependencies = [
     "peft>=0.14",
     "bitsandbytes>=0.45",
     "datasets>=3.0",
+    "huggingface_hub>=0.25",
+    "sympy>=1.12",
     "scipy>=1.13",
     "numpy>=1.26",
     "matplotlib>=3.9",
@@ -26,9 +28,35 @@ dependencies = [
     "scikit-learn>=1.5",
 ]
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[project.scripts]
+ai-lang-demo = "quickstart:main"
+
+[tool.setuptools]
+py-modules = ["quickstart"]
+packages = [
+    "ai_lang",
+    "ai_lang.eval",
+    "ai_lang.models",
+    "ai_lang.protocol",
+    "ai_lang.training",
+    "spec",
+    "v2_hangul",
+    "v2_1_interagent",
+    "v2_2_ecc_hsrm",
+    "v2_2_1_scaling",
+    "v2_3_0_alpha",
+    "v2_3_0_beta",
+    "v2_4_pareto",
+    "v2_4_0_tournament",
+    "v2_4_0_declarative",
+    "v2_4_0_final",
+    "v2_4_0_release",
+]
+
+[tool.setuptools.package-dir]
+"" = "."
+"ai_lang" = "src/ai_lang"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = [".", "src"]

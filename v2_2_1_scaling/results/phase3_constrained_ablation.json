@@ -1,0 +1,47 @@
+{
+  "val_total": 190,
+  "nanbeige_unconstrained": {
+    "n": 190,
+    "accuracy": 0.5210526315789473,
+    "spec_v3_valid_rate": 0.6894736842105263,
+    "broken_rate": 0.31052631578947365,
+    "sympy_d_valid_rate": 0.8827893175074184,
+    "avg_tokens": 150.07368421052632,
+    "avg_wall_ms": 3771.580670500005
+  },
+  "nanbeige_constrained_fcvc": {
+    "n": 190,
+    "accuracy": 0.5210526315789473,
+    "spec_v3_valid_rate": 0.6894736842105263,
+    "broken_rate": 0.31052631578947365,
+    "sympy_d_valid_rate": 0.8827893175074184,
+    "avg_tokens": 150.07368421052632,
+    "avg_wall_ms": 3843.6403963368607
+  },
+  "nanbeige_broken_rate_reduction_pp": 0.0,
+  "nanbeige_acc_delta_pp": 0.0,
+  "bonsai_unconstrained": {
+    "n": 45,
+    "accuracy": 0.4666666666666667,
+    "spec_v3_valid_rate": 0.4222222222222222,
+    "broken_rate": 0.5777777777777777,
+    "sympy_d_valid_rate": 0.8666666666666667,
+    "avg_tokens": 1278.3555555555556,
+    "avg_decode_tok_s": 185.18666904786522,
+    "avg_wall_ms": 7523.31075697778
+  },
+  "bonsai_constrained_fcvc": {
+    "n": 45,
+    "accuracy": 0.7111111111111111,
+    "spec_v3_valid_rate": 0.5555555555555556,
+    "broken_rate": 0.4444444444444444,
+    "sympy_d_valid_rate": 0.7448275862068966,
+    "avg_tokens": 831.1777777777778,
+    "avg_decode_tok_s": 185.6827187841923,
+    "avg_wall_ms": 5016.985752822224
+  },
+  "bonsai_broken_rate_reduction_pp": 13.33333333333333,
+  "bonsai_acc_delta_pp": 24.444444444444446,
+  "peak_vram_nanbeige_gb": 9.486328125,
+  "peak_vram_bonsai_gb": 9.552734375
+}

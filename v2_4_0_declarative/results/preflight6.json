@@ -1,0 +1,123 @@
+{
+  "expandable_segments_present": false,
+  "models": {
+    "qwen": {
+      "correct": 5,
+      "total": 6,
+      "corrupt": 0,
+      "cutoffs": 0,
+      "cutoff_rate": 0.0,
+      "peak_vram_gb": 3.5198,
+      "pass": true,
+      "samples": [
+        {
+          "id": "val_gsm_0532",
+          "tokens": 227,
+          "pred": "25",
+          "gold": "25",
+          "ok": true,
+          "snippet": "Step 1: Calculate Jame's current age.\nJame's age in 5 years = 27.\nJame's current age = 27 - 5 = 22.\n\nStep 2: Calculate Jame's age in 8 years"
+        },
+        {
+          "id": "val_gsm_0905",
+          "tokens": 148,
+          "pred": "5",
+          "gold": "5",
+          "ok": true,
+          "snippet": "Step 1: Calculate total sleep time per day.\nsleep = 10 hours\n\nStep 2: Calculate work time (2 hours less than sleep).\nwork = sleep - 2 = 10 -"
+        },
+        {
+          "id": "val_m500_0127_L3",
+          "tokens": 165,
+          "pred": "4210_5",
+          "gold": "4210_{5}",
+          "ok": false,
+          "snippet": "To express $555_{10}$ in base $5$, we perform repeated division by $5$ and record the remainders:\n\n1. $555 \\div 5 = 111$ with remainder $0$."
+        },
+        {
+          "id": "val_m500_0310_L2",
+          "tokens": 196,
+          "pred": "49",
+          "gold": "49",
+          "ok": true,
+          "snippet": "Step 1: Identify the values for $m, n, p, q$ from the fractions $\\frac{7}{30}$ and $\\frac{10}{21}$.\n$m=7, n=30, p=10, q=21$.\n\nStep 2: Apply "
+        },
+        {
+          "id": "v211_val_vr_vr_0000",
+          "tokens": 84,
+          "pred": "120",
+          "gold": "120",
+          "ok": true,
+          "snippet": "s_1 = 2*s_0 + 8 = 2*8 + 8 = 24\ns_2 = 2*s_1 + 8 = 2*24 + 8 = 56\ns_3 = 2*s_2 + 8 = 2*56 + 8 = 120\nAnswer: 120"
+        },
+        {
+          "id": "v211_val_vr_vr_0001",
+          "tokens": 128,
+          "pred": "25",
+          "gold": "25",
+          "ok": true,
+          "snippet": "Step 1: Solve the system of equations for x and y.\nx + y = 10  =>  y = 10 - x\n4x + 3y = 35\nSubstitute y: 4x + 3(10 - x) = 35\n4x + 30 - 3x = "
+        }
+      ]
+    },
+    "gemma": {
+      "correct": 4,
+      "total": 6,
+      "corrupt": 0,
+      "cutoffs": 1,
+      "cutoff_rate": 0.16666666666666666,
+      "peak_vram_gb": 8.674,
+      "pass": true,
+      "samples": [
+        {
+          "id": "val_gsm_0532",
+          "tokens": 165,
+          "pred": "25",
+          "gold": "25",
+          "ok": true,
+          "snippet": "Jame's current age: $J_0 = 27 - 5 = 22$ years\nCousin's age in 8 years: $C_8 = 2 \\times (J_0 + 8) - 5 = 2 \\times (22 + 8) - 5 = 2 \\times 30 -"
+        },
+        {
+          "id": "val_gsm_0905",
+          "tokens": 93,
+          "pred": "15",
+          "gold": "5",
+          "ok": false,
+          "snippet": "TotalDayHours = 24h\nWorkHours = SleepHours - 2h = 10h - 2h = 8h\nDogWalkHours = 1h\nTotalActivityHours = WorkHours + DogWalkHours = 8h + 1h = "
+        },
+        {
+          "id": "val_m500_0127_L3",
+          "tokens": 384,
+          "pred": "1",
+          "gold": "4210_{5}",
+          "ok": false,
+          "snippet": "$N = 555_{10}$\n$N = q_0 \\cdot 5^0 + q_1 \\cdot 5^1 + q_2 \\cdot 5^2 + \\dots$\n$q_0 = N \\pmod{5} = 555 \\pmod{5} = 0$\n$N_1 = \\lfloor N/5 \\rfloor "
+        },
+        {
+          "id": "val_m500_0310_L2",
+          "tokens": 221,
+          "pred": "49",
+          "gold": "49",
+          "ok": true,
+          "snippet": "Given operation: $\\frac{m}{n}@\\frac{p}{q} = (m)(p)\\left(\\frac{q}{n}\\right)$\nExpression to evaluate: $\\frac{7}{30}@\\frac{10}{21}$\n\nStep 1: Id"
+        },
+        {
+          "id": "v211_val_vr_vr_0000",
+          "tokens": 142,
+          "pred": "120",
+          "gold": "120",
+          "ok": true,
+          "snippet": "$s_0 = 8$\n$s_k = 2s_{k-1} + 8$\n$s_1 = 2s_0 + 8 = 2(8) + 8 = 16 + 8 = 24$\n$s_2 = 2s_1 + 8 = 2(24) + 8 = 48 + 8 = 56$\n$s_3 = 2s_2 + 8 = 2(56) "
+        },
+        {
+          "id": "v211_val_vr_vr_0001",
+          "tokens": 197,
+          "pred": "25",
+          "gold": "25",
+          "ok": true,
+          "snippet": "1. System of equations:\n   $x + y = 10$ (Eq. 1)\n   $4x + 3y = 35$ (Eq. 2)\n2. Solve for $x$:\n   From Eq. 1: $y = 10 - x$\n   Substitute into E"
+        }
+      ]
+    }
+  }
+}

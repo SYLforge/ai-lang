@@ -1,0 +1,40 @@
+{
+  "solo_recovery_gate_passed": false,
+  "gate_checks": {
+    "qwen_val_gsm8k_ge_88": false,
+    "qwen_val_math500_ge_62": false,
+    "qwen_zero_forgetting_le_1_5pp": true,
+    "qwen_max_rho_k_le_1e12": true,
+    "gemma_zero_forgetting_le_1_5pp": true,
+    "gemma_max_rho_k_le_1e12": true,
+    "gemma_math500_cutoff_reduced_vs_26pct": false
+  },
+  "qwen_val_solo_acc": {
+    "gsm8k": 0.7667,
+    "math500": 0.6,
+    "vr": 0.775,
+    "task1b_solve": 0.9
+  },
+  "gemma_val_solo_acc": {
+    "gsm8k": 0.7667,
+    "math500": 0.6333,
+    "vr": 0.825,
+    "task1b_solve": 1.0
+  },
+  "gemma_val_math500_cutoffs": "20/60 (33.3%)",
+  "hsrm_metrics": {
+    "pool_b_count": 600,
+    "pool_b_acc": 0.63,
+    "cv_oof_auroc": 0.9063,
+    "val_auroc_overall": 0.8977,
+    "val_auroc_gsm8k": 0.7748,
+    "val_auroc_math500": 0.9062,
+    "val_auroc_vr": 0.9606,
+    "val_ece": 0.0886,
+    "cuda_graph_b1_ms": 0.12845132000620652
+  },
+  "peak_vram_gb": {
+    "qwen_rollout": 3.2865,
+    "gemma_val_solo": 8.704748153686523
+  }
+}
